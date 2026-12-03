@@ -1,139 +1,125 @@
-// ── Navigation ──
-const navHTML = `
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="/" class="logo">
-      <div class="logo-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
-          <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
-          <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
-          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-          <line x1="12" y1="20" x2="12.01" y2="20"/>
-        </svg>
-      </div>
-      <span class="logo-text">Smart<span>Kembo</span></span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="/">Home</a></li> 
-      <li><a href="/about">About</a></li>
-      <li><a href="/services">Services</a></li>
-      <li><a href="/projects">Projects</a></li>
-      <li><a href="/tutorials">Tutorials</a></li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
-    <div class="nav-cta">
-      <a href="/lipa-token" class="btn btn-outline btn-sm nav-token">💧 Lipa Token</a>
-      <a href="https://smartkembo-app.vercel.app/login-owner.html" class="btn btn-outline btn-sm">Login</a>
-      <a href="/get-started" class="btn btn-primary btn-sm">Start Free</a>
-    </div>
-    <button class="hamburger" onclick="openSiteMenu()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-<div class="mobile-menu" id="mobile-menu">
-  <button class="mobile-close" onclick="closeSiteMenu()">✕</button>
-  <a href="/" onclick="closeSiteMenu()">Home</a>
-  <a href="/about" onclick="closeSiteMenu()">About</a>
-  <a href="/services" onclick="closeSiteMenu()">Services</a>
-  <a href="/projects" onclick="closeSiteMenu()">Projects</a>
-  <a href="/tutorials" onclick="closeSiteMenu()">Tutorials</a>
-  <a href="/contact" onclick="closeSiteMenu()">Contact</a>
-  <a href="/lipa-token" onclick="closeSiteMenu()" style="color:var(--accent);margin-top:12px">💧 Lipa Token</a>
-  <a href="https://smartkembo-app.vercel.app/login-owner.html" onclick="closeSiteMenu()">Login</a>
-  <a href="/get-started" onclick="closeSiteMenu()" style="color:var(--accent)">Start Free →</a>
-</div>`;
+/* ═══════════════════════════════════════════════════════════════
+   SmartKembo — shared header + footer for every page.
+   Add to a page:  <link rel="stylesheet" href="/css/site.css">
+                   <script src="/js/layout.js" defer></script>
+   Pages that must not get the header (e.g. the AI app) set <body data-layout="none">.
+   Contact details live here only — change them once, every page updates.
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
 
-const footerHTML = `
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="/" class="logo">
-        <div class="logo-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
-            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
-            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
-            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-            <line x1="12" y1="20" x2="12.01" y2="20"/>
-          </svg>
-        </div>
-        <span class="logo-text">Smart<span>Kembo</span></span>
-      </a>
-      <p>Modern WiFi Vending Management platform. Manage your WiFi, customers, and revenue from one place.</p>
-      <a href="/pakua-app" class="btn btn-primary btn-sm" style="margin-top:12px">📲 Pakua App ya SmartKembo Vending</a>
-    </div>
-    <div class="footer-col">
-      <h4>Platform</h4>
-      <a href="/services">Our Services</a>
-      <a href="/get-started">Apply for Account</a>
-      <a href="https://smartkembo-app.vercel.app/login-owner.html">Login</a>
-      <a href="/lipa-token">Lipa Token</a>
-      <a href="/pakua-app">📲 Pakua App</a>
-      <a href="/tutorials">Tutorials</a>
-    </div>
-    <div class="footer-col">
-      <h4>Company</h4>
-      <a href="/about">About Us</a>
-      <a href="/projects">Projects</a>
-      <a href="/contact">Contact</a>
-    </div>
-    <div class="footer-col">
-      <h4>Contact</h4>
-      <a href="tel:+255767830319">+255 767 830 319</a>
-      <a href="mailto:info@smartkembo.com">info@smartkembo.com</a>
-      <a href="https://wa.me/255767830319" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="#">Instagram</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2025 SmartKembo. All rights reserved.</span>
-    <span>Made in Tanzania 🇹🇿</span>
-  </div>
-</footer>`;
+  var CONTACT = {
+    phone: '+255 767 830 319',
+    phoneHref: 'tel:+255767830319',
+    whatsapp: 'https://wa.me/255767830319',
+    telegram: 'https://t.me/smartkembo1',
+    email: 'info@smartkembo.com',
+    city: 'Dar es Salaam, Tanzania',
+  };
+  var LOGIN = 'https://smartkembo-app.vercel.app/login-owner.html';
+  window.SK_CONTACT = CONTACT;
 
-// Inject nav and footer
-document.addEventListener('DOMContentLoaded', () => {
-  // Nav — ONLY inject if this page doesn't already have its own <nav>
-  // (baadhi ya kurasa, kama shop.html, zina nav yao maalum tayari iliyojengwa
-  // ndani ya ukurasa wenyewe — hazihitaji hii ya pamoja, kuiongeza kunasababisha
-  // nav mbili zikijirudia juu ya ukurasa)
-  if (!document.querySelector('nav')) {
-    const navEl = document.createElement('div');
-    navEl.innerHTML = navHTML;
-    document.body.prepend(...navEl.childNodes);
+  var NAV = [
+    ['/wifi', 'WiFi'],
+    ['/water', 'Water'],
+    ['/pos-system', 'Shop & POS'],
+    ['/electronics', 'Electronics'],
+    ['/about', 'About'],
+    ['/contact', 'Contact'],
+  ];
+
+  var LOGO = '<a href="/" class="sk-logo" aria-label="SmartKembo home">' +
+    '<span class="sk-logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#032029" stroke-width="2.6" stroke-linecap="round">' +
+    '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>' +
+    '<span>Smart<b>Kembo</b></span></a>';
+
+  function page(p) { return (String(p || '').split(/[?#]/)[0].replace(/^.*\//, '').replace(/\.html$/, '') || 'index'); }
+  var here = page(location.pathname);
+  var isActive = function (href) { return page(href) === here; };
+
+  function header() {
+    var links = NAV.map(function (n) {
+      return '<a href="' + n[0] + '"' + (isActive(n[0]) ? ' class="active" aria-current="page"' : '') + '>' + n[1] + '</a>';
+    }).join('');
+    var mlinks = [['/', 'Home'], ['/wifi', 'WiFi Vending'], ['/water', 'Water Vending']].concat(NAV.slice(2)).concat([['/tutorials', 'Tutorials'], ['/shop', 'Electronics Shop']]).map(function (n) {
+      return '<a class="m-link' + (isActive(n[0]) ? ' active' : '') + '" href="' + n[0] + '">' + n[1] + '</a>';
+    }).join('');
+    return '<a class="skip-link" href="#main">Skip to content</a>' +
+      '<header class="sk-header"><div class="wrap">' + LOGO +
+      '<nav class="sk-nav" aria-label="Main">' + links + '</nav>' +
+      '<div class="sk-actions">' +
+        '<a href="/lipa-token" class="btn btn-outline btn-sm">💧 Pay token</a>' +
+        '<a href="' + LOGIN + '" class="btn btn-ghost btn-sm hide-m">Log in</a>' +
+        '<a href="/get-started" class="btn btn-primary btn-sm hide-m">Get started</a>' +
+        '<button class="sk-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sk-mobile">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
+      '</div></div>' +
+      '<div class="sk-mobile" id="sk-mobile">' + mlinks +
+        '<div class="m-actions">' +
+          '<a href="/get-started" class="btn btn-primary btn-lg">Get started</a>' +
+          '<a href="' + LOGIN + '" class="btn btn-outline btn-lg">Log in</a>' +
+        '</div></div></header>';
   }
 
-  // Footer
-  const footEl = document.createElement('div');
-  footEl.innerHTML = footerHTML;
-  document.body.append(...footEl.childNodes);
+  function footer() {
+    var y = new Date().getFullYear();
+    return '<footer class="sk-footer"><div class="wrap">' +
+      '<div class="sk-footer-grid">' +
+        '<div class="brand">' + LOGO +
+          '<p>Smart vending systems for WiFi, water and shops — built in Tanzania for business owners who want to earn without standing at the counter.</p>' +
+          '<a href="/pakua-app" class="btn btn-primary btn-sm">📲 Download the Vending app</a></div>' +
+        '<div><h4>Products</h4>' +
+          '<a href="/wifi">WiFi Vending</a><a href="/water">Water Vending</a><a href="/pos-system">Shop &amp; POS</a>' +
+          '<a href="/electronics">Electronics Hub</a><a href="/shop">Electronics Shop</a><a href="/ai">SmartKembo AI</a></div>' +
+        '<div><h4>For customers</h4>' +
+          '<a href="/lipa-token">Pay machine token</a><a href="/pakua-app">Download app</a>' +
+          '<a href="/get-started">Get started</a><a href="' + LOGIN + '">Owner login</a></div>' +
+        '<div><h4>Company</h4>' +
+          '<a href="/about">About us</a><a href="/services">All services</a><a href="/projects">Use cases</a>' +
+          '<a href="/tutorials">Tutorials</a><a href="/contact">Contact</a></div>' +
+        '<div><h4>Talk to us</h4>' +
+          '<a href="' + CONTACT.phoneHref + '">' + CONTACT.phone + '</a>' +
+          '<a href="' + CONTACT.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a>' +
+          '<a href="' + CONTACT.telegram + '" target="_blank" rel="noopener">Telegram</a>' +
+          '<a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a>' +
+          '<a href="/contact">' + CONTACT.city + '</a></div>' +
+      '</div>' +
+      '<div class="sk-footer-bottom"><span>© ' + y + ' SMDS Groups Company Limited · SmartKembo</span><span>Made in Tanzania 🇹🇿</span></div>' +
+      '</div></footer>';
+  }
 
-  // Mark active link
-  // Anwani safi (/wifi) au za zamani (wifi.html) — linganisha jina la ukurasa bila "/" na ".html"
-  const norm = (p) => (String(p || '').split(/[?#]/)[0].replace(/^.*\//, '').replace(/\.html$/, '') || 'index');
-  const path = norm(window.location.pathname);
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    const h = a.getAttribute('href') || '';
-    if (!/^https?:/.test(h) && norm(h) === path) a.classList.add('active');
-  });
-
-  // Scroll nav
-  const navBar = document.getElementById('nav');
-  if (navBar) {
-    window.addEventListener('scroll', () => {
-      navBar.classList.toggle('scrolled', window.scrollY > 20);
+  function mount() {
+    if (document.body.getAttribute('data-layout') === 'none') return;
+    if (!document.querySelector('.sk-header')) document.body.insertAdjacentHTML('afterbegin', header());
+    if (!document.querySelector('.sk-footer') && document.body.getAttribute('data-footer') !== 'none') document.body.insertAdjacentHTML('beforeend', footer());
+    var btn = document.querySelector('.sk-menu-btn'), panel = document.getElementById('sk-mobile');
+    if (btn && panel) {
+      var set = function (open) {
+        panel.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+      btn.addEventListener('click', function () { set(!panel.classList.contains('open')); });
+      panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    }
+    // Fill any [data-contact] placeholders on the page
+    document.querySelectorAll('[data-contact]').forEach(function (el) {
+      var k = el.getAttribute('data-contact');
+      if (k === 'phone') { el.textContent = CONTACT.phone; if (el.tagName === 'A') el.href = CONTACT.phoneHref; }
+      if (k === 'email') { el.textContent = CONTACT.email; if (el.tagName === 'A') el.href = 'mailto:' + CONTACT.email; }
+      if (k === 'whatsapp' && el.tagName === 'A') el.href = CONTACT.whatsapp;
+      if (k === 'telegram' && el.tagName === 'A') el.href = CONTACT.telegram;
     });
-    navBar.classList.toggle('scrolled', window.scrollY > 20);
   }
-});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
-function openSiteMenu()  { document.getElementById('mobile-menu').classList.add('open'); document.body.style.overflow = 'hidden'; }
-function closeSiteMenu() { document.getElementById('mobile-menu').classList.remove('open'); document.body.style.overflow = ''; }
-
-// ── SmartKembo AI Chat Widget ──
-(function(){
-  var s = document.createElement('script');
-  s.src = 'js/smartkembo-ai.js';
-  s.defer = true;
-  document.head.appendChild(s);
+  // SmartKembo AI chat bubble (not on the AI page itself)
+  if (here !== 'ai') {
+    var s = document.createElement('script');
+    s.src = '/js/smartkembo-ai.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  }
 })();
