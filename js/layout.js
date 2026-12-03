@@ -16,8 +16,33 @@
     email: 'smdsgroups@gmail.com',
     city: 'Dar es Salaam, Tanzania',
   };
+
+  // ── SOCIAL MEDIA ─────────────────────────────────────────────
+  // Paste the full link of each page between the quotes, e.g.
+  //   instagram: 'https://instagram.com/smartkembo',
+  // Leave a link empty ('') to hide that button. Buttons show in the
+  // footer of every page and on the Contact page.
+  var SOCIAL = {
+    instagram: 'https://www.instagram.com/smartkembo',
+    facebook:  'https://www.facebook.com/smartkemboo',
+    tiktok:    'https://www.tiktok.com/@smartkembo',
+    youtube:   'https://youtube.com/channel/UCr4KFnMPy1mLFRKqDAFOc6Q',
+    x:         'https://twitter.com/Smartkembodisco',
+    linkedin:  'https://www.linkedin.com/company/smartkembo',
+  };
   var LOGIN = 'https://smartkembo-app.vercel.app/login-owner.html';
   window.SK_CONTACT = CONTACT;
+
+  var SOCIAL_NAMES = { whatsapp: 'WhatsApp', telegram: 'Telegram', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', x: 'X (Twitter)', linkedin: 'LinkedIn' };
+  var SOCIAL_ICONS = { whatsapp: '💬', telegram: '✈️', instagram: '📸', facebook: '👍', tiktok: '🎵', youtube: '▶️', x: '✖️', linkedin: '💼' };
+  function socialLinks() {
+    var all = { whatsapp: CONTACT.whatsapp, telegram: CONTACT.telegram };
+    Object.keys(SOCIAL).forEach(function (k) { if (/^https?:\/\//.test(SOCIAL[k] || '')) all[k] = SOCIAL[k]; });
+    return Object.keys(all).filter(function (k) { return all[k]; }).map(function (k) {
+      return '<a class="sk-social-btn" href="' + all[k] + '" target="_blank" rel="noopener" aria-label="SmartKembo on ' + SOCIAL_NAMES[k] + '">' +
+        '<span aria-hidden="true">' + SOCIAL_ICONS[k] + '</span>' + SOCIAL_NAMES[k] + '</a>';
+    }).join('');
+  }
 
   var NAV = [
     ['/', 'Home'],
@@ -70,7 +95,8 @@
       '<div class="sk-footer-grid">' +
         '<div class="brand">' + LOGO +
           '<p>Smart vending systems for WiFi, water and shops — built in Tanzania for business owners who want to earn without standing at the counter.</p>' +
-          '<a href="/pakua-app" class="btn btn-primary btn-sm">📲 Download the Vending app</a></div>' +
+          '<a href="/pakua-app" class="btn btn-primary btn-sm">📲 Download the Vending app</a>' +
+          '<div class="sk-social" aria-label="Follow SmartKembo">' + socialLinks() + '</div></div>' +
         '<div><h4>Products</h4>' +
           '<a href="/wifi">WiFi Vending</a><a href="/water">Water Vending</a><a href="/pos-system">Shop &amp; POS</a>' +
           '<a href="/electronics">Electronics Hub</a><a href="/shop">Electronics Shop</a><a href="/ai">SmartKembo AI</a></div>' +
@@ -109,6 +135,8 @@
       panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     }
+    // Social media buttons wherever a page has <div data-social></div>
+    document.querySelectorAll('[data-social]').forEach(function (el) { el.classList.add('sk-social'); el.innerHTML = socialLinks(); });
     // Fill any [data-contact] placeholders on the page
     document.querySelectorAll('[data-contact]').forEach(function (el) {
       var k = el.getAttribute('data-contact');
