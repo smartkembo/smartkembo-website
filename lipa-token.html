@@ -1,215 +1,222 @@
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Nunua token ya mashine yako ya maji ya SmartKembo kwa M-Pesa, Tigo Pesa au Airtel Money. Weka namba ya mashine, thibitisha jina la mmiliki, weka kiasi na upokee token mara moja.">
-<title>Nunua Token — SmartKembo Water Vending</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Pay machine token — SmartKembo Water Vending</title>
+<meta name="description" content="Buy a token for your SmartKembo water machine with mobile money. Your token is issued as soon as the payment is confirmed.">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/lang.js"></script>
+<script src="/js/layout.js" defer></script>
 <style>
-:root{--navy:#06101E;--navy2:#0C1A2E;--navy3:#112238;--cyan:#00C8E8;--cyan2:rgba(0,200,232,0.08);--white:#F2F8FF;--gray1:rgba(255,255,255,0.55);--gray2:rgba(255,255,255,0.25);--gray3:rgba(255,255,255,0.07);--border:rgba(0,200,232,0.1);--b2:rgba(0,200,232,0.2);--good:#22C55E;--bad:#F87171;}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--navy);color:var(--white);min-height:100vh;line-height:1.6}
-a{text-decoration:none;color:inherit}
-.nav{height:64px;display:flex;align-items:center;padding:0 5%;background:rgba(6,16,30,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
-.nav-inner{width:100%;max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-mark{width:38px;height:38px;background:var(--cyan);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--navy)}
-.logo-name{font-size:15px;font-weight:600;color:var(--white)}
-.logo-name span{color:var(--cyan)}
-.nav-back{color:var(--gray2);font-size:13px;padding:7px 14px;border-radius:8px;border:1px solid var(--border);transition:all .15s}
-.nav-back:hover{color:var(--cyan);border-color:var(--b2)}
-
-.page{max-width:520px;margin:0 auto;padding:40px 5% 80px}
-.hero{text-align:center;margin-bottom:28px}
-.hero-icon{font-size:36px;margin-bottom:10px}
-.hero h1{font-size:24px;font-weight:700;margin-bottom:6px}
-.hero p{font-size:13px;color:var(--gray1)}
-
-.card{background:var(--navy2);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:16px}
-.card-title{font-size:14px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:12px;color:var(--gray1);margin-bottom:6px}
-.field input,.field select{width:100%;background:var(--navy3);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--white);font-size:15px;font-family:inherit}
-.field input:focus,.field select:focus{outline:none;border-color:var(--cyan)}
-.field input::placeholder{color:var(--gray2)}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-size:14px;font-weight:600;padding:13px 20px;cursor:pointer;border:none;width:100%;transition:opacity .15s}
-.btn-cyan{background:var(--cyan);color:var(--navy)}
-.btn-cyan:hover{opacity:.9}
-.btn-cyan:disabled{opacity:.5;cursor:not-allowed}
-.btn-outline{background:transparent;border:1px solid var(--border);color:var(--white)}
-
-.msg{border-radius:10px;padding:12px 14px;font-size:13px;margin-bottom:16px;display:none}
-.msg.show{display:block}
-.msg-err{background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);color:var(--bad)}
-.msg-ok{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:var(--good)}
-
-.machine-confirm{background:var(--cyan2);border:1px solid var(--b2);border-radius:12px;padding:14px 16px;margin-bottom:16px;display:none}
-.machine-confirm.show{display:block}
-.machine-confirm .biz{font-size:15px;font-weight:700;color:var(--cyan)}
-.machine-confirm .code{font-size:12px;color:var(--gray1);margin-top:2px}
-
-.pkg-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-.pkg-opt{border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all .15s}
-.pkg-opt.selected{border-color:var(--cyan);background:var(--cyan2)}
-.pkg-opt .n{font-size:13px;font-weight:600}
-.pkg-opt .d{font-size:11px;color:var(--gray1)}
-.pkg-opt .p{font-size:14px;font-weight:700;color:var(--cyan)}
-
-.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,0.2);border-top-color:var(--navy);border-radius:50%;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.waiting{text-align:center;padding:20px 0}
-.waiting .dot{width:10px;height:10px;background:var(--cyan);border-radius:50%;display:inline-block;margin:0 3px;animation:bounce 1.2s infinite}
-.waiting .dot:nth-child(2){animation-delay:.15s}
-.waiting .dot:nth-child(3){animation-delay:.3s}
-@keyframes bounce{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-6px)}}
-
-.token-box{background:linear-gradient(135deg,var(--navy3),var(--navy2));border:1.5px dashed var(--cyan);border-radius:14px;padding:22px;text-align:center;margin-bottom:16px}
-.token-code{font-family:monospace;font-size:24px;font-weight:800;letter-spacing:2px;color:var(--cyan);word-break:break-all;margin:10px 0}
-.step{display:none}
-.step.active{display:block}
-.link-reset{display:block;text-align:center;font-size:12px;color:var(--gray1);margin-top:14px}
-.link-reset:hover{color:var(--cyan)}
-.progress{height:10px;border-radius:999px;background:var(--navy3);border:1px solid var(--border);overflow:hidden;margin:8px 0 6px}
-.progress div{height:100%;background:linear-gradient(90deg,var(--good),var(--cyan))}
-.loan-row{display:flex;justify-content:space-between;font-size:12px;color:var(--gray1)}
-.loan-row b{color:var(--white)}
-.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.quick button{background:var(--navy3);border:1px solid var(--border);color:var(--white);border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer;font-family:inherit}
-.quick button:hover{border-color:var(--cyan)}
-.preview{background:var(--cyan2);border:1px solid var(--b2);border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:16px;line-height:1.5}
-.preview b{color:var(--cyan)}
-.owned{text-align:center;padding:10px 0}
-.owned .big{font-size:34px}
-.steps-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0}
-.steps-strip div{background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:10px 8px;font-size:11.5px;color:var(--gray1);line-height:1.4}
-.steps-strip b{display:block;color:var(--cyan);font-size:15px;margin-bottom:2px}
-.owner-box{background:var(--cyan2);border:1px solid var(--b2);border-radius:12px;padding:14px 16px;margin-bottom:16px}
-.owner-box .lbl{font-size:11px;color:var(--gray1);text-transform:uppercase;letter-spacing:.06em}
-.owner-box .owner{font-size:20px;font-weight:700;color:var(--white);margin:2px 0 6px}
-.owner-box .meta{font-size:12.5px;color:var(--gray1);line-height:1.6}
-.owner-box .meta b{color:var(--white);font-weight:600}
-.confirm{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:0 0 16px;cursor:pointer;line-height:1.45}
-.confirm input{width:18px;height:18px;margin-top:1px;accent-color:var(--cyan);flex:none}
-.breakdown{background:var(--navy3);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:14px}
-.breakdown .row{display:flex;justify-content:space-between;font-size:13px;color:var(--gray1);padding:4px 0}
-.breakdown .row b{color:var(--white);font-weight:600}
-.breakdown .row.total{border-top:1px solid var(--border);margin-top:4px;padding-top:8px;font-size:14px}
-.breakdown .row.total b{color:var(--cyan);font-size:16px}
+  .pay { max-width: 560px; margin: 0 auto; }
+  .pay-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 22px 0 26px; }
+  .strip div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 14px; color: var(--text-2); text-align: center; }
+  .strip b { display: block; color: var(--accent); font-size: 18px; }
+  .stage { display: none; }
+  .stage.active { display: block; }
+  .stage h2 { font-size: 22px; }
+  .msg { display: none; padding: 12px 14px; border-radius: 12px; font-size: 15px; margin-bottom: 14px; background: rgba(248, 113, 113, 0.12); color: #FCA5A5; border: 1px solid rgba(248, 113, 113, 0.3); }
+  .msg.show { display: block; }
+  .owner-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .owner-box .lbl { font-size: 13px; color: var(--text-3); }
+  .owner-box .owner { font-size: 19px; font-weight: 800; margin: 2px 0 6px; }
+  .owner-box .meta { font-size: 14px; color: var(--text-2); }
+  .confirm { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--text-2); margin-bottom: 14px; cursor: pointer; }
+  .confirm input { width: 22px; height: 22px; margin-top: 1px; flex-shrink: 0; accent-color: var(--accent); }
+  .breakdown { background: var(--surface-2); border-radius: 12px; padding: 6px 14px; margin-bottom: 12px; }
+  .breakdown .row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--text-2); }
+  .breakdown .row:last-child { border-bottom: 0; }
+  .breakdown .row b { color: var(--text); }
+  .breakdown .total b { color: var(--accent); }
+  .progress { height: 10px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+  .progress div { height: 100%; background: var(--green); }
+  .loan-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text-3); margin-bottom: 16px; flex-wrap: wrap; }
+  .quick { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
+  .quick button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-2); background: transparent; color: var(--text); font: 600 14px var(--font); cursor: pointer; }
+  .quick button:hover { border-color: var(--accent); }
+  .preview { background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; font-size: 15px; color: var(--text-2); margin-bottom: 16px; }
+  .owned { text-align: center; padding: 16px; background: var(--green-soft); border-radius: 12px; margin-bottom: 14px; }
+  .owned .big { font-size: 38px; }
+  .waiting { text-align: center; padding: 26px 0; color: var(--text-2); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin: 0 3px; animation: blink 1.2s infinite; }
+  .dot:nth-child(2) { animation-delay: .2s; } .dot:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .token-box { text-align: center; background: var(--surface-2); border: 1px dashed var(--accent); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .token-code { font: 800 30px/1.2 ui-monospace, Menlo, monospace; letter-spacing: 2px; color: var(--accent); margin: 10px 0; word-break: break-all; }
+  .link-btn { display: inline-block; margin-top: 14px; background: none; border: 0; color: var(--accent); font: 600 15px var(--font); cursor: pointer; padding: 8px 0; }
+  @media (max-width: 480px) { .strip { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="/" class="logo">
-      <div class="logo-mark">SK</div>
-      <div class="logo-name">Smart<span>Kembo</span></div>
-    </a>
-    <a href="/water" class="nav-back">← Rudi</a>
-  </div>
-</nav>
-
-<div class="page">
-  <div class="hero">
-    <div class="hero-icon">💧</div>
-    <h1>Nunua Token ya Mashine</h1>
-    <p>Lipia salio la mauzo la mashine yako ya maji ya SmartKembo kwa M-Pesa, Tigo Pesa au Airtel Money. Token yako inatolewa mara tu malipo yanapothibitishwa.</p>
-    <div class="steps-strip">
-      <div><b>1</b>Weka namba ya mashine</div>
-      <div><b>2</b>Thibitisha mmiliki na weka kiasi</div>
-      <div><b>3</b>Lipa na upokee token</div>
-    </div>
-  </div>
-
-  <!-- STEP 1: MACHINE CODE -->
-  <div class="step active" id="step-1">
-    <div class="card">
-      <div class="card-title">1️⃣ Namba ya Mashine</div>
-      <div class="msg msg-err" id="s1-err"></div>
-      <div class="field">
-        <label>Namba ya mashine</label>
-        <input id="machine-code" placeholder="Mfano: SWV482917" autocapitalize="characters">
+<main id="main">
+  <section class="section" style="padding-top:40px">
+    <div class="wrap pay">
+      <div class="pay-top">
+        <span class="eyebrow" data-t="eyebrow">💧 Water Vending</span>
+        <div data-lang-switch></div>
       </div>
-      <div style="font-size:12px;color:var(--gray1);margin:-6px 0 16px">Namba hii imeandikwa kwenye kibandiko cha mashine, na inaanza na herufi SWV.</div>
-      <button class="btn btn-cyan" id="s1-btn" onclick="findMachine()">Endelea →</button>
-    </div>
-  </div>
-
-  <!-- STEP 2: PACKAGE + PHONE -->
-  <div class="step" id="step-2">
-    <div class="card">
-      <div class="card-title" id="s2-title">2️⃣ Kiasi cha Kununua</div>
-      <div class="owner-box">
-        <div class="lbl">Mmiliki wa mashine</div>
-        <div class="owner" id="mc-owner">—</div>
-        <div class="meta" id="mc-meta">—</div>
+      <h1 style="font-size:clamp(30px,6vw,42px)" data-t="title">Pay your machine token</h1>
+      <p class="lead" data-t="intro">Pay for your SmartKembo water machine with M-Pesa, Mixx by Yas (Tigo Pesa), Airtel Money or HaloPesa. Your token is issued as soon as the payment is confirmed.</p>
+      <div class="strip">
+        <div><b>1</b><span data-t="strip1">Enter machine number</span></div>
+        <div><b>2</b><span data-t="strip2">Check owner, enter amount</span></div>
+        <div><b>3</b><span data-t="strip3">Pay and get your token</span></div>
       </div>
-      <label class="confirm" id="confirm-row">
-        <input type="checkbox" id="confirm-owner" onchange="hideErr('s2-err')">
-        <span>Nimethibitisha kuwa jina la mmiliki na mashine hii ni sahihi.</span>
-      </label>
-      <div class="msg msg-err" id="s2-err"></div>
 
-      <!-- MKOPO: kiasi chochote -> salio la mauzo -->
-      <div id="loan-box" style="display:none">
-        <div id="loan-status"></div>
-        <div id="loan-buy">
-          <div class="field">
-            <label>Kiasi cha pesa unachonunua (TSh)</label>
-            <input id="loan-amount" type="number" inputmode="numeric" min="0" step="500" placeholder="mf. 10000" oninput="updatePreview()">
-          </div>
-          <div class="quick" id="loan-quick"></div>
-          <div class="preview" id="loan-preview">Weka kiasi kuona salio la mauzo utakalopata.</div>
+      <!-- 1: machine number -->
+      <div class="stage card active" id="step-1">
+        <h2 data-t="s1Title">Machine number</h2>
+        <div class="msg" id="s1-err" role="alert"></div>
+        <div class="field">
+          <label for="machine-code" data-t="s1Label">Machine number</label>
+          <input id="machine-code" data-t-ph="s1Ph" placeholder="e.g. SWV482917" autocapitalize="characters" autocomplete="off">
+          <span class="hint" data-t="s1Hint">It is printed on the machine sticker and starts with SWV.</span>
         </div>
+        <button class="btn btn-primary btn-lg btn-block" id="s1-btn" type="button" onclick="findMachine()" data-t="next">Continue →</button>
       </div>
 
-      <!-- VIFURUSHI VYA SIKU (mashine zisizo za mkopo) -->
-      <div class="pkg-list" id="pkg-list" style="display:none"></div>
+      <!-- 2: amount + phone -->
+      <div class="stage card" id="step-2">
+        <h2 id="s2-title"></h2>
+        <div class="owner-box">
+          <div class="lbl" data-t="ownerLbl">Machine owner</div>
+          <div class="owner" id="mc-owner">—</div>
+          <div class="meta" id="mc-meta">—</div>
+        </div>
+        <label class="confirm" id="confirm-row">
+          <input type="checkbox" id="confirm-owner" onchange="hideErr('s2-err')">
+          <span data-t="confirm">I confirm the owner name and machine are correct.</span>
+        </label>
+        <div class="msg" id="s2-err" role="alert"></div>
 
-      <div id="pay-area">
-      <div class="field">
-        <label>Namba yako ya Simu (ya kulipia)</label>
-        <input id="pay-phone" type="tel" placeholder="07XXXXXXXX">
+        <div id="loan-box" style="display:none">
+          <div id="loan-status"></div>
+          <div id="loan-buy">
+            <div class="field">
+              <label for="loan-amount" data-t="amountLbl">Amount to pay (TSh)</label>
+              <input id="loan-amount" type="number" inputmode="numeric" min="0" step="500" data-t-ph="amountPh" placeholder="e.g. 10000" oninput="updatePreview()">
+            </div>
+            <div class="quick" id="loan-quick"></div>
+            <div class="preview" id="loan-preview"></div>
+          </div>
+        </div>
+
+        <div id="pkg-list" style="display:none"></div>
+
+        <div id="pay-area">
+          <div class="field">
+            <label for="pay-phone" data-t="phoneLbl">Your phone number (to pay from)</label>
+            <input id="pay-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX">
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" id="s2-btn" type="button" onclick="startPurchase()" data-t="payNow">Pay now</button>
+        </div>
+        <button class="link-btn" type="button" onclick="goStep(1)" data-t="changeMachine">← Change machine number</button>
       </div>
-      <button class="btn btn-cyan" id="s2-btn" onclick="startPurchase()">Lipa Sasa</button>
+
+      <!-- 3: waiting -->
+      <div class="stage card" id="step-3">
+        <h2 data-t="s3Title">Confirm the payment</h2>
+        <div class="waiting">
+          <div style="margin-bottom:14px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div data-t-html="s3Body">We sent a payment request to your phone.<br>Enter your PIN to complete the payment…</div>
+        </div>
+        <div class="msg" id="s3-err" role="alert"></div>
       </div>
-      <a class="link-reset" onclick="goStep(1)">← Badilisha namba ya mashine</a>
+
+      <!-- 4: done -->
+      <div class="stage card" id="step-4">
+        <h2 data-t="s4Title">✅ Your token is ready</h2>
+        <div class="token-box">
+          <div class="small muted" data-t="s4Hint">Enter this number on your machine (SmartKembo Vending app or keypad)</div>
+          <div class="token-code" id="final-code">—</div>
+          <div id="final-note"></div>
+        </div>
+        <button class="btn btn-outline btn-lg btn-block" type="button" onclick="copyCode()" data-t="copy">📋 Copy number</button>
+        <button class="link-btn" type="button" onclick="goStep(1); resetAll()" data-t="another">Pay for another machine →</button>
+      </div>
+
+      <p class="small muted text-center mt-3"><span data-t="help">Need help?</span> <a href="https://wa.me/255767830319" target="_blank" rel="noopener">WhatsApp +255 767 830 319</a></p>
     </div>
-  </div>
-
-  <!-- STEP 3: WAITING -->
-  <div class="step" id="step-3">
-    <div class="card">
-      <div class="card-title">3️⃣ Thibitisha Malipo</div>
-      <div class="waiting">
-        <div style="margin-bottom:14px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-        <div style="font-size:13px;color:var(--gray1)">Tumetuma ombi la malipo kwenye simu yako.<br>Weka PIN yako kukamilisha malipo...</div>
-      </div>
-      <div class="msg msg-err" id="s3-err"></div>
-    </div>
-  </div>
-
-  <!-- STEP 4: DONE -->
-  <div class="step" id="step-4">
-    <div class="card">
-      <div class="card-title">✅ Token Imetengenezwa</div>
-      <div class="token-box">
-        <div style="font-size:12px;color:var(--gray1)">Ingiza namba hii kwenye mashine yako (app ya SmartKembo Vending au keypad)</div>
-        <div class="token-code" id="final-code">—</div>
-        <div style="font-size:13px;color:var(--white)" id="final-note"></div>
-      </div>
-      <button class="btn btn-outline" onclick="copyCode()">📋 Nakili Namba</button>
-      <a class="link-reset" onclick="goStep(1); resetAll()">Lipia mashine nyingine →</a>
-    </div>
-  </div>
-</div>
+  </section>
+</main>
 
 <script>
+SKLang.init({
+  en: {
+    _title: 'Pay machine token — SmartKembo Water Vending',
+    eyebrow: '💧 Water Vending', title: 'Pay your machine token',
+    intro: 'Pay for your SmartKembo water machine with M-Pesa, Mixx by Yas (Tigo Pesa), Airtel Money or HaloPesa. Your token is issued as soon as the payment is confirmed.',
+    strip1: 'Enter machine number', strip2: 'Check owner, enter amount', strip3: 'Pay and get your token',
+    s1Title: 'Machine number', s1Label: 'Machine number', s1Ph: 'e.g. SWV482917', s1Hint: 'It is printed on the machine sticker and starts with SWV.',
+    next: 'Continue →', searching: 'Searching…',
+    ownerLbl: 'Machine owner', confirm: 'I confirm the owner name and machine are correct.',
+    amountLbl: 'Amount to pay (TSh)', amountPh: 'e.g. 10000', phoneLbl: 'Your phone number (to pay from)',
+    payNow: 'Pay now', sending: 'Sending request…', changeMachine: '← Change machine number',
+    s3Title: 'Confirm the payment', s3Body: 'We sent a payment request to your phone.<br>Enter your PIN to complete the payment…',
+    s4Title: '✅ Your token is ready', s4Hint: 'Enter this number on your machine (SmartKembo Vending app or keypad)',
+    copy: '📋 Copy number', another: 'Pay for another machine →', help: 'Need help?',
+    s2Amount: '2️⃣ How much to pay', s2Status: '2️⃣ Machine status',
+    errNumber: 'Enter a valid machine number — e.g. SWV482917', errNotFound: 'Machine not found',
+    errConnect: 'Could not reach the system. Check your internet and try again.',
+    noOwner: 'Owner name not set', mMachine: 'Machine', mNumber: 'Number', mPlace: 'Location',
+    notSetup: 'This machine is not set up for token payments yet. Please contact SmartKembo on +255 767 830 319 (call or WhatsApp) to activate it.',
+    ownedTitle: 'This machine is fully paid', ownedSub: 'It belongs to the owner and no longer needs tokens.',
+    bTarget: 'Total to own the machine', bDeposit: 'Starting deposit', bTokens: 'Token payments', bPaid: 'Total paid', bLeft: 'Amount left',
+    pctPaid: '{p}% paid', share: 'SmartKembo: {p}% of each sale', payOff: 'Pay it all off',
+    pvEmpty: 'Enter an amount to see the sales credit you get.', pvMin: '⚠️ The minimum is {min}.',
+    pvOwn: '🎉 <b>Final payment!</b> You pay only {charge} and get an <b>ownership</b> token — the machine becomes yours and no longer needs tokens.',
+    pvCredit: 'You pay <b>{charge}</b> → the machine can sell <b>{credit}</b> worth of water.',
+    errConfirm: 'Please confirm the owner name and machine first, so you do not pay for someone else\'s machine.',
+    errAmount: 'Enter an amount first', errMin: 'The minimum is {min}', errPkg: 'Choose a package first',
+    errPhone: 'Enter a valid phone number — e.g. 0712345678', errFailed: 'Failed', errNetwork: 'Connection problem. Please try again.',
+    stillWaiting: 'We are still waiting for the payment confirmation. If you already paid, do not worry: your token will be issued and sent by SMS to the number you paid from within a few minutes. Help: WhatsApp +255767830319.',
+    noteOwn: '🎉 <b>Congratulations!</b> The machine is fully paid. Enter this token and it becomes completely yours.',
+    noteCredit: 'Sales credit: <b>{amount}</b>', noteDays: '{d} days of service',
+    payFailed: 'The payment was not completed or was declined. No money was taken. Please try again.',
+    copied: 'Number copied! Enter it on your machine.',
+    pkgLoading: 'Loading packages…', pkgNone: 'No packages right now', pkgDays: '{d} days', pkgErr: 'Could not load packages'
+  },
+  sw: {
+    _title: 'Nunua Token — SmartKembo Water Vending',
+    eyebrow: '💧 Mashine za Maji', title: 'Nunua token ya mashine',
+    intro: 'Lipia mashine yako ya maji ya SmartKembo kwa M-Pesa, Mixx by Yas (Tigo Pesa), Airtel Money au HaloPesa. Token yako inatolewa mara tu malipo yanapothibitishwa.',
+    strip1: 'Weka namba ya mashine', strip2: 'Thibitisha mmiliki, weka kiasi', strip3: 'Lipa na upokee token',
+    s1Title: 'Namba ya mashine', s1Label: 'Namba ya mashine', s1Ph: 'Mfano: SWV482917', s1Hint: 'Imeandikwa kwenye kibandiko cha mashine, na inaanza na SWV.',
+    next: 'Endelea →', searching: 'Inatafuta…',
+    ownerLbl: 'Mmiliki wa mashine', confirm: 'Nimethibitisha kuwa jina la mmiliki na mashine hii ni sahihi.',
+    amountLbl: 'Kiasi cha kulipa (TSh)', amountPh: 'mf. 10000', phoneLbl: 'Namba yako ya simu (ya kulipia)',
+    payNow: 'Lipa sasa', sending: 'Inatuma ombi…', changeMachine: '← Badilisha namba ya mashine',
+    s3Title: 'Thibitisha malipo', s3Body: 'Tumetuma ombi la malipo kwenye simu yako.<br>Weka PIN yako kukamilisha malipo…',
+    s4Title: '✅ Token iko tayari', s4Hint: 'Ingiza namba hii kwenye mashine yako (app ya SmartKembo Vending au keypad)',
+    copy: '📋 Nakili namba', another: 'Lipia mashine nyingine →', help: 'Unahitaji msaada?',
+    s2Amount: '2️⃣ Kiasi cha kulipa', s2Status: '2️⃣ Hali ya mashine',
+    errNumber: 'Weka namba sahihi ya mashine — mfano: SWV482917', errNotFound: 'Mashine haipatikani',
+    errConnect: 'Imeshindwa kuwasiliana na mfumo. Hakikisha una intaneti, kisha jaribu tena.',
+    noOwner: 'Jina la mmiliki halijawekwa', mMachine: 'Mashine', mNumber: 'Namba', mPlace: 'Mahali',
+    notSetup: 'Mashine hii bado haijawekewa mpango wa malipo ya token. Tafadhali wasiliana na SmartKembo kupitia +255 767 830 319 (simu au WhatsApp) ili ianzishwe.',
+    ownedTitle: 'Mashine hii imeshalipwa yote', ownedSub: 'Ni mali ya mmiliki — haihitaji token tena.',
+    bTarget: 'Jumla ya kulipa ili mashine iwe yako', bDeposit: 'Amana ya mwanzo', bTokens: 'Malipo ya token', bPaid: 'Jumla iliyolipwa', bLeft: 'Kiasi kilichobaki',
+    pctPaid: '{p}% imelipwa', share: 'SmartKembo: {p}% ya kila mauzo', payOff: 'Maliza malipo',
+    pvEmpty: 'Weka kiasi kuona salio la mauzo utakalopata.', pvMin: '⚠️ Kiasi cha chini ni {min}.',
+    pvOwn: '🎉 <b>Malipo ya mwisho!</b> Utalipa {charge} tu na kupata token ya <b>umiliki</b> — mashine itakuwa yako na haitahitaji token tena.',
+    pvCredit: 'Utalipa <b>{charge}</b> → mashine itaruhusiwa kuuza maji ya <b>{credit}</b>.',
+    errConfirm: 'Thibitisha kwanza kuwa jina la mmiliki na mashine ni sahihi, ili usilipie mashine ya mtu mwingine.',
+    errAmount: 'Weka kiasi cha pesa kwanza', errMin: 'Kiasi cha chini ni {min}', errPkg: 'Chagua kifurushi kwanza',
+    errPhone: 'Weka namba sahihi ya simu — mfano: 0712345678', errFailed: 'Imeshindwa', errNetwork: 'Tatizo la mtandao. Jaribu tena.',
+    stillWaiting: 'Bado tunasubiri uthibitisho wa malipo. Kama umeshalipa, usijali: token itatolewa yenyewe na kutumwa kwa SMS kwenye namba uliyolipia ndani ya dakika chache. Msaada: WhatsApp +255767830319.',
+    noteOwn: '🎉 <b>Hongera!</b> Mashine imelipwa yote. Weka token hii — mashine itakuwa yako kikamilifu.',
+    noteCredit: 'Salio la mauzo: <b>{amount}</b>', noteDays: 'Siku {d} za huduma',
+    payFailed: 'Malipo hayakukamilika au yalikataliwa. Hakuna pesa iliyokatwa. Jaribu tena.',
+    copied: 'Namba imenakiliwa! Ingiza kwenye mashine yako.',
+    pkgLoading: 'Inapakia vifurushi…', pkgNone: 'Hakuna vifurushi kwa sasa', pkgDays: 'Siku {d}', pkgErr: 'Imeshindwa kupakia vifurushi'
+  }
+});
+var T = SKLang.t;
+
 const API = 'https://smartkembo-proxy.givensmartkembo.workers.dev/api/water/public/tokens';
-let MACHINE = null;      // jibu la /machine/:number
+let MACHINE = null;
 let PACKAGES = [];
 let SELECTED_PKG = null;
 let POLL_TIMER = null;
@@ -227,46 +234,50 @@ const fmt = (n) => 'TSh ' + Math.round(n || 0).toLocaleString('en-US');
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function goStep(n) {
-  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
   document.getElementById('step-' + n).classList.add('active');
 }
 function showErr(id, msg) { const el = document.getElementById(id); el.textContent = msg; el.classList.add('show'); }
 function hideErr(id) { document.getElementById(id).classList.remove('show'); }
 const isLoan = () => MACHINE && MACHINE.plan === 'revenue_share' && MACHINE.loan;
 
+function renderOwner() {
+  if (!MACHINE) return;
+  document.getElementById('mc-owner').textContent = MACHINE.owner_name || T('noOwner');
+  document.getElementById('mc-meta').innerHTML =
+    T('mMachine') + ': <b>' + esc(MACHINE.machine_name || '—') + '</b><br>'
+    + T('mNumber') + ': <b>' + esc(MACHINE.machine_number) + '</b>'
+    + (MACHINE.location ? '<br>' + T('mPlace') + ': <b>' + esc(MACHINE.location) + '</b>' : '');
+}
+
 async function findMachine() {
   const number = document.getElementById('machine-code').value.trim().toUpperCase().replace(/\s+/g, '');
   hideErr('s1-err');
-  if (!/^SWV[0-9]{1,8}$/.test(number)) { showErr('s1-err', 'Weka namba sahihi ya mashine — mfano: SWV482917'); return; }
-
+  if (!/^SWV[0-9]{1,8}$/.test(number)) { showErr('s1-err', T('errNumber')); return; }
   const btn = document.getElementById('s1-btn');
-  btn.disabled = true; btn.textContent = 'Inatafuta...';
+  btn.disabled = true; btn.textContent = T('searching');
   try {
     const res = await apiFetch('/machine/' + encodeURIComponent(number));
-    if (!res.success) { showErr('s1-err', res.message || 'Mashine haipatikani'); return; }
+    if (!res.success) { showErr('s1-err', res.message || T('errNotFound')); return; }
     MACHINE = res.data;
-    document.getElementById('mc-owner').textContent = MACHINE.owner_name || 'Jina la mmiliki halijawekwa';
-    document.getElementById('mc-meta').innerHTML =
-      'Mashine: <b>' + esc(MACHINE.machine_name || '—') + '</b><br>'
-      + 'Namba: <b>' + esc(MACHINE.machine_number) + '</b>'
-      + (MACHINE.location ? '<br>Mahali: <b>' + esc(MACHINE.location) + '</b>' : '');
+    renderOwner();
     document.getElementById('confirm-owner').checked = false;
     setupStep2();
     goStep(2);
   } catch (e) {
-    showErr('s1-err', 'Imeshindwa kuwasiliana na mfumo. Hakikisha una intaneti, kisha jaribu tena.');
+    showErr('s1-err', T('errConnect'));
   } finally {
-    btn.disabled = false; btn.textContent = 'Endelea →';
+    btn.disabled = false; btn.textContent = T('next');
   }
 }
 
-function setupStep2() {
+function setupStep2(keepAmount) {
   hideErr('s2-err');
   const loanBox = document.getElementById('loan-box');
   const pkgList = document.getElementById('pkg-list');
   const payArea = document.getElementById('pay-area');
   if (isLoan()) {
-    document.getElementById('s2-title').textContent = '2️⃣ Kiasi cha Kununua';
+    document.getElementById('s2-title').textContent = T('s2Amount');
     loanBox.style.display = '';
     pkgList.style.display = 'none';
     renderLoanStatus();
@@ -274,16 +285,15 @@ function setupStep2() {
     document.getElementById('confirm-row').style.display = owned ? 'none' : '';
     document.getElementById('loan-buy').style.display = owned ? 'none' : '';
     payArea.style.display = owned ? 'none' : '';
-    document.getElementById('loan-amount').value = '';
+    if (!keepAmount) document.getElementById('loan-amount').value = '';
     updatePreview();
   } else {
-    // Vifurushi vya siku havitumiki tena: mashine lazima iwekewe mpango wa mkopo na SmartKembo
-    document.getElementById('s2-title').textContent = '2️⃣ Hali ya Mashine';
+    document.getElementById('s2-title').textContent = T('s2Status');
     document.getElementById('confirm-row').style.display = 'none';
     loanBox.style.display = 'none';
     payArea.style.display = 'none';
     pkgList.style.display = '';
-    pkgList.innerHTML = '<div class="msg msg-err show" style="margin:0">Mashine hii bado haijawekewa mpango wa malipo ya token. Tafadhali wasiliana na SmartKembo kupitia +255 767 830 319 (simu au WhatsApp) ili ianzishwe.</div>';
+    pkgList.innerHTML = '<div class="msg show" style="margin:0">' + esc(T('notSetup')) + '</div>';
   }
 }
 
@@ -291,28 +301,28 @@ function renderLoanStatus() {
   const L = MACHINE.loan;
   const box = document.getElementById('loan-status');
   if (L.owned) {
-    box.innerHTML = '<div class="owned"><div class="big">🎉</div><div style="font-weight:700;color:var(--good)">Mashine hii imeshalipwa yote</div>'
-      + '<div style="font-size:12px;color:var(--gray1)">Ni mali ya mmiliki — haihitaji token tena.</div></div>';
+    box.innerHTML = '<div class="owned"><div class="big">🎉</div><div style="font-weight:700;color:var(--green)">' + T('ownedTitle') + '</div>'
+      + '<div class="small muted">' + T('ownedSub') + '</div></div>';
     return;
   }
   const pct = L.progress_pct || 0;
   box.innerHTML = '<div class="breakdown">'
-    + '<div class="row"><span>Jumla ya kulipa ili mashine iwe yako</span><b>' + fmt(L.ownership_target_tzs) + '</b></div>'
-    + (L.deposit_tzs ? '<div class="row"><span>Amana ya mwanzo</span><b>' + fmt(L.deposit_tzs) + '</b></div>' : '')
-    + '<div class="row"><span>Malipo ya token</span><b>' + fmt(L.token_paid_tzs || 0) + '</b></div>'
-    + '<div class="row"><span>Jumla iliyolipwa</span><b>' + fmt(L.paid_tzs) + '</b></div>'
-    + '<div class="row total"><span>Kiasi kilichobaki</span><b>' + fmt(L.remaining_to_own_tzs) + '</b></div>'
+    + '<div class="row"><span>' + T('bTarget') + '</span><b>' + fmt(L.ownership_target_tzs) + '</b></div>'
+    + (L.deposit_tzs ? '<div class="row"><span>' + T('bDeposit') + '</span><b>' + fmt(L.deposit_tzs) + '</b></div>' : '')
+    + '<div class="row"><span>' + T('bTokens') + '</span><b>' + fmt(L.token_paid_tzs || 0) + '</b></div>'
+    + '<div class="row"><span>' + T('bPaid') + '</span><b>' + fmt(L.paid_tzs) + '</b></div>'
+    + '<div class="row total"><span>' + T('bLeft') + '</span><b>' + fmt(L.remaining_to_own_tzs) + '</b></div>'
     + '</div>'
     + '<div class="progress"><div style="width:' + pct + '%"></div></div>'
-    + '<div class="loan-row" style="margin-bottom:14px"><span>' + pct + '% imelipwa</span><span>SmartKembo: ' + L.share_pct + '% ya kila sarafu</span></div>';
+    + '<div class="loan-row"><span>' + T('pctPaid', { p: pct }) + '</span><span>' + T('share', { p: L.share_pct }) + '</span></div>';
   const quick = [10000, 20000, 50000, 100000].filter(a => a >= L.min_purchase_tzs && a < L.remaining_to_own_tzs);
-  document.getElementById('loan-quick').innerHTML = quick.map(a => '<button onclick="setAmount(' + a + ')">' + fmt(a) + '</button>').join('')
-    + '<button onclick="setAmount(' + L.remaining_to_own_tzs + ')">Maliza mkopo</button>';
+  document.getElementById('loan-quick').innerHTML = quick.map(a => '<button type="button" onclick="setAmount(' + a + ')">' + fmt(a) + '</button>').join('')
+    + '<button type="button" onclick="setAmount(' + L.remaining_to_own_tzs + ')">' + T('payOff') + '</button>';
 }
 
 function setAmount(a) { document.getElementById('loan-amount').value = a; updatePreview(); }
 
-// Hesabu ile ile ya server — server ndiyo inathibitisha mwisho
+// Same calculation as the server — the server makes the final check
 function quote(amount) {
   const L = MACHINE.loan;
   amount = Math.round(Number(amount) || 0);
@@ -326,73 +336,70 @@ function updatePreview() {
   if (!isLoan()) return;
   const box = document.getElementById('loan-preview');
   const q = quote(document.getElementById('loan-amount').value);
-  if (!q) { box.innerHTML = 'Weka kiasi kuona salio la mauzo utakalopata.'; return; }
-  if (q.kind === 'too_small') { box.innerHTML = '⚠️ Kiasi cha chini ni ' + fmt(q.min) + '.'; return; }
-  if (q.kind === 'ownership') {
-    box.innerHTML = '🎉 <b>Malipo ya mwisho!</b> Utalipa ' + fmt(q.charge) + ' tu na kupata token ya <b>umiliki</b> — mashine itakuwa yako na haitahitaji token tena.';
-    return;
-  }
-  box.innerHTML = 'Utalipa <b>' + fmt(q.charge) + '</b> → mashine itaruhusiwa kuuza maji ya <b>' + fmt(q.credit) + '</b>.';
+  if (!q) { box.innerHTML = T('pvEmpty'); return; }
+  if (q.kind === 'too_small') { box.innerHTML = T('pvMin', { min: fmt(q.min) }); return; }
+  if (q.kind === 'ownership') { box.innerHTML = T('pvOwn', { charge: fmt(q.charge) }); return; }
+  box.innerHTML = T('pvCredit', { charge: fmt(q.charge), credit: fmt(q.credit) });
 }
 
 async function loadPackages() {
   const box = document.getElementById('pkg-list');
-  box.innerHTML = '<div style="font-size:13px;color:var(--gray1)">Inapakia vifurushi...</div>';
+  box.innerHTML = '<div class="small muted">' + T('pkgLoading') + '</div>';
   try {
     const res = await apiFetch('/packages');
     PACKAGES = res.data || [];
-    if (!PACKAGES.length) { box.innerHTML = '<div style="font-size:13px;color:var(--gray1)">Hakuna vifurushi kwa sasa</div>'; return; }
+    if (!PACKAGES.length) { box.innerHTML = '<div class="small muted">' + T('pkgNone') + '</div>'; return; }
     box.innerHTML = PACKAGES.map(p => `
-      <div class="pkg-opt" id="pkg-${p.id}" onclick="selectPkg('${p.id}')">
-        <div>
-          <div class="n">${esc(p.name)}</div>
-          <div class="d">${p.days_value} siku ${p.description ? '· ' + esc(p.description) : ''}</div>
-        </div>
-        <div class="p">${fmt(p.price_tzs)}</div>
+      <div class="owner-box" id="pkg-${p.id}" onclick="selectPkg('${p.id}')" style="cursor:pointer">
+        <div style="font-weight:700">${esc(p.name)} · ${fmt(p.price_tzs)}</div>
+        <div class="small muted">${T('pkgDays', { d: p.days_value })} ${p.description ? '· ' + esc(p.description) : ''}</div>
       </div>`).join('');
   } catch (e) {
-    box.innerHTML = '<div style="font-size:13px;color:var(--bad)">Imeshindwa kupakia vifurushi</div>';
+    box.innerHTML = '<div class="msg show">' + T('pkgErr') + '</div>';
   }
 }
 
 function selectPkg(id) {
   SELECTED_PKG = PACKAGES.find(p => p.id === id);
-  document.querySelectorAll('.pkg-opt').forEach(el => el.classList.remove('selected'));
-  document.getElementById('pkg-' + id).classList.add('selected');
+  document.querySelectorAll('#pkg-list .owner-box').forEach(el => el.style.borderColor = '');
+  document.getElementById('pkg-' + id).style.borderColor = 'var(--accent)';
 }
 
 async function startPurchase() {
   hideErr('s2-err');
-  if (!document.getElementById('confirm-owner').checked) {
-    showErr('s2-err', 'Thibitisha kwanza kuwa jina la mmiliki na mashine ni sahihi, ili usilipie mashine ya mtu mwingine.');
-    return;
-  }
-  const phone = document.getElementById('pay-phone').value.trim();
+  if (!document.getElementById('confirm-owner').checked) { showErr('s2-err', T('errConfirm')); return; }
+  const phone = document.getElementById('pay-phone').value.trim().replace(/\s+/g, '');
   const body = { machine_number: MACHINE.machine_number, phone };
-
   if (isLoan()) {
     const q = quote(document.getElementById('loan-amount').value);
-    if (!q) { showErr('s2-err', 'Weka kiasi cha pesa kwanza'); return; }
-    if (q.kind === 'too_small') { showErr('s2-err', 'Kiasi cha chini ni ' + fmt(q.min)); return; }
+    if (!q) { showErr('s2-err', T('errAmount')); return; }
+    if (q.kind === 'too_small') { showErr('s2-err', T('errMin', { min: fmt(q.min) })); return; }
     body.amount_tzs = q.charge;
   } else {
-    if (!SELECTED_PKG) { showErr('s2-err', 'Chagua kifurushi kwanza'); return; }
+    if (!SELECTED_PKG) { showErr('s2-err', T('errPkg')); return; }
     body.package_id = SELECTED_PKG.id;
   }
-  if (!/^0[67]\d{8}$/.test(phone)) { showErr('s2-err', 'Weka namba sahihi ya simu — mfano: 0712345678'); return; }
-
+  if (!/^0[67]\d{8}$/.test(phone)) { showErr('s2-err', T('errPhone')); return; }
   const btn = document.getElementById('s2-btn');
-  btn.disabled = true; btn.textContent = 'Inatuma ombi...';
+  btn.disabled = true; btn.textContent = T('sending');
   try {
     const res = await apiFetch('/purchase', { method: 'POST', body });
-    if (!res.success) { showErr('s2-err', res.message || 'Imeshindwa'); return; }
+    if (!res.success) { showErr('s2-err', res.message || T('errFailed')); return; }
     goStep(3);
     pollStatus(res.data.token_id);
   } catch (e) {
-    showErr('s2-err', 'Tatizo la mtandao. Jaribu tena.');
+    showErr('s2-err', T('errNetwork'));
   } finally {
-    btn.disabled = false; btn.textContent = 'Lipa Sasa';
+    btn.disabled = false; btn.textContent = T('payNow');
   }
+}
+
+let LAST_ISSUED = null;
+function renderFinalNote() {
+  const d = LAST_ISSUED; if (!d) return;
+  document.getElementById('final-note').innerHTML = d.token_class === 4 ? T('noteOwn')
+    : d.token_class === 2 ? T('noteCredit', { amount: fmt(d.sales_credit_tzs) })
+    : (d.days_value ? T('noteDays', { d: d.days_value }) : '');
 }
 
 function pollStatus(tokenId) {
@@ -400,47 +407,50 @@ function pollStatus(tokenId) {
   let tries = 0;
   POLL_TIMER = setInterval(async () => {
     tries++;
-    if (tries > 40) { clearInterval(POLL_TIMER); showErr('s3-err', 'Bado tunasubiri uthibitisho wa malipo. Kama umeshalipa, usijali: token itatolewa yenyewe na kutumwa kwa SMS kwenye namba uliyolipia ndani ya dakika chache. Msaada: WhatsApp +255767830319.'); return; }
+    if (tries > 40) { clearInterval(POLL_TIMER); showErr('s3-err', T('stillWaiting')); return; }
     try {
       const res = await apiFetch('/purchase/' + tokenId + '/check');
       const d = res && res.data;
       if (d && d.status === 'issued') {
         clearInterval(POLL_TIMER);
         CURRENT_CODE = d.code_display || '';
+        LAST_ISSUED = d;
         document.getElementById('final-code').textContent = CURRENT_CODE;
-        document.getElementById('final-note').innerHTML = d.token_class === 4
-          ? '🎉 <b>Hongera!</b> Mkopo umelipwa. Weka token hii — mashine itakuwa yako kikamilifu.'
-          : d.token_class === 2
-            ? 'Salio la mauzo: <b>' + fmt(d.sales_credit_tzs) + '</b>'
-            : (d.days_value ? d.days_value + ' siku za huduma' : '');
+        renderFinalNote();
         goStep(4);
       } else if (d && d.status === 'failed') {
         clearInterval(POLL_TIMER);
-        showErr('s3-err', 'Malipo hayakukamilika au yalikataliwa. Hakuna pesa iliyokatwa. Jaribu tena.');
+        showErr('s3-err', T('payFailed'));
         setTimeout(() => goStep(2), 2500);
       }
-    } catch (e) { /* endelea kujaribu */ }
+    } catch (e) { /* keep trying */ }
   }, 4000);
 }
 
 function copyCode() {
   if (!CURRENT_CODE) return;
-  navigator.clipboard?.writeText(CURRENT_CODE.replace(/\s+/g, ''));
-  alert('Namba imenakiliwa! Ingiza kwenye mashine yako.');
+  try { navigator.clipboard.writeText(CURRENT_CODE.replace(/\s+/g, '')); } catch (e) {}
+  alert(T('copied'));
 }
 
 function resetAll() {
   document.getElementById('machine-code').value = '';
   document.getElementById('pay-phone').value = '';
-  MACHINE = null; SELECTED_PKG = null; CURRENT_CODE = '';
+  MACHINE = null; SELECTED_PKG = null; CURRENT_CODE = ''; LAST_ISSUED = null;
 }
 
-// QR / link: lipa-token.html?number=SWV482917
+// Re-draw the dynamic parts when the language changes
+SKLang.onChange(function () {
+  if (MACHINE) { renderOwner(); setupStep2(true); }
+  renderFinalNote();
+  const b1 = document.getElementById('s1-btn'); if (!b1.disabled) b1.textContent = T('next');
+});
+
+// QR / link: lipa-token?number=SWV482917
 (function () {
   const n = new URLSearchParams(location.search).get('number');
   if (n && /^SWV[0-9]{1,8}$/i.test(n)) { document.getElementById('machine-code').value = n.toUpperCase(); findMachine(); }
 })();
 </script>
-<script src="js/smartkembo-ai.js" defer></script>
 </body>
 </html>
