@@ -1,113 +1,143 @@
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Pakua app ya SmartKembo Vending (SWV) kwa simu ya Android — simamia mashine yako ya maji kwa Bluetooth: mauzo, bei, token na zaidi.">
-<title>Pakua App — SmartKembo Water Vending</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Download the SmartKembo Vending app</title>
+<meta name="description" content="The SmartKembo Vending app for SWV water machine owners. Manage sales, price, calibration, tokens and customer cards over Bluetooth.">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/lang.js"></script>
+<script src="/js/layout.js" defer></script>
 <style>
-:root{--navy:#06101E;--navy2:#0C1A2E;--navy3:#112238;--cyan:#00C8E8;--cyan2:rgba(0,200,232,0.08);--white:#F2F8FF;--gray1:rgba(255,255,255,0.6);--gray2:rgba(255,255,255,0.3);--border:rgba(0,200,232,0.12);--b2:rgba(0,200,232,0.25);--good:#22C55E;--gold:#FFC21A;}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--navy);color:var(--white);min-height:100vh;line-height:1.6}
-a{text-decoration:none;color:inherit}
-.nav{height:64px;display:flex;align-items:center;padding:0 5%;background:rgba(6,16,30,0.96);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
-.nav-inner{width:100%;max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-mark{width:38px;height:38px;background:var(--cyan);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--navy)}
-.logo-name{font-size:15px;font-weight:600}
-.logo-name span{color:var(--cyan)}
-.nav-back{color:var(--gray2);font-size:13px;padding:7px 14px;border-radius:8px;border:1px solid var(--border)}
-.nav-back:hover{color:var(--cyan);border-color:var(--b2)}
-.page{max-width:560px;margin:0 auto;padding:36px 5% 80px}
-.hero{text-align:center;margin-bottom:26px}
-.app-icon{width:112px;height:112px;border-radius:26px;margin:0 auto 16px;background:linear-gradient(135deg,#1E7BFF,#0A3FD1 55%,#041A5C);display:flex;align-items:center;justify-content:center;box-shadow:0 0 36px rgba(79,216,255,.35);font-size:52px}
-.hero h1{font-size:25px;font-weight:700;margin-bottom:6px}
-.hero h1 span{color:var(--gold)}
-.hero p{font-size:14px;color:var(--gray1)}
-.ver{display:inline-block;margin-top:12px;font-size:12px;color:var(--cyan);background:var(--cyan2);border:1px solid var(--b2);border-radius:999px;padding:4px 12px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;font-size:16px;font-weight:700;padding:16px 20px;width:100%;background:linear-gradient(180deg,#FFE04A,#FFC21A 55%,#FF8A00);color:#1A1200;box-shadow:0 6px 18px rgba(255,138,0,.3)}
-.btn:hover{opacity:.93}
-.small{font-size:12px;color:var(--gray1);text-align:center;margin-top:10px}
-.card{background:var(--navy2);border:1px solid var(--border);border-radius:18px;padding:22px;margin-top:18px}
-.card h2{font-size:15px;font-weight:700;margin-bottom:14px}
-.steps{list-style:none;counter-reset:s}
-.steps li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:14px;font-size:13.5px;color:var(--gray1)}
-.steps li b{color:var(--white)}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--cyan2);border:1px solid var(--b2);color:var(--cyan);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.feat div{background:var(--navy3);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:12.5px;color:var(--gray1)}
-.feat b{display:block;color:var(--white);font-size:13px;margin-bottom:2px}
-.note{font-size:12.5px;color:var(--gray1);line-height:1.6}
-.note b{color:var(--white)}
-.wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:12px;border-radius:12px;border:1px solid var(--border);font-size:13.5px;font-weight:600}
-.wa:hover{border-color:var(--good);color:var(--good)}
-@media(max-width:420px){.feat{grid-template-columns:1fr}}
+  .dl { max-width: 620px; margin: 0 auto; }
+  .dl-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .app-icon { width: 76px; height: 76px; border-radius: 20px; background: var(--accent); display: grid; place-items: center; font-size: 40px; margin-bottom: 16px; }
+  .ver { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 22px; }
+  .install { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .install li { position: relative; padding-left: 44px; color: var(--text-2); }
+  .install li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  .install b { color: var(--text); }
+  .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .feat div { background: var(--surface-2); border-radius: 12px; padding: 14px; color: var(--text-2); font-size: 15px; }
+  .feat b { display: block; color: var(--text); margin-bottom: 2px; }
+  @media (max-width: 480px) { .feat { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="/water" class="logo"><div class="logo-mark">SWV</div><div class="logo-name">Smart<span>Kembo</span></div></a>
-    <a href="/water" class="nav-back">← SmartKembo Water</a>
-  </div>
-</nav>
+<main id="main">
+  <section class="section" style="padding-top:40px">
+    <div class="wrap dl">
+      <div class="dl-top"><span class="eyebrow" data-t="eyebrow">💧 For water machine owners</span><div data-lang-switch></div></div>
+      <div class="app-icon" aria-hidden="true">💧</div>
+      <h1 style="font-size:clamp(30px,6vw,44px)">SmartKembo <span class="hl">Vending</span></h1>
+      <p class="lead" data-t="intro">The app for SmartKembo water machine (SWV) owners. Manage your machine over Bluetooth: sales, price, calibration, tokens and customer cards.</p>
+      <span class="ver" id="ver" data-t="forAndroid">For Android phones</span>
+      <div>
+        <a class="btn btn-primary btn-lg btn-block" id="dl" href="https://github.com/smartkembo/smartkembo-website/releases/latest/download/SmartKembo-Vending.apk" data-t="download">📲 Download the app (Android)</a>
+        <p class="small muted text-center mt-1" id="size" data-t="sizeDefault">Free · Works on Android 7 and newer</p>
+      </div>
 
-<main class="page">
-  <div class="hero">
-    <div class="app-icon" aria-hidden="true">💧</div>
-    <h1>SmartKembo <span>Vending</span></h1>
-    <p>App ya wamiliki wa mashine za maji za SmartKembo (SWV). Simamia mashine yako kwa Bluetooth: mauzo, bei, calibration, token na kadi za wateja.</p>
-    <span class="ver" id="ver">Kwa simu za Android</span>
-  </div>
+      <div class="card mt-3">
+        <h2 style="font-size:22px" data-t="howTitle">How to install</h2>
+        <ol class="install">
+          <li data-t-html="i1">Tap <b>Download the app</b> above and wait for the download to finish.</li>
+          <li data-t-html="i2">Open <b>File Manager</b> (or <b>Files</b>), go to <b>Downloads</b> and tap <b>SmartKembo-Vending.apk</b>. Opening it from there works better than from the browser.</li>
+          <li data-t-html="i3">If the phone asks for permission, tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</li>
+          <li data-t-html="i4">Tap <b>Install</b>. If <b>Play Protect</b> shows a warning, choose <b>Install anyway</b>.</li>
+          <li data-t-html="i5">Open the app, pair with your machine over Bluetooth, then enter the machine password.</li>
+        </ol>
+      </div>
 
-  <a class="btn" id="dl" href="https://github.com/smartkembo/smartkembo-website/releases/latest/download/SmartKembo-Vending.apk">
-    📲 Pakua App (Android)
-  </a>
-  <div class="small" id="size">Bure · Inafanya kazi kwenye Android 7 na kuendelea</div>
+      <div class="card mt-2">
+        <h2 style="font-size:22px" data-t="whatTitle">What you can do</h2>
+        <div class="feat">
+          <div><b data-t="f1t">Sales</b><span data-t="f1">See the machine's total sales.</span></div>
+          <div><b data-t="f2t">Settings</b><span data-t="f2">Change price, calibration and pre-close.</span></div>
+          <div><b data-t="f3t">Tokens</b><span data-t="f3">Enter tokens and see the sales credit.</span></div>
+          <div><b data-t="f4t">Cards</b><span data-t="f4">Register cards and top up customer balances.</span></div>
+        </div>
+      </div>
 
-  <div class="card">
-    <h2>Jinsi ya kusakinisha</h2>
-    <ol class="steps">
-      <li>Bonyeza <b>Pakua App</b> hapo juu na usubiri upakuaji umalizike.</li>
-      <li>Fungua <b>File Manager</b> (au <b>Files</b>) kwenye simu, nenda <b>Downloads</b>, na ubonyeze <b>SmartKembo-Vending.apk</b>. Ni bora kufungua kutoka hapo kuliko kutoka kwenye kivinjari.</li>
-      <li>Simu ikiuliza ruhusa, bonyeza <b>Settings</b>, washa <b>Allow from this source</b>, kisha rudi nyuma.</li>
-      <li>Bonyeza <b>Install</b>. Kama <b>Play Protect</b> itaonyesha onyo, chagua <b>Install anyway</b>.</li>
-      <li>Fungua app, oanisha Bluetooth ya mashine yako, kisha weka nenosiri la mashine.</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2>Unachoweza kufanya</h2>
-    <div class="feat">
-      <div><b>Mauzo</b>Angalia jumla ya mauzo ya mashine.</div>
-      <div><b>Mipangilio</b>Badilisha bei, calibration na pre-close.</div>
-      <div><b>Token</b>Weka token na uone salio la mauzo.</div>
-      <div><b>Kadi</b>Sajili kadi na uongeze salio la wateja.</div>
+      <div class="card mt-2">
+        <h2 style="font-size:22px" data-t="knowTitle">Good to know</h2>
+        <ul class="checklist">
+          <li data-t-html="k1">The app works on <b>Android</b> phones only (not iPhone).</li>
+          <li data-t="k2">It does not need internet to talk to the machine — it uses Bluetooth.</li>
+          <li data-t="k3">When you are online, the app tells you about new versions and can install them for you.</li>
+          <li data-t="k4">If the download does not work in your browser, message us on WhatsApp and we will send the app.</li>
+        </ul>
+        <a class="btn btn-whatsapp btn-block mt-3" id="wa" href="https://wa.me/255767830319?text=Hello%2C%20please%20send%20me%20the%20SmartKembo%20Vending%20app" target="_blank" rel="noopener" data-t="wa">💬 Ask for the app on WhatsApp</a>
+      </div>
     </div>
-  </div>
-
-  <div class="card">
-    <h2>Muhimu kujua</h2>
-    <p class="note">
-      • App inafanya kazi kwenye simu za <b>Android</b> tu (si iPhone).<br>
-      • Haihitaji intaneti kuwasiliana na mashine. Inatumia Bluetooth.<br>
-      • Ukiwa na intaneti, app inakujulisha yenyewe toleo jipya linapotoka, na unaweza kulisakinisha moja kwa moja ndani ya app.<br>
-      • Kama upakuaji kwa kivinjari umegoma, tuma ujumbe WhatsApp tukutumie app moja kwa moja.
-    </p>
-    <a class="wa" href="https://wa.me/255767830319?text=Habari%2C%20naomba%20app%20ya%20SmartKembo%20Vending" target="_blank" rel="noopener">💬 Omba app kupitia WhatsApp</a>
-  </div>
+  </section>
 </main>
-
 <script>
-// Onyesha toleo la karibuni kutoka GitHub Releases
+SKLang.init({
+  en: {
+    _title: 'Download the SmartKembo Vending app',
+    eyebrow: '💧 For water machine owners',
+    intro: 'The app for SmartKembo water machine (SWV) owners. Manage your machine over Bluetooth: sales, price, calibration, tokens and customer cards.',
+    forAndroid: 'For Android phones', download: '📲 Download the app (Android)', sizeDefault: 'Free · Works on Android 7 and newer',
+    howTitle: 'How to install',
+    i1: 'Tap <b>Download the app</b> above and wait for the download to finish.',
+    i2: 'Open <b>File Manager</b> (or <b>Files</b>), go to <b>Downloads</b> and tap <b>SmartKembo-Vending.apk</b>. Opening it from there works better than from the browser.',
+    i3: 'If the phone asks for permission, tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.',
+    i4: 'Tap <b>Install</b>. If <b>Play Protect</b> shows a warning, choose <b>Install anyway</b>.',
+    i5: 'Open the app, pair with your machine over Bluetooth, then enter the machine password.',
+    whatTitle: 'What you can do',
+    f1t: 'Sales', f1: "See the machine's total sales.", f2t: 'Settings', f2: 'Change price, calibration and pre-close.',
+    f3t: 'Tokens', f3: 'Enter tokens and see the sales credit.', f4t: 'Cards', f4: 'Register cards and top up customer balances.',
+    knowTitle: 'Good to know',
+    k1: 'The app works on <b>Android</b> phones only (not iPhone).',
+    k2: 'It does not need internet to talk to the machine — it uses Bluetooth.',
+    k3: 'When you are online, the app tells you about new versions and can install them for you.',
+    k4: 'If the download does not work in your browser, message us on WhatsApp and we will send the app.',
+    wa: '💬 Ask for the app on WhatsApp',
+    waText: 'Hello, please send me the SmartKembo Vending app',
+    version: 'Version {v} · Android', size: 'Free · {mb} MB · Android 7 and newer'
+  },
+  sw: {
+    _title: 'Pakua App — SmartKembo Vending',
+    eyebrow: '💧 Kwa wamiliki wa mashine za maji',
+    intro: 'App ya wamiliki wa mashine za maji za SmartKembo (SWV). Simamia mashine yako kwa Bluetooth: mauzo, bei, calibration, token na kadi za wateja.',
+    forAndroid: 'Kwa simu za Android', download: '📲 Pakua App (Android)', sizeDefault: 'Bure · Inafanya kazi kwenye Android 7 na kuendelea',
+    howTitle: 'Jinsi ya kusakinisha',
+    i1: 'Bonyeza <b>Pakua App</b> hapo juu na usubiri upakuaji umalizike.',
+    i2: 'Fungua <b>File Manager</b> (au <b>Files</b>), nenda <b>Downloads</b>, na ubonyeze <b>SmartKembo-Vending.apk</b>. Ni bora kufungua kutoka hapo kuliko kutoka kwenye kivinjari.',
+    i3: 'Simu ikiuliza ruhusa, bonyeza <b>Settings</b>, washa <b>Allow from this source</b>, kisha rudi nyuma.',
+    i4: 'Bonyeza <b>Install</b>. Kama <b>Play Protect</b> itaonyesha onyo, chagua <b>Install anyway</b>.',
+    i5: 'Fungua app, oanisha Bluetooth ya mashine yako, kisha weka nenosiri la mashine.',
+    whatTitle: 'Unachoweza kufanya',
+    f1t: 'Mauzo', f1: 'Angalia jumla ya mauzo ya mashine.', f2t: 'Mipangilio', f2: 'Badilisha bei, calibration na pre-close.',
+    f3t: 'Token', f3: 'Weka token na uone salio la mauzo.', f4t: 'Kadi', f4: 'Sajili kadi na uongeze salio la wateja.',
+    knowTitle: 'Muhimu kujua',
+    k1: 'App inafanya kazi kwenye simu za <b>Android</b> tu (si iPhone).',
+    k2: 'Haihitaji intaneti kuwasiliana na mashine. Inatumia Bluetooth.',
+    k3: 'Ukiwa na intaneti, app inakujulisha yenyewe toleo jipya linapotoka, na unaweza kulisakinisha ndani ya app.',
+    k4: 'Kama upakuaji kwa kivinjari umegoma, tuma ujumbe WhatsApp tukutumie app moja kwa moja.',
+    wa: '💬 Omba app kupitia WhatsApp',
+    waText: 'Habari, naomba app ya SmartKembo Vending',
+    version: 'Toleo {v} · Android', size: 'Bure · MB {mb} · Android 7 na kuendelea'
+  }
+});
+
+var REL = null;
+function renderRelease() {
+  document.getElementById('wa').href = 'https://wa.me/255767830319?text=' + encodeURIComponent(SKLang.t('waText'));
+  if (!REL) return;
+  document.getElementById('ver').textContent = SKLang.t('version', { v: REL.v });
+  if (REL.mb) document.getElementById('size').textContent = SKLang.t('size', { mb: REL.mb });
+}
+SKLang.onChange(renderRelease);
+renderRelease();
+// Latest version from GitHub Releases
 fetch('https://api.github.com/repos/smartkembo/smartkembo-website/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' } })
   .then(function (r) { return r.ok ? r.json() : null; })
   .then(function (rel) {
     if (!rel || !rel.tag_name) return;
-    document.getElementById('ver').textContent = 'Toleo ' + rel.tag_name.replace(/^v/i, '') + ' · Android';
     var a = (rel.assets || []).filter(function (x) { return x.name === 'SmartKembo-Vending.apk'; })[0];
-    if (a) document.getElementById('size').textContent = 'Bure · MB ' + (a.size / 1048576).toFixed(0) + ' · Android 7 na kuendelea';
+    REL = { v: rel.tag_name.replace(/^v/i, ''), mb: a ? (a.size / 1048576).toFixed(0) : null };
+    renderRelease();
   })
   .catch(function () {});
 </script>
