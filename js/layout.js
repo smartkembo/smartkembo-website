@@ -20,6 +20,7 @@
   window.SK_CONTACT = CONTACT;
 
   var NAV = [
+    ['/', 'Home'],
     ['/wifi', 'WiFi'],
     ['/water', 'Water'],
     ['/pos-system', 'Shop & POS'],
@@ -41,7 +42,7 @@
     var links = NAV.map(function (n) {
       return '<a href="' + n[0] + '"' + (isActive(n[0]) ? ' class="active" aria-current="page"' : '') + '>' + n[1] + '</a>';
     }).join('');
-    var mlinks = [['/', 'Home'], ['/wifi', 'WiFi Vending'], ['/water', 'Water Vending']].concat(NAV.slice(2)).concat([['/tutorials', 'Tutorials'], ['/shop', 'Electronics Shop']]).map(function (n) {
+    var mlinks = [['/', 'Home'], ['/wifi', 'WiFi Vending'], ['/water', 'Water Vending']].concat(NAV.slice(3)).concat([['/tutorials', 'Tutorials'], ['/shop', 'Electronics Shop']]).map(function (n) {
       return '<a class="m-link' + (isActive(n[0]) ? ' active' : '') + '" href="' + n[0] + '">' + n[1] + '</a>';
     }).join('');
     return '<a class="skip-link" href="#main">Skip to content</a>' +
