@@ -272,4 +272,9 @@ p { margin: 0 0 14px; color: var(--text-2); }
   .sk-logo-mark { width: 32px; height: 32px; }
   .sk-menu-btn { width: 40px; height: 40px; }
 }
+@media (max-width: 380px) {
+  .sk-header .wrap { padding: 0 10px; gap: 6px; }
+  .sk-logo { font-size: 16px; gap: 6px; }
+  .sk-actions .btn-sm { padding: 7px 9px; }
+}
 @media (max-width: 340px) { .sk-logo > span:not(.sk-logo-mark) { display: none; } }
