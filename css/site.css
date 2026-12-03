@@ -278,3 +278,8 @@ p { margin: 0 0 14px; color: var(--text-2); }
   .sk-actions .btn-sm { padding: 7px 9px; }
 }
 @media (max-width: 340px) { .sk-logo > span:not(.sk-logo-mark) { display: none; } }
+
+/* ── Social media buttons ─────────────────────────────────── */
+.sk-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.sk-social-btn, .sk-footer a.sk-social-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-2); color: var(--text-2); font-size: 13px; font-weight: 600; text-decoration: none; }
+.sk-social-btn:hover { border-color: var(--accent); color: var(--text); }
