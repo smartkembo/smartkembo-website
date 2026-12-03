@@ -3,302 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartKembo — Tutorials</title>
-<link rel="stylesheet" href="css/style.css">
+<title>Tutorials — SmartKembo</title>
+<meta name="description" content="Step-by-step guides for SmartKembo WiFi Vending, Water Vending and Shop & POS.">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/layout.js" defer></script>
 <style>
-.page-hero { background:var(--primary-2); padding:160px 5% 80px; text-align:center; position:relative; overflow:hidden; }
-.page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 80% at 50% 100%, rgba(0,200,150,0.07) 0%, transparent 70%); }
-.page-hero-title { font-family:var(--font-d); font-size:clamp(36px,5vw,64px); font-weight:800; color:white; letter-spacing:-1.5px; margin-bottom:14px; position:relative; }
-.page-hero-title span { color:var(--accent); }
-.page-hero-sub { font-size:18px; color:rgba(255,255,255,0.55); font-weight:300; position:relative; }
-
-.tuts-cats { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:40px; }
-.tut-cat { padding:8px 18px; border-radius:20px; font-size:13px; font-weight:600; cursor:pointer; border:1.5px solid var(--border-2); background:white; color:var(--text-2); transition:all 0.15s; }
-.tut-cat.active,.tut-cat:hover { background:var(--primary); color:white; border-color:var(--primary); }
-
-.tuts-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-.tut-card { background:white; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; transition:all 0.2s; cursor:pointer; }
-.tut-card:hover { box-shadow:var(--shadow-md); transform:translateY(-3px); }
-.tut-thumb { height:160px; display:flex; align-items:center; justify-content:center; font-size:48px; position:relative; }
-.tut-level { position:absolute; top:12px; right:12px; }
-.tut-body { padding:20px; }
-.tut-meta { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-.tut-time { font-size:12px; color:var(--text-3); display:flex; align-items:center; gap:4px; }
-.tut-title { font-family:var(--font-d); font-size:17px; font-weight:700; margin-bottom:8px; line-height:1.3; }
-.tut-desc { font-size:13px; color:var(--text-2); line-height:1.6; }
-.tut-footer { padding:14px 20px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
-.tut-author { font-size:12px; color:var(--text-3); }
-.tut-link { font-size:13px; font-weight:600; color:var(--accent-2); text-decoration:none; display:flex; align-items:center; gap:4px; }
-.tut-link:hover { color:var(--primary); }
-
-/* Modal */
-.tut-modal-bg { display:none; position:fixed; inset:0; background:rgba(13,61,46,0.6); z-index:500; align-items:center; justify-content:center; padding:20px; }
-.tut-modal-bg.open { display:flex; }
-.tut-modal { background:white; border-radius:var(--radius); max-width:680px; width:100%; max-height:85vh; overflow-y:auto; }
-.tut-modal-header { padding:24px 28px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; justify-content:space-between; gap:16px; position:sticky; top:0; background:white; z-index:1; }
-.tut-modal-title { font-family:var(--font-d); font-size:22px; font-weight:800; }
-.tut-modal-close { width:32px; height:32px; border-radius:50%; border:1px solid var(--border-2); background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px; }
-.tut-modal-body { padding:28px; }
-.tut-step { display:flex; gap:18px; margin-bottom:28px; }
-.tut-step-num { width:40px; height:40px; background:var(--primary); color:white; border-radius:10px; display:flex; align-items:center; justify-content:center; font-family:var(--font-d); font-size:15px; font-weight:800; flex-shrink:0; }
-.tut-step-title { font-family:var(--font-d); font-size:16px; font-weight:700; margin-bottom:6px; }
-.tut-step-desc { font-size:14px; color:var(--text-2); line-height:1.7; }
-.tut-code { font-family:var(--font-m); font-size:12px; background:var(--gray-1); padding:10px 14px; border-radius:8px; margin:8px 0; border:1px solid var(--border); display:block; }
-.tut-tip { background:var(--accent-3); border-left:3px solid var(--accent); padding:12px 16px; border-radius:0 8px 8px 0; font-size:13px; color:var(--text-1); margin:12px 0; line-height:1.6; }
-
-@media(max-width:768px) {
-  .tuts-grid { grid-template-columns:1fr; }
-}
-@media(max-width:1024px) {
-  .tuts-grid { grid-template-columns:repeat(2,1fr); }
-}
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
+  .chip { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border-2); background: transparent; color: var(--text-2); font: 600 14px var(--font); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .tut { text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; }
+  .tut .meta { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  dialog.tut-dlg { width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 48px); border: 1px solid var(--border-2); border-radius: 20px; padding: 0; background: var(--surface); color: var(--text); }
+  dialog.tut-dlg::backdrop { background: rgba(3, 8, 16, 0.75); }
+  .dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 22px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); }
+  .dlg-head h2 { font-size: 22px; margin: 0; }
+  .dlg-close { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border-2); background: transparent; color: var(--text); font-size: 20px; cursor: pointer; flex-shrink: 0; }
+  .dlg-body { padding: 8px 22px 24px; }
+  .tstep { display: grid; grid-template-columns: 36px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .tstep:last-child { border-bottom: 0; }
+  .tstep .n { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; }
+  .tstep h3 { font-size: 17px; margin-bottom: 4px; }
+  .tstep p { margin: 0; }
+  .tip { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--amber-soft); color: var(--text); font-size: 15px; }
+  .tstep code { background: var(--surface-3); padding: 2px 6px; border-radius: 6px; font-size: 14px; }
 </style>
 </head>
 <body>
-<script src="js/layout.js"></script>
-
-<div class="page-hero">
-  <div class="section-tag" style="justify-content:center">Tutorials</div>
-  <h1 class="page-hero-title">Learn<br><span>the Easy Way</span></h1>
-  <p class="page-hero-sub">Step-by-step tutorials on how to use SmartKembo</p>
-</div>
-
-<section>
-  <div class="container">
-    <div class="tuts-cats">
-      <div class="tut-cat active" onclick="filterTuts('all',this)">All</div>
-      <div class="tut-cat" onclick="filterTuts('kuanza',this)">Getting Started</div>
-      <div class="tut-cat" onclick="filterTuts('dashibodi',this)">Dashboard</div>
-      <div class="tut-cat" onclick="filterTuts('malipo',this)">Payments</div>
-      <div class="tut-cat" onclick="filterTuts('router',this)">Router</div>
-      <div class="tut-cat" onclick="filterTuts('advanced',this)">Advanced</div>
+<main id="main">
+  <section class="hero" style="padding-bottom:32px">
+    <div class="wrap hero-center">
+      <span class="eyebrow">Tutorials</span>
+      <h1>Learn SmartKembo step by step</h1>
+      <p class="lead">Short guides for the things owners do most. Tap a guide to open it.</p>
     </div>
+  </section>
 
-    <div class="tuts-grid" id="tuts-grid">
-
-      <div class="tut-card" data-cat="kuanza" onclick="openTut(1)">
-        <div class="tut-thumb" style="background:linear-gradient(135deg,#EAF3DE,#D1FAE5)">
-          🚀
-          <div class="tut-level"><span class="badge badge-green">Beginner</span></div>
-        </div>
-        <div class="tut-body">
-          <div class="tut-meta">
-            <span class="tut-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 10 min</span>
-            <span class="badge badge-green">Beginner</span>
-          </div>
-          <div class="tut-title">How to Set Up SmartKembo for the First Time</div>
-          <p class="tut-desc">All the steps to set up your account, add your first packages, and connect your router.</p>
-        </div>
-        <div class="tut-footer">
-          <span class="tut-author">By SmartKembo Team</span>
-          <span class="tut-link">Read → </span>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="chips" role="group" aria-label="Filter tutorials">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-cat="start" aria-pressed="false">Getting started</button>
+        <button class="chip" type="button" data-cat="wifi" aria-pressed="false">WiFi</button>
+        <button class="chip" type="button" data-cat="water" aria-pressed="false">Water</button>
+        <button class="chip" type="button" data-cat="shop" aria-pressed="false">Shop &amp; POS</button>
+      </div>
+      <div class="grid grid-3" id="tut-grid"></div>
+      <div class="cta mt-4">
+        <h2>Can't find what you need?</h2>
+        <p>Ask us on WhatsApp or try SmartKembo AI.</p>
+        <div class="btn-row">
+          <a href="https://wa.me/255767830319" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener" data-contact="whatsapp">WhatsApp us</a>
+          <a href="/ai" class="btn btn-outline btn-lg">Ask SmartKembo AI</a>
         </div>
       </div>
-
-      <div class="tut-card" data-cat="malipo" onclick="openTut(2)">
-        <div class="tut-thumb" style="background:linear-gradient(135deg,#E6F1FB,#BFDBFE)">
-          💳
-          <div class="tut-level"><span class="badge badge-blue">Intermediate</span></div>
-        </div>
-        <div class="tut-body">
-          <div class="tut-meta">
-            <span class="tut-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 8 min</span>
-            <span class="badge badge-blue">Intermediate</span>
-          </div>
-          <div class="tut-title">How M-Pesa Payments Work</div>
-          <p class="tut-desc">Understand how customers pay and how money lands directly in your mobile money account.</p>
-        </div>
-        <div class="tut-footer">
-          <span class="tut-author">By SmartKembo Team</span>
-          <span class="tut-link">Read → </span>
-        </div>
-      </div>
-
-      <div class="tut-card" data-cat="dashibodi" onclick="openTut(3)">
-        <div class="tut-thumb" style="background:linear-gradient(135deg,#FAEEDA,#FDE68A)">
-          📊
-          <div class="tut-level"><span class="badge badge-green">Beginner</span></div>
-        </div>
-        <div class="tut-body">
-          <div class="tut-meta">
-            <span class="tut-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min</span>
-            <span class="badge badge-green">Beginner</span>
-          </div>
-          <div class="tut-title">How to Read Your Revenue Reports</div>
-          <p class="tut-desc">Understand every stat on your dashboard — revenue, customers, and best-selling packages.</p>
-        </div>
-        <div class="tut-footer">
-          <span class="tut-author">By SmartKembo Team</span>
-          <span class="tut-link">Read → </span>
-        </div>
-      </div>
-
-      <div class="tut-card" data-cat="router" onclick="openTut(4)">
-        <div class="tut-thumb" style="background:linear-gradient(135deg,#EDE9FE,#DDD6FE)">
-          🔌
-          <div class="tut-level"><span class="badge" style="background:#EDE9FE;color:#5B21B6">Advanced</span></div>
-        </div>
-        <div class="tut-body">
-          <div class="tut-meta">
-            <span class="tut-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 20 min</span>
-            <span class="badge" style="background:#EDE9FE;color:#5B21B6">Advanced</span>
-          </div>
-          <div class="tut-title">How to Connect Your Mikrotik Router</div>
-          <p class="tut-desc">A full guide to connecting Mikrotik with SmartKembo — step by step, with screenshots.</p>
-        </div>
-        <div class="tut-footer">
-          <span class="tut-author">By SmartKembo Team</span>
-          <span class="tut-link">Read → </span>
-        </div>
-      </div>
-
-      <div class="tut-card" data-cat="dashibodi" onclick="openTut(5)">
-        <div class="tut-thumb" style="background:linear-gradient(135deg,#ECFDF5,#A7F3D0)">
-          📦
-          <div class="tut-level"><span class="badge badge-green">Beginner</span></div>
-        </div>
-        <div class="tut-body">
-          <div class="tut-meta">
-            <span class="tut-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min</span>
-            <span class="badge badge-green">Beginner</span>
-          </div>
-          <div class="tut-title">How to Add and Edit Packages</div>
-          <p class="tut-desc">Add new packages, change prices, enable or disable packages — all easily from the dashboard.</p>
-        </div>
-        <div class="tut-footer">
-          <span class="tut-author">By SmartKembo Team</span>
-          <span class="tut-link">Read → </span>
-        </div>
-      </div>
-
-      <div class="tut-card" data-cat="advanced" onclick="openTut(6)">
-        <div class="tut-thumb" style="background:linear-gradient(135deg,#FEF2F2,#FECACA)">
-          🌐
-          <div class="tut-level"><span class="badge" style="background:#FEF2F2;color:#991B1B">Advanced</span></div>
-        </div>
-        <div class="tut-body">
-          <div class="tut-meta">
-            <span class="tut-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 30 min</span>
-            <span class="badge" style="background:#FEF2F2;color:#991B1B">Advanced</span>
-          </div>
-          <div class="tut-title">How to Deploy SmartKembo Online (Render + Vercel)</div>
-          <p class="tut-desc">A complete guide to putting your system online — GitHub, Render, Vercel, and your domain.</p>
-        </div>
-        <div class="tut-footer">
-          <span class="tut-author">By SmartKembo Team</span>
-          <span class="tut-link">Read → </span>
-        </div>
-      </div>
-
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- Tutorial Modal -->
-<div class="tut-modal-bg" id="tut-modal">
-  <div class="tut-modal">
-    <div class="tut-modal-header">
-      <div class="tut-modal-title" id="modal-title">Tutorial</div>
-      <button class="tut-modal-close" onclick="closeTut()">✕</button>
-    </div>
-    <div class="tut-modal-body" id="modal-body"></div>
-  </div>
-</div>
+<dialog class="tut-dlg" id="tut-dlg" aria-labelledby="dlg-title">
+  <div class="dlg-head"><h2 id="dlg-title"></h2><button class="dlg-close" type="button" aria-label="Close">✕</button></div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
 
 <script>
-const tutorials = {
-  1: {
-    title: 'How to Set Up SmartKembo for the First Time',
+var TUTORIALS = [
+  { cat: 'start', icon: '🚀', level: 'Beginner', mins: 5, title: 'Set up your account for the first time',
+    intro: 'From application to your first login.',
     steps: [
-      { title: 'Apply for an Account', desc: 'Go to <strong>smartkembo.com/apply</strong> → fill in your application form — business name, location, phone and email. We will call you within 24 hours.' },
-      { title: 'Get Your Login Details', desc: 'Once approved, you\'ll receive an email with your <strong>email</strong> and starting <strong>password</strong>. Go to smartkembo.com/login-owner and log in.', tip: 'Change your starting password immediately after logging in — go to Settings → Password.' },
-      { title: 'Set Up Your Packages', desc: 'Go to <strong>Packages</strong> in the sidebar → click "Add New Package" → set name (e.g. "1 Hour"), duration (60 minutes), speed (5 Mbps) and price (Tsh 1,000) → Save.' },
-      { title: 'Share Your Portal', desc: 'Go to <strong>My Portal</strong> → copy your portal URL. The URL looks like: <code>wifi.smartkembo.com?owner=UUID</code> — this is what customers will open when they want to pay.', tip: 'Set this URL as the "redirect" on your Mikrotik router so customers are taken there automatically.' },
-    ]
-  },
-  2: {
-    title: 'How M-Pesa Payments Work',
+      { title: 'Apply', desc: 'Go to <a href="/get-started">Get started</a>, pick your service and send the short form. We call or WhatsApp you within 24 hours.' },
+      { title: 'Get your login details', desc: 'Once approved, you receive your email and a starting password. Log in at the Owner login page.', tip: 'Change your starting password right after your first login (Settings → Password).' },
+      { title: 'Finish setup with us', desc: 'We help you connect your router, install your machine or add your first products — depending on your service.' },
+      { title: 'Watch your dashboard', desc: 'Your sales appear on the dashboard as they happen. Keep it open on your phone or computer.' }
+    ] },
+  { cat: 'wifi', icon: '💳', level: 'Beginner', mins: 5, title: 'How customer payments work (WiFi)',
+    intro: 'What happens between "connect" and "online".',
     steps: [
-      { title: 'Customer Opens the Portal', desc: 'A customer connects to your WiFi → the router redirects them to your SmartKembo portal → they see your packages and prices.' },
-      { title: 'They Choose a Package', desc: 'They tap the package they want (e.g. "3 Hours — Tsh 2,500") → enter their M-Pesa phone number → tap "Pay".' },
-      { title: 'Payment Is Sent', desc: 'SmartKembo uses Selcom or Azampesa to send a <strong>popup to the customer\'s phone</strong> — they see: "Confirm payment of Tsh 2,500 to SmartKembo".' },
-      { title: 'Customer Confirms', desc: 'The customer taps "Confirm" and enters their M-Pesa PIN → the money goes directly into your M-Pesa account.', tip: 'Money lands in your account within 30 seconds to 2 minutes — depending on M-Pesa network load.' },
-      { title: 'WiFi Is Activated', desc: 'The SmartKembo backend receives confirmation → tells the router to authorize the customer → <strong>the customer gets WiFi instantly</strong> with nothing else to do.' },
-    ]
-  },
-  3: {
-    title: 'How to Read Your Revenue Reports',
+      { title: 'Customer opens your payment page', desc: 'They join your WiFi and the router shows your SmartKembo page with your packages and prices.' },
+      { title: 'They choose a package', desc: 'For example "3 hours — TSh 2,500". They enter their mobile money number and tap Pay.' },
+      { title: 'They confirm on their phone', desc: 'A payment request appears on their phone. They enter their PIN.', tip: 'The money goes straight to your number — usually within a minute.' },
+      { title: 'Internet starts', desc: 'SmartKembo tells your router to let the device online. When the time ends, it is disconnected automatically.' }
+    ] },
+  { cat: 'wifi', icon: '📦', level: 'Beginner', mins: 4, title: 'Add and edit WiFi packages',
+    intro: 'Set the times and prices your customers see.',
     steps: [
-      { title: 'Top Stats Cards', desc: 'On your dashboard, you\'ll see 4 cards at the top: <strong>Today\'s Revenue</strong>, <strong>Today\'s Customers</strong>, <strong>Currently Connected</strong>, and <strong>Monthly Revenue</strong>. These update automatically.' },
-      { title: 'Weekly Chart', desc: 'The bar chart shows revenue for the last 7 days. The last bar (today) is green — the others are gray. It helps you see your revenue trend.' },
-      { title: 'Detailed Reports', desc: 'Go to <strong>Reports</strong> in the sidebar → choose a period: Today, Week, Month, or Year. You\'ll see: customer count, successful payments, and total revenue.' },
-      { title: 'Best-Selling Packages', desc: 'On the dashboard, the "Best-Selling Packages" section shows which package your customers prefer most. Use this to adjust your packages and pricing.', tip: 'If one package sells more than 60% of the time — consider raising its price slightly. Customers who love it will still pay.' },
-    ]
-  },
-  4: {
-    title: 'How to Connect Your Mikrotik Router',
+      { title: 'Open Packages', desc: 'In your WiFi dashboard menu, choose <b>Packages</b>.' },
+      { title: 'Add a package', desc: 'Press <b>Add package</b>, then enter a name, duration in minutes, speed and price. Save.' },
+      { title: 'Edit a package', desc: 'Press the edit button on a package, change what you need and save. Changes apply immediately.' },
+      { title: 'Turn a package on or off', desc: 'Use the switch to hide a package without deleting it.', tip: 'Packages appear to customers from the cheapest to the most expensive.' }
+    ] },
+  { cat: 'wifi', icon: '⏸️', level: 'Beginner', mins: 3, title: 'Pause a voucher until the customer pays',
+    intro: 'For customers who took a voucher on credit.',
     steps: [
-      { title: 'Enter Router Details', desc: 'On your Dashboard → <strong>Settings</strong> → <strong>Router Settings</strong> → enter: Router Host (your router\'s IP, e.g. 192.168.88.1), Port (8728), User (admin), Password.' },
-      { title: 'Enable API on Mikrotik', desc: 'Log into Mikrotik (via Winbox or browser) → IP → Services → enable <strong>api</strong> on port 8728. Make sure SmartKembo is allowed (your server\'s IP).', code: '/ip service set api disabled=no' },
-      { title: 'Set Up Hotspot', desc: 'On Mikrotik → IP → Hotspot → Setup → select your interface (wlan1) → set DNS name (e.g. wifi.smartkembo.com) → finish setup.' },
-      { title: 'Change the Login Page', desc: 'On Mikrotik → Files → set your portal URL in place of the default login.html. Customers will be taken directly to your SmartKembo portal.', tip: 'Portal URL: https://wifi.smartkembo.com/portal.html?owner=YOUR_UUID' },
-    ]
-  },
-  5: {
-    title: 'How to Add and Edit Packages',
+      { title: 'Open Live Sessions', desc: 'In your WiFi dashboard, open <b>Live Sessions</b> and find the customer by voucher code.' },
+      { title: 'Press Pause (⏸)', desc: 'The customer goes offline within about 30 seconds and cannot log in again. Their remaining time is saved.' },
+      { title: 'Check the router confirmed it', desc: 'In the paused vouchers list below Live Sessions, a green tick (✅) shows when the router has confirmed it — usually within a few minutes.' },
+      { title: 'Press Resume (▶) when they pay', desc: 'The same voucher comes back with the same remaining time. The customer enters their code again.', tip: 'Cut (✂) ends a voucher for good. Pause (⏸) keeps the time for later.' }
+    ] },
+  { cat: 'wifi', icon: '📡', level: 'Advanced', mins: 15, title: 'Connect your MikroTik router',
+    intro: 'Usually we do this with you — here is what happens.',
     steps: [
-      { title: 'Go to Packages', desc: 'In the sidebar → click <strong>Packages</strong>. You\'ll see a list of all your current packages along with their status (enabled/disabled).' },
-      { title: 'Add a New Package', desc: 'Click <strong>"Add New Package"</strong> → fill in the form: Package name, Duration (minutes), Max speed (Mbps), Price (Tsh) → Save.' },
-      { title: 'Edit an Existing Package', desc: 'Click the ✎ (edit) button on the package you want to change → adjust the price, duration, or speed → Save. Changes take effect immediately.' },
-      { title: 'Enable or Disable a Package', desc: 'The toggle switch on each package lets you disable it without deleting it. A disabled package won\'t be visible to customers but you can re-enable it anytime.', tip: 'Disable cheaper packages during busy periods — leave only higher-priced packages active to boost your revenue.' },
-    ]
-  },
-  6: {
-    title: 'How to Deploy SmartKembo Online',
+      { title: 'Prepare the router', desc: 'Use a MikroTik router running RouterOS 6 or 7, connected to the internet.' },
+      { title: 'Run the SmartKembo setup script', desc: 'We give you a setup script for your account. In Winbox, open <b>New Terminal</b>, paste the script and press Enter.' },
+      { title: 'Check it is connected', desc: 'After a minute, your dashboard shows the router as online. In Winbox, <b>System → Scheduler</b> lists the SmartKembo tasks.' },
+      { title: 'Test with a phone', desc: 'Connect a phone to your WiFi. Your payment page should open. Buy the cheapest package to test.', tip: 'No public IP is needed — the router contacts our server by itself.' }
+    ] },
+  { cat: 'water', icon: '💧', level: 'Beginner', mins: 3, title: 'Buy a token for your water machine',
+    intro: 'For machines on the pay-as-you-sell plan.',
     steps: [
-      { title: 'Push to GitHub', desc: 'Open a GitHub account (github.com) → create two repos: <strong>smartkembo-backend</strong> and <strong>smartkembo-frontend</strong> → push your code.', code: 'git init\ngit add .\ngit commit -m "First commit"\ngit push origin main' },
-      { title: 'Deploy Backend on Render', desc: 'Go to render.com → "New +" → "Web Service" → connect GitHub → select smartkembo-backend → add a PostgreSQL database → set environment variables (NODE_ENV, JWT_SECRET, DATABASE_URL, etc.)' },
-      { title: 'Run Migrations', desc: 'Render → smartkembo-backend → Shell → run:', code: 'npm run migrate\nnpm run seed' },
-      { title: 'Deploy Frontend on Vercel', desc: 'Go to vercel.com → "New Project" → select smartkembo-frontend → deploy. You\'ll get a URL like <strong>smartkembo.vercel.app</strong>' },
-      { title: 'Connect Your Domain', desc: 'Vercel → Settings → Domains → add your domain (e.g. smartkembo.com) → Vercel will give you DNS records → add them to your Namecheap DNS.', tip: 'DNS takes 24-48 hours to propagate worldwide. After that your domain will be live!' },
-    ]
+      { title: 'Open the Pay token page', desc: 'Go to <a href="/lipa-token">Pay token</a> and enter your machine number (it starts with SWV and is on the machine sticker).' },
+      { title: 'Check the owner name', desc: 'Make sure the owner name shown is correct, then enter the amount you want to pay.' },
+      { title: 'Pay by phone', desc: 'Enter your mobile money number and confirm the payment with your PIN.' },
+      { title: 'Enter the token', desc: 'Copy the token number and enter it in the SmartKembo Vending app or on the machine keypad.', tip: 'Each token works once, and only on your machine.' }
+    ] },
+  { cat: 'water', icon: '📱', level: 'Beginner', mins: 4, title: 'Install the SmartKembo Vending app',
+    intro: 'Manage your machine over Bluetooth.',
+    steps: [
+      { title: 'Download the app', desc: 'Open <a href="/pakua-app">Download app</a> on an Android phone and tap Download.' },
+      { title: 'Install it', desc: 'Open the file from Downloads. If asked, allow installs from this source, then tap Install.' },
+      { title: 'Pair with the machine', desc: 'Turn on Bluetooth, open the app and pair with your machine. Enter the machine password.' },
+      { title: 'Use it', desc: 'See sales, change price and calibration, enter tokens and load customer cards.', tip: 'The app does not need internet to talk to the machine.' }
+    ] },
+  { cat: 'shop', icon: '👥', level: 'Beginner', mins: 3, title: 'Add staff and send them the POS',
+    intro: 'Give each cashier their own login.',
+    steps: [
+      { title: 'Open Staff', desc: 'In your Shop dashboard, open <b>Staff</b> and press <b>Add staff</b>.' },
+      { title: 'Enter their details', desc: 'Name, phone number, a password and the store they work in.' },
+      { title: 'Send the POS link', desc: 'At the top of the Staff page, press <b>WhatsApp</b> to send the POS link with instructions.' },
+      { title: 'They log in', desc: 'Staff open the link, sign in with their phone number and password, and press the check-in button before selling.', tip: 'On their phone they can choose "Add to Home Screen" so the POS opens like an app.' }
+    ] },
+  { cat: 'shop', icon: '🌐', level: 'Beginner', mins: 5, title: 'Turn on your online shop',
+    intro: 'Let customers order from your shop link.',
+    steps: [
+      { title: 'Open Online Shop', desc: 'In your Shop dashboard menu, open <b>Online Shop</b>. Check the link name and press <b>Turn on</b>.' },
+      { title: 'Add photos', desc: 'Under <b>Products</b>, tap a product image to add up to 5 photos — take them with your camera or choose existing ones.' },
+      { title: 'Set payments and WhatsApp', desc: 'Under <b>Settings</b>, add your WhatsApp number and how customers can pay.' },
+      { title: 'Share your link', desc: 'Copy the link, share it on WhatsApp Status and social media, or print the QR code for your counter.', tip: 'For phone payments, check the money arrived before handing over the order.' }
+    ] }
+];
+
+(function () {
+  var grid = document.getElementById('tut-grid'), dlg = document.getElementById('tut-dlg');
+  var LABEL = { start: 'Getting started', wifi: 'WiFi', water: 'Water', shop: 'Shop & POS' };
+  function render(cat) {
+    grid.innerHTML = TUTORIALS.map(function (t, i) {
+      if (cat !== 'all' && t.cat !== cat) return '';
+      return '<button type="button" class="card card-link tut" data-i="' + i + '">' +
+        '<div class="icon" aria-hidden="true">' + t.icon + '</div>' +
+        '<div class="meta"><span class="badge">' + LABEL[t.cat] + '</span><span class="muted small">' + t.level + ' · ' + t.mins + ' min</span></div>' +
+        '<h3>' + t.title + '</h3><p>' + t.intro + '</p><span class="more">Open guide →</span></button>';
+    }).join('');
   }
-};
-
-function openTut(id) {
-  const tut = tutorials[id];
-  document.getElementById('modal-title').textContent = tut.title;
-  document.getElementById('modal-body').innerHTML = tut.steps.map((s, i) => `
-    <div class="tut-step">
-      <div class="tut-step-num">${i + 1}</div>
-      <div>
-        <div class="tut-step-title">${s.title}</div>
-        <div class="tut-step-desc">${s.desc}</div>
-        ${s.code ? `<code class="tut-code">${s.code}</code>` : ''}
-        ${s.tip ? `<div class="tut-tip">💡 <strong>Tip:</strong> ${s.tip}</div>` : ''}
-      </div>
-    </div>`).join('');
-  document.getElementById('tut-modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeTut() {
-  document.getElementById('tut-modal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-document.getElementById('tut-modal').addEventListener('click', e => {
-  if (e.target === document.getElementById('tut-modal')) closeTut();
-});
-
-function filterTuts(cat, btn) {
-  document.querySelectorAll('.tut-cat').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.tut-card').forEach(c => {
-    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'block' : 'none';
+  function open(i) {
+    var t = TUTORIALS[i];
+    document.getElementById('dlg-title').textContent = t.title;
+    document.getElementById('dlg-body').innerHTML = t.steps.map(function (s, k) {
+      return '<div class="tstep"><span class="n">' + (k + 1) + '</span><div><h3>' + s.title + '</h3><p>' + s.desc + '</p>' +
+        (s.tip ? '<div class="tip">💡 ' + s.tip + '</div>' : '') + '</div></div>';
+    }).join('');
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  document.querySelector('.chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    this.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+    render(b.getAttribute('data-cat'));
   });
-}
+  grid.addEventListener('click', function (e) { var c = e.target.closest('.tut'); if (c) open(+c.getAttribute('data-i')); });
+  dlg.querySelector('.dlg-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  render('all');
+})();
 </script>
-<script src="js/smartkembo-ai.js" defer></script>
 </body>
 </html>
