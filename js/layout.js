@@ -116,11 +116,71 @@
       '</div></footer>';
   }
 
+
+  // ── Animated hero background: soft glow, grid, rings and falling particles ──
+  function heroFx() {
+    var heroes = document.querySelectorAll('section.hero');
+    if (!heroes.length) return;
+    var water = here === 'water';
+    heroes.forEach(function (h) {
+      if (h.querySelector('.hero-fx')) return;
+      var html = '<div class="hero-fx" aria-hidden="true"><div class="fx-grid"></div><span class="fx-orb o1"></span><span class="fx-orb o2"></span>' +
+        '<span class="fx-ring r1"></span><span class="fx-ring r2"></span><span class="fx-ring r3"></span>';
+      // Deterministic spread so it looks designed, not random noise
+      var n = window.innerWidth < 700 ? 9 : 16;
+      for (var i = 0; i < n; i++) {
+        var left = (i < n * 0.65) ? 52 + ((i * 37) % 46) : 4 + ((i * 29) % 44);   // most on the right
+        var dur = 6 + ((i * 7) % 7), delay = -((i * 1.7) % dur), size = 1 + (i % 3);
+        html += '<i class="' + (water ? 'fx-drop' : 'fx-fall') + '" style="left:' + left + '%;animation-duration:' + dur + 's;animation-delay:' + delay.toFixed(1) + 's;--s:' + size + '"></i>';
+      }
+      html += '</div>';
+      h.insertAdjacentHTML('afterbegin', html);
+    });
+  }
+
+  // ── Announcement bar (posted from Super Admin → Content → Announcement, channel Website) ──
+  function announcements() {
+    if (here === 'ai') return;
+    var API = 'https://smartkembo-proxy.givensmartkembo.workers.dev/api';
+    var hidden = [];
+    try { hidden = JSON.parse(localStorage.getItem('sk_ann_hidden') || '[]'); } catch (e) {}
+    fetch(API + '/content/public?type=announcement&limit=3', { mode: 'cors' })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      .then(function (res) {
+        if (!res || !res.data || !res.data.length) return;
+        var list = res.data.filter(function (p) { return hidden.indexOf(String(p.id)) < 0; });
+        if (!list.length) return;
+        var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+        var items = list.map(function (p) {
+          var body = String(p.body || '').replace(/\s+/g, ' ').trim();
+          if (body.length > 140) body = body.slice(0, 140) + '…';
+          var link = /^https:\/\//.test(p.cta_url || '') ? ' <a href="' + esc(p.cta_url) + '" target="_blank" rel="noopener">' + esc(p.cta_label || 'Learn more') + ' →</a>' : '';
+          return '<span class="ann-item"><b>' + esc(p.title) + '</b>' + (body ? ' — ' + esc(body) : '') + link + '</span>';
+        }).join('<span class="ann-sep">•</span>');
+        var bar = document.createElement('div');
+        bar.className = 'sk-announce';
+        bar.setAttribute('role', 'region');
+        bar.setAttribute('aria-label', 'Announcement');
+        bar.innerHTML = '<span class="ann-label"><i></i>LIVE</span>' +
+          '<div class="ann-viewport"><div class="ann-track"><div class="ann-run">' + items + '</div><div class="ann-run" aria-hidden="true">' + items + '</div></div></div>' +
+          '<button class="ann-close" type="button" aria-label="Hide announcement">✕</button>';
+        document.body.insertBefore(bar, document.body.firstChild);
+        var run = bar.querySelector('.ann-run');
+        bar.querySelector('.ann-track').style.animationDuration = Math.max(18, Math.round(run.scrollWidth / 60)) + 's';
+        bar.querySelector('.ann-close').addEventListener('click', function () {
+          try { localStorage.setItem('sk_ann_hidden', JSON.stringify(hidden.concat(list.map(function (p) { return String(p.id); })).slice(-30))); } catch (e) {}
+          bar.remove();
+        });
+      });
+  }
+
   function mount() {
     if (document.body.getAttribute('data-layout') === 'none') return;
     if (!document.querySelector('.sk-header')) document.body.insertAdjacentHTML('afterbegin', header());
     var closeBtn = document.querySelector('.sk-menu-close');
     if (!document.querySelector('.sk-footer') && document.body.getAttribute('data-footer') !== 'none') document.body.insertAdjacentHTML('beforeend', footer());
+    heroFx();
+    announcements();
     var btn = document.querySelector('.sk-menu-btn'), panel = document.getElementById('sk-mobile');
     if (btn && panel) {
       var set = function (open) {
@@ -153,7 +213,7 @@
   // SmartKembo AI chat bubble (not on the AI page itself)
   if (here !== 'ai') {
     var s = document.createElement('script');
-    s.src = '/js/smartkembo-ai.js?v=20261203b';
+    s.src = '/js/smartkembo-ai.js?v=20261203c';
     s.defer = true;
     document.head.appendChild(s);
   }
