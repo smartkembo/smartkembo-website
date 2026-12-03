@@ -84,7 +84,11 @@ p { margin: 0 0 14px; color: var(--text-2); }
 @media (max-width: 1060px) {
   .sk-nav, .sk-actions .hide-m { display: none; }
   .sk-menu-btn { display: inline-flex; }
-  .sk-mobile { position: fixed; inset: var(--header-h) 0 0 0; background: var(--bg); z-index: 99; padding: 16px 16px 32px; overflow-y: auto; border-top: 1px solid var(--border); }
+  .sk-header .wrap { gap: 10px; }
+  .sk-actions { gap: 6px; }
+  .sk-mobile { position: fixed; inset: 0; background: var(--bg); z-index: 1000; padding: 0 16px 32px; overflow-y: auto; }
+  .sk-mobile .m-top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); border-bottom: 1px solid var(--border); margin: 0 -16px 8px; padding: 0 16px; position: sticky; top: 0; background: var(--bg); }
+  .sk-menu-close { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--border-2); background: transparent; color: var(--text); font-size: 20px; cursor: pointer; }
   .sk-mobile.open { display: block; }
   .sk-mobile a.m-link { display: block; padding: 14px 8px; font-size: 18px; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); }
   .sk-mobile a.m-link.active { color: var(--accent); }
@@ -255,3 +259,17 @@ p { margin: 0 0 14px; color: var(--text-2); }
 .mb-0 { margin-bottom: 0; }
 .text-center { text-align: center; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.sk-token .t-short { display: none; }
+@media (max-width: 440px) {
+  .sk-header .wrap { padding: 0 12px; gap: 8px; }
+  .sk-actions { gap: 6px; }
+  .sk-actions .btn-sm { padding: 7px 10px; font-size: 13px; }
+  .sk-token .t-long { display: none; }
+  .sk-token .t-short { display: inline; }
+  .sk-login { border: 1px solid var(--border-2); }
+  .sk-logo { font-size: 17px; gap: 8px; }
+  .sk-logo-mark { width: 32px; height: 32px; }
+  .sk-menu-btn { width: 40px; height: 40px; }
+}
+@media (max-width: 340px) { .sk-logo > span:not(.sk-logo-mark) { display: none; } }
