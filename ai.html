@@ -300,7 +300,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
     <span id="newChatLabel">New chat</span>
   </button>
-  <div class="side-hint" id="sideHintText">Uliza chochote. Kwa SmartKembo: WiFi, Maji, Duka/POS na bei.</div>
+  <div class="side-hint" id="sideHintText">Ask anything. For SmartKembo: WiFi, Water, Shop/POS and pricing.</div>
   <div class="brand">
     <b>SmartKembo AI</b>
     <a href="https://www.smartkembo.com">www.smartkembo.com</a>
@@ -373,7 +373,8 @@
   // applied consistently across the whole page (labels, hello screen,
   // starter chips, placeholder, feedback) instead of a fixed language.
   var browserLang = (navigator.language || 'en').toLowerCase();
-  var preferSw = browserLang.indexOf('sw') === 0;
+  // English is the default interface. The assistant still answers in Swahili when the user writes in Swahili.
+  var preferSw = false; void browserLang;
   var STR_SW = {
     online: 'Mtandaoni',
     helloTitle: 'Nikusaidieje?',
