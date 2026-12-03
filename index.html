@@ -31,6 +31,50 @@
     .glance tr { display: block; border-bottom: 1px solid var(--border); padding: 10px 0; }
     .glance td { display: block; border: 0; padding: 4px 18px; }
   }
+  .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .svc { display: flex; flex-direction: column; gap: 4px; padding: 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); text-decoration: none; color: var(--text-2); transition: border-color .15s, transform .15s; }
+  a.svc:hover { border-color: var(--accent); transform: translateY(-2px); color: var(--text-2); }
+  .svc b { color: var(--text); font-size: 17px; }
+  .svc span { font-size: 14px; color: var(--text-3); }
+  .svc .svc-i { font-size: 28px; margin-bottom: 6px; color: inherit; }
+  .svc.soon { opacity: .75; }
+  .svc.soon .badge { align-self: flex-start; margin-top: 4px; }
+  @media (max-width: 900px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 380px) { .svc { padding: 16px; } .svc b { font-size: 15px; } }
+  .fr-title { font-size: clamp(24px, 3vw, 32px); margin: 14px 0 10px; }
+  .fr-text { color: var(--text-2); font-size: 17px; margin-bottom: 16px; }
+  .price-from { margin: 16px 0 18px; font-size: 15px; color: var(--text-3); }
+  .price-from b { color: var(--text); }
+  .feature-visual .dash-top { margin-bottom: 4px; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat-row div { background: var(--surface-3); border-radius: 10px; padding: 12px; }
+  .stat-row b { display: block; color: var(--text); font-size: 17px; }
+  .stat-row span { font-size: 12px; color: var(--text-3); }
+  .mock-note { font-size: 12px; color: var(--text-3); margin: 0; text-align: right; }
+  .litre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .litre-grid div { background: var(--surface-3); border-radius: 10px; padding: 14px; border: 1px solid transparent; }
+  .litre-grid div.on { border-color: var(--accent); background: var(--accent-soft); }
+  .litre-grid b { display: block; color: var(--text); font-size: 18px; }
+  .litre-grid span { font-size: 13px; color: var(--text-3); }
+  .flow { display: grid; gap: 6px; font-size: 13px; color: var(--text-3); }
+  .flow-bar { height: 10px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+  .flow-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .sub-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 36px 0 16px; }
+  .sub-head:first-of-type { margin-top: 0; }
+  .sub-head h3 { font-size: 20px; margin: 0; }
+  .sub-head a { white-space: nowrap; font-weight: 600; }
+  .art .art-img, .part .part-img { height: 130px; border-radius: 12px; background: var(--surface-3); display: grid; place-items: center; font-size: 36px; margin-bottom: 14px; overflow: hidden; }
+  .art .art-img img, .part .part-img img { width: 100%; height: 100%; object-fit: cover; }
+  .art .art-cat { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .art b, .part b { display: block; color: var(--text); font-size: 17px; margin-bottom: 6px; }
+  .art p { margin: 0; color: var(--text-3); font-size: 15px; }
+  .part span { display: block; color: var(--text-3); font-size: 14px; }
+  .part em { display: block; font-style: normal; color: var(--accent); font-weight: 700; margin-top: 10px; }
+  @media (max-width: 640px) { #home-products { grid-template-columns: 1fr 1fr; } .part .part-img { height: 100px; } .part b { font-size: 15px; } }
+  .extra { margin-top: 36px; }
+  .dash .tag, .feature-visual .tag { white-space: nowrap; }
+  .stat-row b { white-space: nowrap; }
+  @media (max-width: 480px) { .stat-row { gap: 6px; } .stat-row div { padding: 10px 8px; } .stat-row b { font-size: 14px; } .stat-row span { font-size: 11px; } .art .art-img { height: 100px; } }
 </style>
 </head>
 <body>
@@ -42,7 +86,7 @@
       <div>
         <span class="eyebrow">Smart vending · Made in Tanzania</span>
         <h1>Let your business <span class="hl">sell by itself</span>.</h1>
-        <p class="lead">SmartKembo connects your WiFi router, water machine or shop counter to mobile money. Customers pay by phone, the service is delivered automatically, and you see every sale from your own phone.</p>
+        <p class="lead">SmartKembo connects your WiFi router, water machine or shop to mobile money — and helps you learn and build with electronics. Customers pay by phone, the service is delivered automatically, and you see every sale from your own phone.</p>
         <div class="btn-row">
           <a href="/get-started" class="btn btn-primary btn-lg">Get started</a>
           <a href="https://wa.me/255767830319" class="btn btn-outline btn-lg" target="_blank" rel="noopener" data-contact="whatsapp">Ask on WhatsApp</a>
@@ -59,51 +103,139 @@
     </div>
   </section>
 
-  <!-- PRODUCTS -->
-  <section class="section section-alt" id="products">
+  <!-- ALL SERVICES AT A GLANCE -->
+  <section class="section section-alt" id="services">
     <div class="wrap">
       <div class="section-head center">
-        <span class="eyebrow">What we offer</span>
-        <h2>Pick what you want to automate</h2>
-        <p class="lead">Start with one. Add the others later from the same account.</p>
+        <span class="eyebrow">Everything we do</span>
+        <h2>All SmartKembo services</h2>
+        <p class="lead">Pick one to start. Add the others later from the same account.</p>
       </div>
-      <div class="grid grid-3">
-        <a class="card card-link prod-card" href="/wifi">
-          <div class="icon" aria-hidden="true">📶</div>
-          <h3>WiFi Vending</h3>
-          <p>For cafés, hotels, hostels, schools and shops that share internet.</p>
+      <div class="svc-grid">
+        <a class="svc" href="#wifi"><span class="svc-i">📶</span><b>WiFi Vending</b><span>Sell internet time automatically</span></a>
+        <a class="svc" href="#water"><span class="svc-i">💧</span><b>Water Vending</b><span>Sell water by the litre</span></a>
+        <a class="svc" href="#shop"><span class="svc-i">🛒</span><b>Shop &amp; POS</b><span>Sales, stock and staff</span></a>
+        <a class="svc" href="#shop"><span class="svc-i">🌐</span><b>Online Shop</b><span>Customers order by phone</span></a>
+        <a class="svc" href="#electronics"><span class="svc-i">🔬</span><b>Electronics Hub</b><span>Guides and IoT projects</span></a>
+        <a class="svc" href="#electronics"><span class="svc-i">🧰</span><b>Electronics Shop</b><span>Boards, sensors, modules</span></a>
+        <a class="svc" href="/ai"><span class="svc-i">🤖</span><b>SmartKembo AI</b><span>Ask anything, any time</span></a>
+        <div class="svc soon"><span class="svc-i">⚡</span><b>Power Vending</b><span class="badge">Coming soon</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENDING MODULES -->
+  <section class="section" id="modules">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Vending platform</span>
+        <h2>Customers pay by phone. The service delivers itself.</h2>
+        <p class="lead">Every module works 24/7, sends the money straight to your number and shows every sale on your phone.</p>
+      </div>
+
+      <div class="feature-row" id="wifi">
+        <div>
+          <span class="badge">📶 WiFi Vending</span>
+          <h3 class="fr-title">Sell WiFi automatically</h3>
+          <p class="fr-text">Customers connect, choose a package and pay by mobile money. The internet starts in seconds and stops when their time ends. No staff needed.</p>
           <ul class="checklist">
-            <li>Customers buy time and pay by phone</li>
-            <li>Internet starts in seconds, stops when time ends</li>
             <li>Works with your MikroTik router</li>
+            <li>M-Pesa, Mixx by Yas, Airtel Money and HaloPesa</li>
+            <li>Each voucher is locked to one phone</li>
+            <li>Your own branded login page</li>
+            <li>Live sales, customers and online users</li>
           </ul>
           <p class="price-from">From <b>TSh 30,000</b> / month</p>
-          <span class="more">See WiFi Vending →</span>
-        </a>
-        <a class="card card-link prod-card" href="/water">
-          <div class="icon" aria-hidden="true">💧</div>
-          <h3>Water Vending</h3>
-          <p>For water points, kiosks, boreholes and estates.</p>
+          <div class="btn-row"><a href="/wifi" class="btn btn-primary">See WiFi Vending</a><a href="/get-started#wifi" class="btn btn-outline">Get started</a></div>
+        </div>
+        <div class="feature-visual" aria-label="Example WiFi dashboard">
+          <div class="dash-top"><b>📶 WiFi dashboard</b><span class="tag tag-ok">● Live</span></div>
+          <div class="stat-row"><div><b>48</b><span>Customers today</span></div><div><b>TSh 62,500</b><span>Sales today</span></div><div><b>17</b><span>Online now</span></div></div>
+          <div class="mock-row"><div><b>3 hours</b><br><span>0754 ••• 210 · M-Pesa</span></div><span class="tag tag-ok">TSh 1,000</span></div>
+          <div class="mock-row"><div><b>1 day</b><br><span>0715 ••• 882 · Mixx by Yas</span></div><span class="tag tag-ok">TSh 2,500</span></div>
+          <p class="mock-note">Example only</p>
+        </div>
+      </div>
+
+      <div class="feature-row flip" id="water">
+        <div>
+          <span class="badge">💧 Water Vending</span>
+          <h3 class="fr-title">Sell water by the litre</h3>
+          <p class="fr-text">Smart SWV machines take coins, cards or phone payments. The valve opens for exactly the litres paid for, then closes by itself.</p>
           <ul class="checklist">
-            <li>Pay with coins, card or phone</li>
-            <li>Machine gives exactly the litres paid for</li>
+            <li>Coins, card or mobile money</li>
+            <li>Set your own price per litre</li>
+            <li>Automatic valve and flow control</li>
+            <li>Daily and weekly sales reports</li>
             <li>Own a machine by paying as you sell</li>
           </ul>
-          <p class="price-from">Machine works <b>without a monthly fee</b></p>
-          <span class="more">See Water Vending →</span>
-        </a>
-        <a class="card card-link prod-card" href="/pos-system">
-          <div class="icon" aria-hidden="true">🛒</div>
-          <h3>Shop &amp; POS</h3>
-          <p>For any shop selling goods — one counter or many branches.</p>
+          <p class="price-from">Machine works <b>without a monthly fee</b> · online dashboard optional</p>
+          <div class="btn-row"><a href="/water" class="btn btn-primary">See Water Vending</a><a href="/apply-water" class="btn btn-outline">Apply for a machine</a></div>
+        </div>
+        <div class="feature-visual" aria-label="Example water machine screen">
+          <div class="dash-top"><b>💧 SWV machine</b><span class="tag tag-ok">● Online</span></div>
+          <div class="litre-grid">
+            <div><b>TSh 50</b><span>1 litre</span></div><div><b>TSh 100</b><span>2 litres</span></div>
+            <div><b>TSh 250</b><span>5 litres</span></div><div class="on"><b>TSh 500</b><span>10 litres</span></div>
+          </div>
+          <div class="flow"><div class="flow-bar"><i style="width:64%"></i></div><span>Dispensing 6.4 of 10 L</span></div>
+          <p class="mock-note">Example only</p>
+        </div>
+      </div>
+
+      <div class="feature-row" id="shop">
+        <div>
+          <span class="badge">🛒 Shop &amp; POS · SmartKembo Duka</span>
+          <h3 class="fr-title">Run your shop from your phone</h3>
+          <p class="fr-text">Scan products, track stock and give each staff member their own login. Add an online shop link so customers can order by phone too.</p>
           <ul class="checklist">
-            <li>Scan barcodes with a phone camera</li>
-            <li>Stock, staff and sales in one place</li>
+            <li>Scan barcodes with a phone camera or scanner</li>
+            <li>One shop or many branches, one account</li>
+            <li>Staff accounts with limited access</li>
+            <li>Low-stock alerts and discount tracking</li>
             <li>Your own online shop link for customers</li>
           </ul>
           <p class="price-from">From <b>TSh 25,000</b> / month</p>
-          <span class="more">See Shop &amp; POS →</span>
-        </a>
+          <div class="btn-row"><a href="/pos-system" class="btn btn-primary">See Shop &amp; POS</a><a href="/apply-shop" class="btn btn-outline">Apply now</a></div>
+        </div>
+        <div class="feature-visual" aria-label="Example shop dashboard">
+          <div class="dash-top"><b>🛒 Shop dashboard</b><span class="tag tag-ok">● Live</span></div>
+          <div class="stat-row"><div><b>36</b><span>Sales today</span></div><div><b>TSh 418,000</b><span>Revenue</span></div><div><b>3</b><span>Low stock</span></div></div>
+          <div class="mock-row"><div><b>Sale #1024</b><br><span>Sugar 1 kg × 2 · Rice 1 kg</span></div><span class="tag tag-ok">TSh 9,900</span></div>
+          <div class="mock-row"><div><b>🌐 Online order</b><br><span>Customer will collect today</span></div><span class="tag tag-info">New</span></div>
+          <p class="mock-note">Example only</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELECTRONICS -->
+  <section class="section section-alt" id="electronics">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Electronics</span>
+        <h2>Learn, build and buy the parts</h2>
+        <p class="lead">Guides for Arduino, ESP32, Raspberry Pi and IoT, plus the components to build your own projects.</p>
+      </div>
+
+      <div class="sub-head"><h3>🔬 Electronics Hub — latest guides</h3><a href="/electronics">View all →</a></div>
+      <div class="grid grid-3" id="home-articles">
+        <a class="card card-link art" href="/electronics"><div class="art-img">📝</div><span class="art-cat">Guides</span><b>Tutorials and IoT projects</b><p>Step-by-step guides for beginners and builders.</p></a>
+        <a class="card card-link art" href="/tutorials"><div class="art-img">🎓</div><span class="art-cat">SmartKembo</span><b>How to use SmartKembo</b><p>Short guides for WiFi, Water and Shop owners.</p></a>
+        <a class="card card-link art" href="/ai"><div class="art-img">🤖</div><span class="art-cat">Help</span><b>Ask SmartKembo AI</b><p>Get answers about electronics or our products.</p></a>
+      </div>
+
+      <div class="sub-head"><h3>🧰 Electronics Shop — popular parts</h3><a href="/shop">View all →</a></div>
+      <div class="grid grid-4" id="home-products">
+        <a class="card card-link part" href="/shop"><div class="part-img">🔌</div><b>Arduino Uno R3</b><span>Perfect for beginners</span><em>TSh 35,000</em></a>
+        <a class="card card-link part" href="/shop"><div class="part-img">🍓</div><b>Raspberry Pi 4 (4GB)</b><span>Quad-core, ideal for IoT</span><em>TSh 250,000</em></a>
+        <a class="card card-link part" href="/shop"><div class="part-img">📡</div><b>ESP32 WiFi Module</b><span>WiFi + Bluetooth for IoT</span><em>TSh 22,000</em></a>
+        <a class="card card-link part" href="/shop"><div class="part-img">📶</div><b>SIM800L GSM Module</b><span>GSM/GPRS for SMS and payments</span><em>TSh 28,000</em></a>
+      </div>
+
+      <div class="grid grid-2 extra">
+        <a class="card card-link" href="/ai"><div class="icon" aria-hidden="true">🤖</div><h3>SmartKembo AI</h3><p>Ask questions about our products, electronics or your business — any time, in English or Swahili.</p><span class="more">Open the assistant →</span></a>
+        <div class="card"><div class="icon" aria-hidden="true">⚡</div><h3>Power Vending <span class="badge">Coming soon</span></h3><p>Prepaid electricity for rentals, markets and shared spaces. Tell us if you want to be one of the first to try it.</p><a class="more" href="https://wa.me/255767830319?text=I%20am%20interested%20in%20Power%20Vending" target="_blank" rel="noopener">Tell us on WhatsApp →</a></div>
       </div>
     </div>
   </section>
@@ -159,20 +291,6 @@
     </div>
   </section>
 
-  <!-- LEARN & BUILD -->
-  <section class="section section-alt">
-    <div class="wrap">
-      <div class="section-head center">
-        <span class="eyebrow">Learn &amp; build</span>
-        <h2>More than vending</h2>
-      </div>
-      <div class="grid grid-3">
-        <a class="card card-link" href="/electronics"><div class="icon" aria-hidden="true">🔬</div><h3>Electronics Hub</h3><p>Guides and projects for Arduino, ESP32, Raspberry Pi and IoT.</p><span class="more">Start learning →</span></a>
-        <a class="card card-link" href="/shop"><div class="icon" aria-hidden="true">🧰</div><h3>Electronics Shop</h3><p>Boards, sensors and modules. Add to cart and order on WhatsApp.</p><span class="more">Browse parts →</span></a>
-        <a class="card card-link" href="/ai"><div class="icon" aria-hidden="true">🤖</div><h3>SmartKembo AI</h3><p>Ask questions about our products, electronics or your business — any time.</p><span class="more">Open the assistant →</span></a>
-      </div>
-    </div>
-  </section>
 
   <!-- FAQ -->
   <section class="section">
@@ -203,5 +321,38 @@
     </div>
   </section>
 </main>
+<script>
+// Electronics Hub & Shop: show the latest posts from the SmartKembo admin (falls back to the examples above)
+(function () {
+  var API = 'https://smartkembo-proxy.givensmartkembo.workers.dev/api';
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function img(u, fb) { return (u && /^https:\/\//.test(u)) ? '<img src="' + esc(u) + '" alt="" loading="lazy">' : fb; }
+  function get(type, n, cb) {
+    fetch(API + '/content/public?type=' + type + '&limit=' + n, { mode: 'cors' })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      .then(function (res) { if (res && res.data && res.data.length) cb(res.data.slice(0, n)); });
+  }
+  // Replace the first cards with real posts; keep the example cards to fill any empty spaces
+  function fill(id, html) {
+    var box = document.getElementById(id), kids = [].slice.call(box.children);
+    var tmp = document.createElement('div'); tmp.innerHTML = html.join('');
+    [].slice.call(tmp.children).forEach(function (el, i) { if (kids[i]) box.replaceChild(el, kids[i]); });
+  }
+  get('article', 3, function (list) {
+    fill('home-articles', list.map(function (p) {
+      var ex = (p.body || '').replace(/\s+/g, ' ').slice(0, 110);
+      return '<a class="card card-link art" href="/electronics"><div class="art-img">' + img(p.image_url, '📝') + '</div>' +
+        '<span class="art-cat">' + esc(p.category || 'Guide') + '</span><b>' + esc(p.title) + '</b><p>' + esc(ex) + (ex.length >= 110 ? '…' : '') + '</p></a>';
+    }));
+  });
+  get('product', 4, function (list) {
+    fill('home-products', list.map(function (p) {
+      var price = p.price ? 'TSh ' + Number(p.price).toLocaleString('en-US') : '';
+      return '<a class="card card-link part" href="/shop"><div class="part-img">' + img(p.image_url, '📦') + '</div>' +
+        '<b>' + esc(p.title) + '</b><span>' + esc((p.body || '').slice(0, 60)) + '</span>' + (price ? '<em>' + price + '</em>' : '') + '</a>';
+    }));
+  });
+})();
+</script>
 </body>
 </html>
