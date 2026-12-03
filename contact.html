@@ -36,7 +36,7 @@
       <div class="card">
         <div class="way"><div class="icon" aria-hidden="true">💬</div><div><h3>WhatsApp</h3><p><a href="https://wa.me/255767830319" target="_blank" rel="noopener" data-contact="whatsapp">Chat with us</a> — the fastest way to reach us.</p></div></div>
         <div class="way"><div class="icon" aria-hidden="true">📞</div><div><h3>Phone</h3><p><a href="tel:+255767830319" data-contact="phone">+255 767 830 319</a><br><span class="muted">Monday to Friday, 8:00 am – 6:00 pm</span></p></div></div>
-        <div class="way"><div class="icon" aria-hidden="true">✉️</div><div><h3>Email</h3><p><a href="mailto:info@smartkembo.com" data-contact="email">info@smartkembo.com</a></p></div></div>
+        <div class="way"><div class="icon" aria-hidden="true">✉️</div><div><h3>Email</h3><p><a href="mailto:smdsgroups@gmail.com" data-contact="email">smdsgroups@gmail.com</a></p></div></div>
         <div class="way"><div class="icon" aria-hidden="true">✈️</div><div><h3>Telegram</h3><p><a href="https://t.me/smartkembo1" target="_blank" rel="noopener" data-contact="telegram">@smartkembo1</a></p></div></div>
         <div class="way"><div class="icon" aria-hidden="true">📍</div><div><h3>Office</h3><p>Dar es Salaam, Tanzania. We can also visit you.</p></div></div>
       </div>
@@ -92,7 +92,7 @@
     if (!v('c-name') || !v('c-phone') || !v('c-subject') || !v('c-message')) { err.textContent = 'Please fill in all fields marked *.'; return; }
     err.textContent = '';
     var body = 'Name: ' + v('c-name') + '\nPhone: ' + v('c-phone') + '\nTopic: ' + v('c-subject') + '\n\n' + v('c-message');
-    var c = window.SK_CONTACT || { whatsapp: 'https://wa.me/255767830319', email: 'info@smartkembo.com' };
+    var c = window.SK_CONTACT || { whatsapp: 'https://wa.me/255767830319', email: 'smdsgroups@gmail.com' };
     if (via === 'email') location.href = 'mailto:' + c.email + '?subject=' + encodeURIComponent('SmartKembo: ' + v('c-subject')) + '&body=' + encodeURIComponent(body);
     else window.open(c.whatsapp + '?text=' + encodeURIComponent(body), '_blank', 'noopener');
   });
