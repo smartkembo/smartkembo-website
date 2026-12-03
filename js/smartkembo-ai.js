@@ -1,3 +1,4 @@
+
 /**
  * SmartKembo AI — Chat Widget
  * v2: polished "pro" visual redesign — same API/logic as before.
@@ -33,7 +34,8 @@
     // (navigator.language), applied consistently to every label, greeting
     // and message in the widget — not a bilingual mash-up of both.
     var browserLang = (navigator.language || 'en').toLowerCase();
-    var preferSw = browserLang.indexOf('sw') === 0;
+    // English is the default interface. The assistant still answers in Swahili when the user writes in Swahili.
+    var preferSw = false; void browserLang;
     var STR_SW = {
       headerStatus: "Mtandaoni · SMD's SmartKembo",
       placeholder: 'Andika ujumbe…',
@@ -70,7 +72,7 @@
       handoffBtn: '💬 Ongea na binadamu (WhatsApp)'
     };
     var STR_EN = {
-      headerStatus: "Online · SMD's SmartKembo",
+      headerStatus: "Online · SmartKembo",
       placeholder: 'Write a message…',
       greeting: '👋 Hello! I am SmartKembo AI.\n\nHow can I help you today?\n\n📶 WiFi Vending\n💧 Water Vending\n🛒 Shop & POS\n💳 Pricing',
       continuePrompt: 'Would you like to ask anything else?',
