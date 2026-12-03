@@ -13,7 +13,7 @@
     phoneHref: 'tel:+255767830319',
     whatsapp: 'https://wa.me/255767830319',
     telegram: 'https://t.me/smartkembo1',
-    email: 'info@smartkembo.com',
+    email: 'smdsgroups@gmail.com',
     city: 'Dar es Salaam, Tanzania',
   };
   var LOGIN = 'https://smartkembo-app.vercel.app/login-owner.html';
@@ -48,17 +48,19 @@
       '<header class="sk-header"><div class="wrap">' + LOGO +
       '<nav class="sk-nav" aria-label="Main">' + links + '</nav>' +
       '<div class="sk-actions">' +
-        '<a href="/lipa-token" class="btn btn-outline btn-sm">💧 Pay token</a>' +
-        '<a href="' + LOGIN + '" class="btn btn-ghost btn-sm hide-m">Log in</a>' +
+        '<a href="/lipa-token" class="btn btn-outline btn-sm sk-token" aria-label="Pay machine token">💧 <span class="t-long">Pay token</span><span class="t-short">Token</span></a>' +
+        '<a href="' + LOGIN + '" class="btn btn-ghost btn-sm sk-login">Log in</a>' +
         '<a href="/get-started" class="btn btn-primary btn-sm hide-m">Get started</a>' +
         '<button class="sk-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sk-mobile">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
-      '</div></div>' +
-      '<div class="sk-mobile" id="sk-mobile">' + mlinks +
+      '</div></div></header>' +
+      '<div class="sk-mobile" id="sk-mobile" role="dialog" aria-modal="true" aria-label="Menu">' +
+        '<div class="m-top">' + LOGO + '<button class="sk-menu-close" type="button" aria-label="Close menu">✕</button></div>' + mlinks +
         '<div class="m-actions">' +
           '<a href="/get-started" class="btn btn-primary btn-lg">Get started</a>' +
           '<a href="' + LOGIN + '" class="btn btn-outline btn-lg">Log in</a>' +
-        '</div></div></header>';
+          '<a href="/lipa-token" class="btn btn-outline btn-lg">💧 Pay token</a>' +
+        '</div></div>';
   }
 
   function footer() {
@@ -91,6 +93,7 @@
   function mount() {
     if (document.body.getAttribute('data-layout') === 'none') return;
     if (!document.querySelector('.sk-header')) document.body.insertAdjacentHTML('afterbegin', header());
+    var closeBtn = document.querySelector('.sk-menu-close');
     if (!document.querySelector('.sk-footer') && document.body.getAttribute('data-footer') !== 'none') document.body.insertAdjacentHTML('beforeend', footer());
     var btn = document.querySelector('.sk-menu-btn'), panel = document.getElementById('sk-mobile');
     if (btn && panel) {
@@ -101,6 +104,7 @@
         document.body.style.overflow = open ? 'hidden' : '';
       };
       btn.addEventListener('click', function () { set(!panel.classList.contains('open')); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { set(false); });
       panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     }
