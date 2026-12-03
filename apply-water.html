@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apply for Your Water Vending Machine — SMD's SmartKembo</title>
+<title>Apply for Your Water Vending Machine — SmartKembo</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/layout.js" defer></script>
 <style>
-:root{--navy:#06101E;--navy2:#0C1A2E;--navy3:#112238;--cyan:#00C8E8;--cyan2:rgba(0,200,232,0.08);--white:#F2F8FF;--gray1:rgba(255,255,255,0.55);--gray2:rgba(255,255,255,0.25);--gray3:rgba(255,255,255,0.07);--border:rgba(0,200,232,0.1);--b2:rgba(0,200,232,0.2);--blue:#60A5FA;--blue2:rgba(96,165,250,0.08);--blue3:rgba(96,165,250,0.15);}
+:root{--navy:#06101E;--navy2:#0C1A2E;--navy3:#112238;--cyan:#00C8E8;--cyan2:rgba(0,200,232,0.08);--white:#F2F8FF;--gray1:rgba(255,255,255,0.75);--gray2:rgba(255,255,255,0.5);--gray3:rgba(255,255,255,0.07);--border:rgba(0,200,232,0.1);--b2:rgba(0,200,232,0.2);--blue:#60A5FA;--blue2:rgba(96,165,250,0.08);--blue3:rgba(96,165,250,0.15);}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--navy);color:var(--white);min-height:100vh;line-height:1.6;}
@@ -177,16 +179,8 @@ textarea.form-control{resize:vertical;min-height:80px;line-height:1.6;}
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<main id="main">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="/" class="logo">
-      <div class="logo-mark"><svg viewBox="0 0 40 40" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="20" rx="14" ry="6" stroke="#06101E" stroke-width="2"/><ellipse cx="20" cy="20" rx="14" ry="6" stroke="#06101E" stroke-width="2" transform="rotate(60,20,20)"/><ellipse cx="20" cy="20" rx="14" ry="6" stroke="#06101E" stroke-width="2" transform="rotate(120,20,20)"/><circle cx="20" cy="20" r="4" fill="#06101E"/><circle cx="20" cy="20" r="2" fill="#00C8E8"/><circle cx="34" cy="20" r="2.5" fill="#06101E"/><circle cx="9" cy="10" r="2.5" fill="#06101E"/><circle cx="9" cy="30" r="2.5" fill="#06101E"/></svg></div>
-      <div class="logo-name">Smart<span>Kembo</span></div>
-    </a>
-    <a href="/water" class="nav-back">← Water Vending</a>
-  </div>
-</nav>
 
 <div class="page">
 
@@ -196,7 +190,7 @@ textarea.form-control{resize:vertical;min-height:80px;line-height:1.6;}
     <div>
       <div class="dev-badge" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.2);color:#22C55E"><div class="dev-dot" style="background:#22C55E"></div>Live Now</div>
       <div class="banner-title">Water Vending is LIVE — Apply for Your Machine</div>
-      <div class="banner-desc">Mashine zetu tayari zinafanya kazi — kupokea sarafu, kadi ya RFID, na Lipa kwa Simu (M-Pesa/Tigo/Airtel), pamoja na dashibodi ya wakati halisi. Jaza fomu hii na tutawasiliana nawe ndani ya siku 2 kupanga usakinishaji.</div>
+      <div class="banner-desc">Our machines accept coins, reloadable cards and mobile money, with a live online dashboard. Fill in this form and we will contact you within 2 days to plan the installation.</div>
     </div>
   </div>
 
@@ -213,11 +207,11 @@ textarea.form-control{resize:vertical;min-height:80px;line-height:1.6;}
       <div class="form-body">
         <div id="alert" class="alert alert-error"></div>
 
-        <div class="section-label">Chagua Mashine (Modeli)</div>
-        <p style="font-size:12px;color:var(--gray1);margin:-6px 0 14px;line-height:1.6">Angalia picha na sifa za mashine zilizopo, kisha chagua unayotaka. Unaweza pia kuendelea bila kuchagua.</p>
-        <div id="models-loading" class="models-loading">Inapakia modeli za mashine...</div>
+        <div class="section-label">Choose a machine model</div>
+        <p style="font-size:12px;color:var(--gray1);margin:-6px 0 14px;line-height:1.6">Look at the available machines and pick one. You can also continue without choosing.</p>
+        <div id="models-loading" class="models-loading">Loading machine models…</div>
         <div id="models-grid" class="models-grid" style="display:none"></div>
-        <div id="models-empty" class="models-empty" style="display:none">Hakuna modeli zilizochapishwa bado. Wasiliana nasi baada ya kuwasilisha ombi.</div>
+        <div id="models-empty" class="models-empty" style="display:none">No models are listed yet. We will advise you after you apply.</div>
         <input type="hidden" id="selected-model-id" value="">
 
         <div class="divider"></div>
@@ -304,32 +298,32 @@ textarea.form-control{resize:vertical;min-height:80px;line-height:1.6;}
             </select>
           </div>
           <div class="form-group fg-full" id="acquire-group">
-            <label class="form-label">Utapataje mashine? / How will you get the machine?</label>
+            <label class="form-label">How would you like to get the machine?</label>
             <div class="radio-grid">
               <label class="radio-opt" onclick="selectRadio(this,'acquire'); onAcquireChange()">
                 <input type="radio" name="acquire" value="cash">
                 <div class="ro-dot"></div>
                 <div class="ro-icon">💵</div>
-                <div><div class="ro-text">Nunua moja kwa moja</div><div class="ro-sub">Lipa bei ya mashine yote</div></div>
+                <div><div class="ro-text">Buy outright</div><div class="ro-sub">Pay the full machine price</div></div>
               </label>
               <label class="radio-opt" onclick="selectRadio(this,'acquire'); onAcquireChange()">
                 <input type="radio" name="acquire" value="loan">
                 <div class="ro-dot"></div>
                 <div class="ro-icon">🤝</div>
-                <div><div class="ro-text">Mkopo</div><div class="ro-sub">Lipa kidogo kidogo kadri unavyouza</div></div>
+                <div><div class="ro-text">Pay as you sell</div><div class="ro-sub">Token plan — pay over time from sales</div></div>
               </label>
             </div>
             <div id="loan-box">
-              <b>Jinsi mkopo unavyofanya kazi:</b>
+              <b>How the token plan works:</b>
               <ol>
-                <li>Unalipa <b>amana ya mwanzo</b>, na mashine inafungwa kwako. Unapewa pia token ya kwanza ili uanze kuuza maji mara moja.</li>
-                <li>Mashine inafanya kazi kwa <b>token</b>: unanunua token kwenye website kwa kiasi chochote, na SmartKembo inachukua <b>asilimia ya kila sarafu</b> ya mauzo yako.</li>
-                <li>Jumla ya malipo yako ikifika kiasi mtakachokubaliana, <b>mashine inakuwa yako kabisa</b> na haihitaji token tena.</li>
+                <li>You pay a <b>starting deposit</b> and we install the machine. You also get a first token so you can start selling straight away.</li>
+                <li>The machine runs on <b>tokens</b>: you buy tokens on our website for any amount, and a <b>share of each sale</b> goes towards the machine.</li>
+                <li>When your total payments reach the agreed amount, <b>the machine is yours</b> and no longer needs tokens.</li>
               </ol>
-              Asilimia, amana na jumla ya kulipa mtakubaliana na SmartKembo kabla ya kufunga mashine.
+              The share, deposit and total are agreed with SmartKembo before installation.
               <div style="margin-top:10px">
-                <label class="form-label" for="loan-deposit" style="margin-bottom:4px">Kiasi cha amana unachoweza kulipa sasa (TSh) — si lazima</label>
-                <input class="form-control" id="loan-deposit" type="number" min="0" step="10000" inputmode="numeric" placeholder="mf. 500000">
+                <label class="form-label" for="loan-deposit" style="margin-bottom:4px">Deposit you can pay now (TSh) — optional</label>
+                <input class="form-control" id="loan-deposit" type="number" min="0" step="10000" inputmode="numeric" placeholder="e.g. 500000">
               </div>
             </div>
           </div>
@@ -337,16 +331,16 @@ textarea.form-control{resize:vertical;min-height:80px;line-height:1.6;}
           <div class="form-group" id="plan-form-group">
             <label class="form-label" id="plan-label">Preferred Plan (Subscription)</label>
             <div id="plan-wrap-token-note">
-              <strong>Mashine ya Token</strong> — <em>hakuna ada ya kila mwezi</em>. Malipo ni kwa <strong>token ya salio la mauzo</strong>, inayonunuliwa kwenye website kwa simu.
+              <strong>Token machine</strong> — <em>no monthly fee</em>. You pay with <strong>tokens</strong>, bought on our website by phone.
             </div>
             <div id="plan-wrap-offline-note" style="display:none;font-size:12px;color:var(--gray1);line-height:1.65;padding:10px 12px;background:rgba(148,163,184,0.1);border:1px solid rgba(148,163,184,0.25);border-radius:9px;margin-bottom:8px">
-              <strong>Mashine Offline pekee</strong> — <em>hakuna ada ya kila mwezi</em> na <em>si mfumo wa token</em>. Operesheni ni offline bila subscription.
+              <strong>Offline machine</strong> — <em>no monthly fee</em> and <em>no tokens</em>. It works offline without a subscription.
             </div>
             <select class="form-control" id="plan">
               <option value="" disabled selected>Select plan...</option>
-              <option value="Basic — Tsh 30,000/month" data-kind="sub">Basic — Tsh 30,000/month</option>
-              <option value="Pro — Tsh 80,000/month" data-kind="sub">Pro — Tsh 80,000/month</option>
-              <option value="Enterprise — Tsh 200,000/month" data-kind="sub">Enterprise — Tsh 200,000/month</option>
+              <option value="Offline — no monthly fee" data-kind="sub">Offline machine — no monthly fee</option>
+              <option value="Online dashboard — Tsh 30,000/month" data-kind="sub">Online dashboard — TSh 30,000/month (first month free)</option>
+              <option value="Enterprise — Tsh 200,000/month" data-kind="sub">Enterprise (many machines) — TSh 200,000/month</option>
               <option value="Not sure yet" data-kind="sub">Not sure yet</option>
             </select>
             <input type="hidden" id="preferred-billing" value="">
@@ -404,7 +398,7 @@ textarea.form-control{resize:vertical;min-height:80px;line-height:1.6;}
         </div>
 
         <div class="form-footer">
-          <div class="form-note">By submitting you agree to be contacted by SMD's SmartKembo.<br>Your first month of dashboard access is free — no payment until you decide to continue.</div>
+          <div class="form-note">By submitting you agree to be contacted by SmartKembo.<br>Your first month of dashboard access is free — no payment until you decide to continue.</div>
           <button class="btn-submit" id="submitBtn" onclick="doSubmit()">Submit Application →</button>
         </div>
       </div>
@@ -462,13 +456,14 @@ textarea.form-control{resize:vertical;min-height:80px;line-height:1.6;}
     <div class="contact-card">
       <div class="cc-title">💬 Questions? Talk to us directly</div>
       <a href="https://wa.me/255767830319" target="_blank" class="cc-link"><span class="cc-icon">📱</span>WhatsApp: +255 767 830 319</a>
-      <a href="https://t.me/Givenkembo" target="_blank" class="cc-link"><span class="cc-icon">✈</span>Telegram: @Givenkembo</a>
-      <a href="mailto:admin@smartkembo.com" class="cc-link"><span class="cc-icon">📧</span>admin@smartkembo.com</a>
+      <a href="https://t.me/smartkembo1" target="_blank" class="cc-link"><span class="cc-icon">✈</span>Telegram: @smartkembo1</a>
+      <a href="mailto:info@smartkembo.com" class="cc-link"><span class="cc-icon">📧</span>info@smartkembo.com</a>
     </div>
   </div>
 
 </div>
 
+</main>
 <script>
 var API_BASE = 'https://smartkembo-proxy.givensmartkembo.workers.dev';
 var selectedModelName = '';
@@ -524,14 +519,14 @@ function selectedAcquire(){
   return r ? r.value : '';
 }
 
-// Mkopo = mashine ya token (malipo kwa token ya salio la mauzo, hakuna ada ya mwezi)
+// Pay as you sell = token machine (paid with tokens, no monthly fee)
 function onAcquireChange(){
   var loan = selectedAcquire() === 'loan';
   document.getElementById('loan-box').style.display = loan ? 'block' : 'none';
   if (loan) {
     updatePlanForBilling('token');
     var label = document.getElementById('plan-label');
-    if (label) label.textContent = 'Malipo: Mkopo kwa token';
+    if (label) label.textContent = 'Payment: token plan (pay as you sell)';
   } else {
     updatePlanForBilling(selectedModelBilling);
   }
@@ -546,13 +541,13 @@ function updatePlanForBilling(billing){
   if (billing === 'token') {
     if (noteToken) noteToken.style.display = 'block';
     if (noteOff) noteOff.style.display = 'none';
-    if (label) label.textContent = 'Malipo: Token Offline';
+    if (label) label.textContent = 'Payment: offline tokens';
     plan.style.display = 'none';
     plan.value = '';
   } else if (billing === 'offline') {
     if (noteToken) noteToken.style.display = 'none';
     if (noteOff) noteOff.style.display = 'block';
-    if (label) label.textContent = 'Malipo: Offline pekee';
+    if (label) label.textContent = 'Payment: offline only';
     plan.style.display = 'none';
     plan.value = '';
   } else {
@@ -587,18 +582,18 @@ function renderModels(models){
     var billing = m.billing_type || 'subscription';
     var badge = '';
     if (billing === 'token') badge = '<div class="model-badge token">Token Offline</div>';
-    else if (billing === 'offline') badge = '<div class="model-badge" style="background:#94a3b8;color:#0f172a">Offline pekee</div>';
-    else if (billing === 'both') badge = m.is_featured ? '<div class="model-badge">Inapendekezwa</div>' : '<div class="model-badge sub">Subscription / Token</div>';
-    else if (m.is_featured) badge = '<div class="model-badge">Inapendekezwa</div>';
+    else if (billing === 'offline') badge = '<div class="model-badge" style="background:#94a3b8;color:#0f172a">Offline only</div>';
+    else if (billing === 'both') badge = m.is_featured ? '<div class="model-badge">Recommended</div>' : '<div class="model-badge sub">Subscription / Token</div>';
+    else if (m.is_featured) badge = '<div class="model-badge">Recommended</div>';
     else badge = '<div class="model-badge sub">Subscription</div>';
 
     var billTag = billing === 'token'
-      ? '<span class="model-billing-tag token">🎟️ Token Offline — nunua siku (kama LUKU)</span>'
+      ? '<span class="model-billing-tag token">🎟️ Offline tokens — buy days, like prepaid power</span>'
       : billing === 'offline'
-        ? '<span class="model-billing-tag" style="background:rgba(148,163,184,0.15);color:#cbd5e1;border:1px solid rgba(148,163,184,0.3)">Offline pekee — bila token / bila subscription</span>'
+        ? '<span class="model-billing-tag" style="background:rgba(148,163,184,0.15);color:#cbd5e1;border:1px solid rgba(148,163,184,0.3)">Offline only — no tokens, no subscription</span>'
       : billing === 'both'
         ? '<span class="model-billing-tag sub">Subscription / Token / Offline</span>'
-        : '<span class="model-billing-tag sub">📡 Subscription — ada ya kila mwezi</span>';
+        : '<span class="model-billing-tag sub">📡 Subscription — monthly fee</span>';
 
     var shortD = m.short_desc ? String(m.short_desc).replace(/</g,'&lt;') : '';
     var fullD = m.description ? String(m.description).replace(/</g,'&lt;') : '';
@@ -616,7 +611,7 @@ function renderModels(models){
           (showFull ? '<div class="model-full-desc">' + fullD + '</div>' : '') +
           (featHtml ? '<div class="model-feats">' + featHtml + '</div>' : '') +
           (priceText ? '<div class="model-price">' + priceText + '</div>' : '') +
-          '<div class="model-select-hint">Bofya kuchagua modeli hii</div>' +
+          '<div class="model-select-hint">Tap to choose this model</div>' +
         '</div>' +
       '</div>'
     );
@@ -634,7 +629,7 @@ async function loadModels(){
       document.getElementById('models-empty').style.display = 'block';
     }
   } catch (e) {
-    document.getElementById('models-loading').textContent = 'Imeshindwa kupakia modeli. Unaweza bado kuwasilisha ombi.';
+    document.getElementById('models-loading').textContent = 'Could not load machine models. You can still send your application.';
   }
 }
 
@@ -652,9 +647,9 @@ async function doSubmit(){
   var modelId  = document.getElementById('selected-model-id').value || null;
   var acquire = selectedAcquire();
   var loanDeposit = acquire === 'loan' ? (parseFloat(document.getElementById('loan-deposit').value) || null) : null;
-  // Token / Offline: usitume ada ya kila mwezi
+  // Token / Offline: no monthly fee
   if (acquire === 'loan') {
-    plan = 'Mkopo — lipa kwa token' + (loanDeposit ? ' (amana TSh ' + loanDeposit.toLocaleString('en-US') + ')' : '');
+    plan = 'Token plan — pay as you sell' + (loanDeposit ? ' (deposit TSh ' + loanDeposit.toLocaleString('en-US') + ')' : '');
   } else if (selectedModelBilling === 'token') {
     plan = (document.getElementById('plan-token-value') && document.getElementById('plan-token-value').value) || 'Token packages (offline)';
   } else if (selectedModelBilling === 'offline') {
@@ -682,7 +677,7 @@ async function doSubmit(){
     + 'Type: ' + bizType + '\n'
     + 'Water Source: ' + source.value + '\n'
     + 'Modeli: ' + (selectedModelName || 'Haijachaguliwa') + '\n'
-    + 'Njia: ' + (acquire === 'loan' ? 'MKOPO' : acquire === 'cash' ? 'Kununua moja kwa moja' : 'Haijachaguliwa') + '\n'
+    + 'How: ' + (acquire === 'loan' ? 'TOKEN PLAN (pay as you sell)' : acquire === 'cash' ? 'Buy outright' : 'Not chosen') + '\n'
     + 'Plan: ' + (plan || 'Not selected') + '\n'
     + 'Customers/day: ' + (document.getElementById('customers').value || 'Not specified') + '\n'
     + 'Ref: ' + ref;
@@ -714,13 +709,13 @@ async function doSubmit(){
     if (!apiRes.ok || !apiData.success) {
       btn.disabled = false;
       btn.innerHTML = 'Register Interest →';
-      showAlert('❌ Ombi halikufanikiwa: ' + (apiData.message || apiRes.status + ' ' + apiRes.statusText));
+      showAlert('❌ Your application was not sent: ' + (apiData.message || apiRes.status + ' ' + apiRes.statusText));
       return;
     }
   } catch(e) {
     btn.disabled = false;
     btn.innerHTML = 'Register Interest →';
-    showAlert('❌ Tatizo la mtandao: ' + e.message + ' — Jaribu tena au wasiliana nasi kwa WhatsApp.');
+    showAlert('❌ Connection problem: ' + e.message + ' — please try again or contact us on WhatsApp.');
     return;
   }
 
@@ -735,6 +730,6 @@ async function doSubmit(){
 
 loadModels();
 </script>
-<script src="js/smartkembo-ai.js" defer></script>
+
 </body>
 </html>
