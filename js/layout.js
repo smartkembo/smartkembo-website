@@ -55,8 +55,6 @@
   ];
 
   var LOGO = '<a href="/" class="sk-logo" aria-label="SmartKembo home">' +
-    '<span class="sk-logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#032029" stroke-width="2.6" stroke-linecap="round">' +
-    '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>' +
     '<span>Smart<b>Kembo</b></span></a>';
 
   function page(p) { return (String(p || '').split(/[?#]/)[0].replace(/^.*\//, '').replace(/\.html$/, '') || 'index'); }
@@ -96,7 +94,8 @@
         '<div class="brand">' + LOGO +
           '<p>Smart vending systems for WiFi, water and shops — built in Tanzania for business owners who want to earn without standing at the counter.</p>' +
           '<a href="/pakua-app" class="btn btn-primary btn-sm">📲 Download the Vending app</a>' +
-          '<div class="sk-social" aria-label="Follow SmartKembo">' + socialLinks() + '</div></div>' +
+          '<h4 class="sk-social-h">Follow us on social media</h4>' +
+          '<div class="sk-social" aria-label="Follow SmartKembo on social media">' + socialLinks() + '</div></div>' +
         '<div><h4>Products</h4>' +
           '<a href="/wifi">WiFi Vending</a><a href="/water">Water Vending</a><a href="/pos-system">Shop &amp; POS</a>' +
           '<a href="/electronics">Electronics Hub</a><a href="/shop">Electronics Shop</a><a href="/ai">SmartKembo AI</a></div>' +
