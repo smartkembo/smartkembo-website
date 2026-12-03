@@ -147,10 +147,13 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
+  // Back/forward button: browsers may show an old saved copy of the page. Reload it so the latest site shows.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+
   // SmartKembo AI chat bubble (not on the AI page itself)
   if (here !== 'ai') {
     var s = document.createElement('script');
-    s.src = '/js/smartkembo-ai.js';
+    s.src = '/js/smartkembo-ai.js?v=20261203b';
     s.defer = true;
     document.head.appendChild(s);
   }
