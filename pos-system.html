@@ -102,19 +102,19 @@
       <div class="plans">
         <div class="plan">
           <h3>Basic</h3><p class="for">One shop, small team</p>
-          <div class="price">25K <small>TSh / month</small></div>
+          <div class="price" data-plan-price="Basic">25K <small>TSh / month</small></div>
           <ul class="checklist"><li>1 store</li><li>Up to 3 staff</li><li>Unlimited products and sales</li><li>Camera and USB scanning</li><li>Email support</li></ul>
           <a href="/apply-shop" class="btn btn-outline btn-block">Choose Basic</a>
         </div>
         <div class="plan featured">
           <h3>Pro</h3><p class="for">Growing shops</p>
-          <div class="price">60K <small>TSh / month</small></div>
+          <div class="price" data-plan-price="Pro">60K <small>TSh / month</small></div>
           <ul class="checklist"><li>Up to 3 stores</li><li>Unlimited staff</li><li>ESP32 counter scanners</li><li>Full sales and discount reports</li><li>WhatsApp support</li></ul>
           <a href="/apply-shop" class="btn btn-primary btn-block">Choose Pro</a>
         </div>
         <div class="plan">
           <h3>Enterprise</h3><p class="for">Chains and many branches</p>
-          <div class="price">150K <small>TSh / month</small></div>
+          <div class="price" data-plan-price="Enterprise">150K <small>TSh / month</small></div>
           <ul class="checklist"><li>Unlimited stores</li><li>Everything in Pro</li><li>Priority setup and training</li><li>Priority support</li></ul>
           <a href="/contact" class="btn btn-outline btn-block">Talk to us</a>
         </div>
@@ -150,5 +150,21 @@
     </div>
   </section>
 </main>
+<script>
+// Live prices from SmartKembo Super Admin (the prices written above stay if the system cannot be reached)
+(function () {
+  fetch('https://smartkembo-proxy.givensmartkembo.workers.dev/api/subscription/plans?module=shop', { mode: 'cors' })
+    .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    .then(function (json) {
+      if (!json || !json.success || !json.data) return;
+      json.data.forEach(function (plan) {
+        var el = document.querySelector('[data-plan-price="' + plan.name + '"]'), n = Number(plan.price_monthly);
+        if (!el || !(n > 0)) return;
+        var k = n % 1000 === 0 ? (n / 1000) + 'K' : n.toLocaleString('en-US');
+        el.firstChild.nodeValue = k + ' ';
+      });
+    });
+})();
+</script>
 </body>
 </html>
