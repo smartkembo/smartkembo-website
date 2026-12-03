@@ -3,1124 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SWV — SmartKembo Water Vending. Automated water dispensing with coin, RFID card, and mobile money (M-Pesa/Tigo/Airtel) payments, real-time dashboard, IoT hardware, and 4G connectivity. Built for Tanzania.">
-<title>SWV — SmartKembo Water Vending</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Water Vending (SWV) — SmartKembo</title>
+<meta name="description" content="SWV water vending machines: customers pay with coins, card or phone and get exactly the litres they paid for. Buy outright or own it by paying as you sell.">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/layout.js" defer></script>
 <style>
-:root{--ink:#05111F;--ink2:#0A1C30;--ink3:#0F2340;--water:#00C8E8;--water2:rgba(0,200,232,0.10);--water3:rgba(0,200,232,0.20);--blue:#3B8BF5;--blue2:rgba(59,139,245,0.10);--teal:#00E5C4;--white:#F0F8FF;--g1:rgba(240,248,255,0.60);--g2:rgba(240,248,255,0.28);--g3:rgba(240,248,255,0.07);--border:rgba(0,200,232,0.12);--b2:rgba(0,200,232,0.22);--r:14px;--r2:22px;}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden;line-height:1.65;font-size:15px;}
-::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--water);border-radius:2px;}
-a{text-decoration:none;color:inherit;}
-.nav{position:sticky;top:0;z-index:200;height:66px;display:flex;align-items:center;padding:0 5%;background:rgba(5,17,31,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:box-shadow .3s;}
-.nav-inner{width:100%;max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
-.logo{display:flex;align-items:center;gap:11px;}
-.logo-mark{width:40px;height:40px;background:var(--water);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.logo-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--white);}
-.logo-name span{color:var(--water);}
-.swv-badge{font-size:9px;font-weight:700;background:rgba(0,200,232,0.15);border:1px solid var(--b2);color:var(--water);padding:2px 7px;border-radius:5px;letter-spacing:.8px;margin-left:4px;vertical-align:middle;}
-.nav-links{display:flex;gap:2px;list-style:none;}
-.nav-links a{display:block;padding:7px 13px;color:var(--g1);font-size:13px;font-weight:500;border-radius:8px;transition:all .15s;}
-.nav-links a:hover,.nav-links a.active{color:var(--white);background:var(--g3);}
-.nav-right{display:flex;align-items:center;gap:8px;}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:inherit;text-decoration:none;}
-.btn-water{background:var(--water);color:var(--ink);}.btn-water:hover{opacity:.88;transform:translateY(-1px);}
-.btn-ghost{background:transparent;color:var(--water);border:1px solid var(--b2);}.btn-ghost:hover{background:var(--water2);border-color:var(--water);}
-.btn-sm{padding:8px 16px;font-size:12px;}
-.btn-lg{padding:14px 32px;font-size:15px;}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;background:none;border:none;}
-.hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:1px;}
-.mob{position:fixed;inset:0;background:rgba(5,17,31,.98);z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transform:translateX(100%);transition:transform .3s ease;}
-.mob.open{transform:translateX(0);}
-.mob a{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;color:var(--g1);padding:10px 20px;transition:color .15s;}
-.mob a:hover{color:var(--water);}
-.mob-x{position:absolute;top:22px;right:22px;background:none;border:none;color:var(--white);font-size:24px;cursor:pointer;}
-.hero{min-height:92vh;display:flex;align-items:center;padding:80px 5% 60px;position:relative;overflow:hidden;}
-.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
-.ripple{position:absolute;border-radius:50%;border:1px solid rgba(0,200,232,0.10);animation:rippleOut 7s ease-out infinite;}
-.ripple:nth-child(1){width:380px;height:380px;top:8%;right:-60px;animation-delay:0s;}
-.ripple:nth-child(2){width:580px;height:580px;top:3%;right:-130px;animation-delay:1.8s;}
-.ripple:nth-child(3){width:780px;height:780px;top:-2%;right:-180px;animation-delay:3.6s;}
-.ripple:nth-child(4){width:180px;height:180px;bottom:22%;left:3%;animation-delay:2.4s;}
-@keyframes rippleOut{0%{transform:scale(.75);opacity:0;}35%{opacity:1;}100%{transform:scale(1.08);opacity:0;}}
-.drop{position:absolute;width:5px;height:7px;background:rgba(0,200,232,0.2);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:drip linear infinite;}
-.drop:nth-child(5){left:10%;animation-duration:7.5s;animation-delay:0s;top:-8px;}
-.drop:nth-child(6){left:22%;animation-duration:9.5s;animation-delay:2.2s;top:-8px;width:3.5px;height:5px;}
-.drop:nth-child(7){left:68%;animation-duration:8.5s;animation-delay:4.5s;top:-8px;}
-.drop:nth-child(8){left:83%;animation-duration:6.5s;animation-delay:1.2s;top:-8px;width:4px;height:6px;}
-@keyframes drip{0%{transform:translateY(-20px);opacity:0;}8%{opacity:.5;}85%{opacity:.2;}100%{transform:translateY(110vh);opacity:0;}}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;}
-.orb1{width:480px;height:480px;background:rgba(0,200,232,0.05);top:-80px;right:-80px;}
-.orb2{width:280px;height:280px;background:rgba(59,139,245,0.05);bottom:0;left:-60px;}
-.hero-inner{max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1;}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--water2);border:1px solid var(--b2);padding:6px 14px;border-radius:20px;font-size:11px;font-weight:600;color:var(--water);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px;}
-.live-dot{width:7px;height:7px;background:var(--teal);border-radius:50%;box-shadow:0 0 6px var(--teal);animation:glow 1.8s ease-in-out infinite;flex-shrink:0;}
-@keyframes glow{0%,100%{opacity:1;box-shadow:0 0 6px var(--teal);}50%{opacity:.5;box-shadow:0 0 14px var(--teal);}}
-.hero-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.8vw,58px);font-weight:700;line-height:1.08;letter-spacing:-1px;margin-bottom:20px;}
-.hero-h1 .accent{color:var(--water);}
-.hero-h1 .line2{display:block;color:var(--g1);font-weight:400;font-size:.68em;letter-spacing:-.3px;margin-top:6px;}
-.hero-p{font-size:16px;color:var(--g1);font-weight:300;line-height:1.8;max-width:460px;margin-bottom:34px;}
-.hero-acts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:44px;}
-.hero-trust{display:flex;align-items:center;gap:22px;padding-top:26px;border-top:1px solid var(--border);flex-wrap:wrap;}
-.trust-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--g2);}
-.trust-icon{width:26px;height:26px;background:var(--water2);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
-.machine-card{background:var(--ink2);border:1px solid var(--b2);border-radius:var(--r2);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.45);}
-.mc-header{background:var(--ink3);border-bottom:1px solid var(--border);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;}
-.mc-dots{display:flex;gap:5px;}
-.mc-dot{width:9px;height:9px;border-radius:50%;}
-.mc-title{font-size:11px;font-weight:600;color:var(--g2);letter-spacing:.8px;}
-.mc-status{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--teal);font-weight:600;}
-.mc-body{padding:20px;}
-.mc-balance-label{font-size:10px;color:var(--g2);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
-.mc-balance{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;color:var(--white);margin-bottom:16px;line-height:1;}
-.mc-balance span{font-size:15px;color:var(--g2);font-weight:400;}
-.bucket-wrap{display:flex;justify-content:center;margin-bottom:16px;}
-.mc-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:12px;}
-.mc-stat{background:var(--ink3);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
-.mc-stat-val{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--water);}
-.mc-stat-lbl{font-size:9px;color:var(--g2);text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
-.mc-btn{width:100%;padding:12px;background:var(--water);color:var(--ink);border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px;}
-.mc-btn:hover{opacity:.88;}
-.mc-btn:disabled{opacity:.45;cursor:not-allowed;}
-.mc-msg{text-align:center;font-size:12px;color:var(--teal);margin-top:9px;min-height:18px;}
-.qa{background:rgba(0,200,232,0.06);border:1px solid rgba(0,200,232,0.15);border-radius:8px;padding:9px 6px;cursor:pointer;color:var(--white);font-family:inherit;transition:all .15s;width:100%;text-align:center;}
-.qa:hover{background:rgba(0,200,232,0.14);border-color:rgba(0,200,232,0.4);}
-.qa.sel{background:rgba(0,200,232,0.16);border-color:var(--water);box-shadow:0 0 0 2px rgba(0,200,232,0.14);}
-/* GET WATER button states */
-#go-btn{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--water);color:var(--ink);transition:background .25s,opacity .2s,transform .15s;}
-#go-btn.idle{opacity:.28;cursor:default;}
-#go-btn.ready{opacity:1;animation:invite 1.4s ease-in-out infinite;}
-@keyframes invite{0%,100%{background:#00C8E8;box-shadow:0 0 0 0 rgba(0,200,232,0.55);}50%{background:#00deff;box-shadow:0 0 0 8px rgba(0,200,232,0);}}
-#go-btn.dispensing{opacity:1;background:#0099bb;color:#fff;cursor:default;box-shadow:0 0 14px rgba(0,200,232,0.35);animation:disp-pulse 0.9s ease-in-out infinite;}
-@keyframes disp-pulse{0%,100%{box-shadow:0 0 8px rgba(0,200,232,0.3);}50%{box-shadow:0 0 20px rgba(0,200,232,0.6);}}
-#go-btn.done{background:#10B981;color:#fff;opacity:1;cursor:default;animation:done-pop .45s ease;}
-@keyframes done-pop{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
-.d-amt{background:rgba(0,200,232,0.06);border:1px solid rgba(0,200,232,0.15);border-radius:9px;padding:9px 6px;cursor:pointer;color:var(--white);font-family:inherit;transition:all .15s;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px}
-.d-amt:hover,.d-amt.sel{background:rgba(0,200,232,0.16);border-color:rgba(0,200,232,0.5);transform:translateY(-1px)}
-.d-amt.sel{border-color:var(--water);box-shadow:0 0 0 2px rgba(0,200,232,0.18)}
-.d-amt-tsh{font-size:13px;font-weight:700}
-.d-amt-l{font-size:10px;color:var(--g2)}
-.demo-amt-btn{background:rgba(0,200,232,0.07);border:1px solid rgba(0,200,232,0.18);border-radius:9px;padding:10px 6px;cursor:pointer;color:#F0F8FF;font-family:inherit;transition:all .15s;width:100%;}
-.demo-amt-btn:hover,.demo-amt-btn.selected{background:rgba(0,200,232,0.18);border-color:rgba(0,200,232,0.5);transform:translateY(-1px);}
-.demo-amt-btn.selected{border-color:#00C8E8;box-shadow:0 0 0 2px rgba(0,200,232,0.2);}
-.stats-bar{background:linear-gradient(90deg,var(--water),var(--teal));padding:0 5%;}
-.sbi{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:30px 0;}
-.sb{text-align:center;}
-.sb-val{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:var(--ink);}
-.sb-lbl{font-size:12px;color:rgba(5,17,31,.55);font-weight:500;margin-top:3px;}
-section{padding:88px 5%;}
-.sec-inner{max-width:1200px;margin:0 auto;}
-.eyebrow{font-size:10px;font-weight:700;color:var(--water);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
-.eyebrow::before{content:'';width:18px;height:2px;background:var(--water);border-radius:1px;flex-shrink:0;}
-.sec-h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.8vw,44px);font-weight:700;letter-spacing:-.5px;line-height:1.1;margin-bottom:12px;}
-.sec-h2 span{color:var(--water);}
-.sec-p{font-size:15px;color:var(--g1);font-weight:300;line-height:1.8;max-width:500px;}
-.how-wrap{background:var(--ink2);}
-.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:var(--r2);overflow:hidden;margin-top:44px;}
-.hw{background:var(--ink2);padding:30px 22px;position:relative;transition:background .2s;}
-.hw:hover{background:var(--ink3);}
-.hw-num{font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:700;color:rgba(0,200,232,0.055);line-height:1;margin-bottom:14px;}
-.hw-icon{width:42px;height:42px;border-radius:11px;background:var(--water2);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:18px;}
-.hw-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--white);margin-bottom:7px;}
-.hw-desc{font-size:12.5px;color:var(--g2);line-height:1.75;}
-.hw-arr{position:absolute;right:-1px;top:50%;transform:translateY(-50%);color:var(--border);}
-.hw:last-child .hw-arr{display:none;}
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;}
-.feat{background:var(--ink2);border:1px solid var(--border);border-radius:var(--r2);padding:26px;transition:all .25s;position:relative;overflow:hidden;}
-.feat::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--water2),transparent 55%);opacity:0;transition:opacity .25s;}
-.feat:hover{border-color:var(--b2);transform:translateY(-3px);}
-.feat:hover::before{opacity:1;}
-.feat-icon{width:46px;height:46px;border-radius:12px;background:var(--water2);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;position:relative;z-index:1;}
-.feat-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--white);margin-bottom:7px;position:relative;z-index:1;}
-.feat-desc{font-size:13px;color:var(--g2);line-height:1.75;position:relative;z-index:1;}
-.feat-tag{display:inline-block;font-size:9px;font-weight:700;padding:3px 9px;border-radius:5px;margin-top:11px;letter-spacing:.4px;position:relative;z-index:1;}
-.tag-live{background:rgba(0,229,196,.1);color:var(--teal);}
-.tag-soon{background:var(--blue2);color:var(--blue);}
-.dash-wrap{background:var(--ink2);}
-.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:44px;}
-.dash-screen{background:var(--ink3);border:1px solid var(--b2);border-radius:var(--r2);overflow:hidden;}
-.dash-bar{background:var(--ink);border-bottom:1px solid var(--border);padding:11px 15px;display:flex;align-items:center;gap:7px;}
-.dash-dots{display:flex;gap:5px;}
-.dash-dot{width:8px;height:8px;border-radius:50%;}
-.dash-url{flex:1;background:var(--ink2);border-radius:6px;padding:4px 10px;font-size:10px;color:var(--g2);margin:0 8px;}
-.dash-body{padding:14px;}
-.dash-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px;}
-.ds{background:var(--ink);border:1px solid var(--border);border-radius:9px;padding:10px;text-align:center;}
-.ds-val{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--water);}
-.ds-lbl{font-size:9px;color:var(--g2);text-transform:uppercase;margin-top:2px;}
-.dash-chart{background:var(--ink);border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:9px;}
-.chart-lbl{font-size:9px;color:var(--g2);text-transform:uppercase;margin-bottom:8px;}
-.chart-bars{display:flex;align-items:flex-end;gap:4px;height:52px;}
-.cbar{flex:1;border-radius:3px 3px 0 0;background:var(--water2);min-height:4px;}
-.cbar.hi{background:var(--water);}
-.dash-txns{background:var(--ink);border:1px solid var(--border);border-radius:9px;overflow:hidden;}
-.txn-row{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-bottom:1px solid rgba(255,255,255,.03);font-size:11px;}
-.txn-row:last-child{border:none;}
-.txn-l{display:flex;align-items:center;gap:7px;}
-.txn-d{width:6px;height:6px;background:var(--teal);border-radius:50%;flex-shrink:0;}
-.txn-t{color:var(--g2);}
-.txn-a{color:var(--water);font-weight:600;}
-.txn-li{color:var(--g2);}
-.dash-feats{display:flex;flex-direction:column;gap:16px;}
-.df{display:flex;align-items:flex-start;gap:14px;}
-.df-icon{width:40px;height:40px;border-radius:10px;background:var(--water2);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
-.df-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--white);margin-bottom:4px;}
-.df-desc{font-size:13px;color:var(--g2);line-height:1.65;}
-.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px;}
-.spec-card{background:var(--ink2);border:1px solid var(--border);border-radius:var(--r2);padding:26px;}
-.spec-title{font-size:11px;font-weight:700;color:var(--water);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:7px;}
-.spec-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px;}
-.spec-row:last-child{border:none;}
-.spec-lbl{color:var(--g2);}
-.spec-val{font-weight:500;color:var(--white);text-align:right;}
-.pricing-wrap{background:var(--ink2);}
-.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;}
-.plan{background:var(--ink);border:1px solid var(--border);border-radius:var(--r2);padding:28px 24px;position:relative;transition:all .2s;}
-.plan:hover{transform:translateY(-4px);}
-.plan.featured{border-color:var(--water);background:linear-gradient(160deg,rgba(0,200,232,.05),transparent);}
-.plan-pop{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--water);color:var(--ink);font-size:9px;font-weight:700;padding:3px 14px;border-radius:20px;white-space:nowrap;letter-spacing:.7px;}
-.plan-name{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:var(--white);margin-bottom:3px;}
-.plan-sub{font-size:12px;color:var(--g2);margin-bottom:16px;}
-.plan-price{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;color:var(--water);line-height:1;}
-.plan-mo{font-size:11px;color:var(--g2);margin-bottom:16px;}
-.plan-div{height:1px;background:var(--border);margin:14px 0;}
-.plan-feat{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13px;color:var(--g1);}
-.pfc{width:16px;height:16px;border-radius:50%;background:var(--water2);color:var(--water);display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;margin-top:2px;}
-.plan-btn{width:100%;padding:12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;margin-top:18px;transition:all .2s;font-family:inherit;display:block;text-align:center;}
-.plan:not(.featured) .plan-btn{background:var(--water2);color:var(--water);border:1px solid var(--b2);}
-.plan:not(.featured) .plan-btn:hover{background:var(--water);color:var(--ink);}
-.plan.featured .plan-btn{background:var(--water);color:var(--ink);border:none;}
-.plan.featured .plan-btn:hover{opacity:.88;}
-.cta-section{position:relative;overflow:hidden;padding:100px 5%;text-align:center;}
-.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(0,200,232,0.055),transparent 70%);pointer-events:none;}
-.cta-inner{max-width:620px;margin:0 auto;position:relative;z-index:1;}
-.cta-h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4.2vw,50px);font-weight:700;letter-spacing:-.7px;line-height:1.1;margin-bottom:14px;}
-.cta-h2 span{color:var(--water);}
-.cta-p{font-size:16px;color:var(--g1);font-weight:300;line-height:1.8;margin-bottom:34px;}
-.cta-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
-.cta-note{font-size:11px;color:var(--g2);letter-spacing:.4px;}
-footer{background:var(--ink);border-top:1px solid var(--border);padding:26px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
-.ft-copy{font-size:11px;color:rgba(255,255,255,.14);}
-.ft-links{display:flex;gap:16px;flex-wrap:wrap;}
-.ft-links a{font-size:12px;color:var(--g2);transition:color .15s;}
-.ft-links a:hover{color:var(--water);}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
-.rv.in{opacity:1;transform:translateY(0);}
-@media(max-width:960px){
-  .hamburger{display:flex;}.nav-links{display:none;}
-  /* Simu: Login (na kitufe cha lugha) vinabaki juu kama kwenye kompyuta; vingine viko kwenye menyu */
-  .nav-right > *:not(.nav-login):not(#lang-toggle-btn){display:none;}
-  .hero-inner{grid-template-columns:1fr;}.machine-card{max-width:440px;margin:0 auto;}
-  .how-grid{grid-template-columns:1fr 1fr;}.hw-arr{display:none;}
-  .feat-grid{grid-template-columns:1fr 1fr;}.dash-grid{grid-template-columns:1fr;}
-  .specs-grid,.plans-grid{grid-template-columns:1fr;}.sbi{grid-template-columns:1fr 1fr;}
-  .plan.featured{transform:none;}
-}
-@media(max-width:580px){
-  .how-grid,.feat-grid{grid-template-columns:1fr;}
-  .hero{min-height:auto;padding:56px 4% 44px;}
-  .hero-acts,.cta-acts{flex-direction:column;align-items:stretch;}
-  .hero-acts .btn,.cta-acts .btn{justify-content:center;}
-  .hero-trust{flex-direction:column;gap:10px;}
-  section{padding:60px 4%;}.cta-section{padding:68px 4%;}
-  footer{flex-direction:column;text-align:center;}.ft-links{justify-content:center;}
-  .mc-stats{grid-template-columns:repeat(3,1fr);}
-}
+  .own { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .own .card { display: flex; flex-direction: column; }
+  .own .card .btn { margin-top: auto; }
+  .own .card .checklist { margin: 14px 0 22px; }
+  @media (max-width: 900px) { .own { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
 </style>
-  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<main id="main">
 
-<!-- Nav -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="/" class="logo">
-      <div class="logo-mark">
-        <svg viewBox="0 0 40 40" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="20" cy="20" rx="14" ry="6" stroke="#05111F" stroke-width="2.2"/>
-          <ellipse cx="20" cy="20" rx="14" ry="6" stroke="#05111F" stroke-width="2.2" transform="rotate(60,20,20)"/>
-          <ellipse cx="20" cy="20" rx="14" ry="6" stroke="#05111F" stroke-width="2.2" transform="rotate(120,20,20)"/>
-          <circle cx="20" cy="20" r="3.5" fill="#05111F"/>
-          <circle cx="20" cy="20" r="1.8" fill="#00C8E8"/>
-        </svg>
-      </div>
-      <div class="logo-name">Smart<span>Kembo</span> <span class="swv-badge">SWV</span></div>
-    </a>
-    <ul class="nav-links">
-      <li><a href="/" data-i18n="nav_home">Home</a></li>
-      <li><a href="/wifi" data-i18n="nav_wifi">WiFi Vending</a></li>
-      <li><a href="/water" class="active" data-i18n="nav_water">Water Vending</a></li>
-      <li><a href="/contact" data-i18n="nav_contact">Contact</a></li>
-    </ul>
-    <div class="nav-right">
-      <button onclick="toggleLang()" class="btn btn-ghost btn-sm" id="lang-toggle-btn" style="min-width:44px">SW</button>
-      <a href="/lipa-token" class="btn btn-ghost btn-sm nav-login" data-i18n="nav_paytoken">Lipa Token</a>
-      <a href="https://smartkembo-app.vercel.app/login-owner.html" class="btn btn-ghost btn-sm nav-login" data-i18n="nav_login">Login</a>
-      <a href="/apply-water" class="btn btn-water btn-sm" data-i18n="nav_apply">Apply for Machine</a>
-    </div>
-    <button class="hamburger" onclick="openMenu()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<div class="mob" id="mob">
-  <button class="mob-x" onclick="closeMenu()">✕</button>
-  <a href="https://smartkembo-app.vercel.app/login-owner.html" onclick="closeMenu()" style="color:var(--water)" data-i18n="nav_login">Login</a>
-  <a href="/" onclick="closeMenu()" data-i18n="nav_home">Home</a>
-  <a href="/wifi" onclick="closeMenu()" data-i18n="nav_wifi">WiFi Vending</a>
-  <a href="/water" onclick="closeMenu()" style="color:var(--water)" data-i18n="nav_water">Water Vending</a>
-  <a href="/lipa-token" onclick="closeMenu()" data-i18n="nav_paytoken">Lipa Token</a>
-  <a href="/contact" onclick="closeMenu()" data-i18n="nav_contact">Contact</a>
-  <a href="/apply-water" onclick="closeMenu()" style="color:var(--water);margin-top:14px;font-size:18px" data-i18n="nav_apply_arrow">Apply for Machine →</a>
-</div>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg">
-    <div class="ripple"></div><div class="ripple"></div><div class="ripple"></div><div class="ripple"></div>
-    <div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="drop"></div>
-    <div class="orb orb1"></div><div class="orb orb2"></div>
-  </div>
-  <div class="hero-inner">
-    <div>
-      <div class="hero-eyebrow"><div class="live-dot"></div>SWV — SmartKembo Water Vending</div>
-      <h1 class="hero-h1">
-        <span data-i18n="hero_h1a">Sell Water</span> <span class="accent" data-i18n="hero_h1b">Intelligently</span>
-        <span class="line2" data-i18n="hero_h1c">No Cashier · No Waste · Revenue 24/7</span>
-      </h1>
-      <p class="hero-p" data-i18n="hero_p">A customer pays with coins, an RFID card, or M-Pesa/Tigo/Airtel on their phone — the SWV machine dispenses exactly the litres they paid for, then shuts off automatically. You monitor everything from your phone: revenue, litres sold, machine status — anywhere, anytime.</p>
-      <div class="hero-acts">
-        <a href="/apply-water" class="btn btn-water btn-lg" data-i18n="hero_btn1">Apply for Your SWV Machine →</a>
-        <a href="#how" class="btn btn-ghost btn-lg" data-i18n="hero_btn2">How It Works</a>
-      </div>
-      <div class="hero-trust">
-        <div class="trust-item"><div class="trust-icon">⚡</div><span data-i18n="hero_trust1">Works without a cashier</span></div>
-        <div class="trust-item"><div class="trust-icon">📡</div><span data-i18n="hero_trust2">Online via 4G SIM card</span></div>
-        <div class="trust-item"><div class="trust-icon">🇹🇿</div><span data-i18n="hero_trust3">Built in Tanzania</span></div>
-      </div>
-    </div>
-    <!-- Live SWV Machine Demo -->
-    <div>
-      <div class="machine-card">
-        <div class="mc-header">
-          <div class="mc-dots">
-            <div class="mc-dot" style="background:#FF5F57"></div>
-            <div class="mc-dot" style="background:#FFBD2E"></div>
-            <div class="mc-dot" style="background:#28CA41"></div>
-          </div>
-          <div class="mc-title">SWV-001 &middot; <span data-i18n="demo_live">LIVE DEMO</span></div>
-          <div class="mc-status"><div class="live-dot"></div><span data-i18n="demo_online">Online</span></div>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">💧 SWV — SmartKembo Water Vending</span>
+        <h1>Sell water <span class="hl">digitally</span>, litre by litre.</h1>
+        <p class="lead">Customers pay with coins, a card or their phone. The SWV machine gives exactly the litres they paid for, then closes by itself. You see sales and machine status from your phone.</p>
+        <div class="btn-row">
+          <a href="/apply-water" class="btn btn-primary btn-lg">Apply for a machine</a>
+          <a href="#own" class="btn btn-outline btn-lg">Ways to own one</a>
         </div>
-        <div class="mc-body">
+        <p class="hero-note">Already have a machine? <a href="/lipa-token">Pay your token</a> · <a href="/pakua-app">Get the app</a></p>
+      </div>
+      <div class="feature-visual" aria-label="Example of the machine screen">
+        <div class="muted small">On the machine (example)</div>
+        <div class="mock-row"><b>TSh 100</b><span>2 litres</span></div>
+        <div class="mock-row"><b>TSh 250</b><span>5 litres</span></div>
+        <div class="mock-row"><b>TSh 500</b><span>10 litres</span></div>
+        <div class="mock-row"><b>Accuracy</b><span>± 0.1 litre</span></div>
+      </div>
+    </div>
+  </section>
 
-          <!-- Amount selection (always visible) -->
-          <div id="s1">
-            <div style="font-size:10px;color:var(--g2);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px" data-i18n="demo_select">Select amount</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
-              <button class="qa" onclick="qa(this,50)"><span style="font-size:13px;font-weight:700;display:block">Tsh 50</span><span style="font-size:9px;color:var(--g2)">1.0 L</span></button>
-              <button class="qa" onclick="qa(this,100)"><span style="font-size:13px;font-weight:700;display:block">Tsh 100</span><span style="font-size:9px;color:var(--g2)">2.0 L</span></button>
-              <button class="qa" onclick="qa(this,250)"><span style="font-size:13px;font-weight:700;display:block">Tsh 250</span><span style="font-size:9px;color:var(--g2)">5.0 L</span></button>
-              <button class="qa" onclick="qa(this,500)"><span style="font-size:13px;font-weight:700;display:block">Tsh 500</span><span style="font-size:9px;color:var(--g2)">10.0 L</span></button>
-            </div>
-            <div style="position:relative;margin-bottom:10px">
-              <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--g2)">Tsh</span>
-              <input id="qc" type="number" min="50" max="5000" step="50" data-i18n-placeholder="demo_custom" placeholder="Custom amount"
-                oninput="qcust(this.value)"
-                style="width:100%;padding:8px 10px 8px 34px;border-radius:8px;border:1px solid var(--b2);background:rgba(0,200,232,0.04);color:var(--white);font-size:13px;font-family:inherit;outline:none">
-            </div>
-            <div id="s1-preview" style="display:none;margin-bottom:10px;background:rgba(0,200,232,0.06);border:1px solid rgba(0,200,232,0.18);border-radius:10px;padding:11px 13px">
-              <div style="display:flex;justify-content:space-between;align-items:center">
-                <div>
-                  <div style="font-size:9px;color:var(--g2);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px" data-i18n="demo_yourbal">Your balance</div>
-                  <div id="s1-bal" style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:800;color:var(--water);line-height:1">Tsh 0</div>
-                </div>
-                <div style="text-align:right">
-                  <div style="font-size:9px;color:var(--g2);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px" data-i18n="demo_youget">You get</div>
-                  <div id="s1-lit" style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--white)">0.0 L</div>
-                </div>
-              </div>
-            </div>
-            <!-- GET WATER BUTTON -->
-            <button id="go-btn" onclick="dStart()" disabled data-i18n="demo_getwater">Get Water</button>
-          </div>
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">How it works</span>
+        <h2>Simple for customers, clear for you</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Customer pays</h3><p>Coins, a reloadable card, or mobile money. The screen shows how many litres they get.</p></div>
+        <div class="step"><h3>Presses one button</h3><p>The valve opens and water flows.</p></div>
+        <div class="step"><h3>Exact litres</h3><p>A flow sensor counts every litre and the valve closes on its own.</p></div>
+        <div class="step"><h3>You see it</h3><p>Sales reach your dashboard within minutes — even from far away.</p></div>
+      </div>
+    </div>
+  </section>
 
-          <!-- SVG: always visible — pipe + valve + bucket -->
-          <svg id="demo-svg" viewBox="0 0 220 295" width="100%" style="display:block;margin-top:10px;overflow:visible">
-            <defs>
-              <linearGradient id="dpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a3d55"/><stop offset="100%" stop-color="#091e2e"/></linearGradient>
-              <linearGradient id="dvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a5060"/><stop offset="100%" stop-color="#0a2c3c"/></linearGradient>
-              <linearGradient id="dwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00C8E8" stop-opacity=".92"/><stop offset="100%" stop-color="#0058A0"/></linearGradient>
-              <clipPath id="dbc"><polygon points="30,150 190,150 175,278 45,278"/></clipPath>
-              <clipPath id="dsc"><rect x="103" y="100" width="14" height="155"/></clipPath>
-            </defs>
-            <!-- Supply pipe -->
-            <rect x="2" y="30" width="55" height="16" rx="8" fill="url(#dpg)" stroke="rgba(0,200,232,0.12)" stroke-width="1"/>
-            <rect id="dpw1" x="5" y="33" width="0" height="10" rx="5" fill="rgba(0,200,232,0.6)" style="transition:width .85s ease"/>
-            <text x="30" y="25" text-anchor="middle" font-size="7" fill="rgba(0,200,232,0.28)" font-family="inherit" letter-spacing=".8">SUPPLY</text>
-            <!-- Valve -->
-            <rect x="57" y="24" width="80" height="28" rx="6" fill="url(#dvg)" stroke="rgba(0,200,232,0.28)" stroke-width="1.2"/>
-            <rect x="65" y="30" width="64" height="16" rx="3" fill="rgba(0,0,0,0.22)"/>
-            <text x="97" y="39" text-anchor="middle" font-size="8" font-weight="700" fill="rgba(0,200,232,0.88)" font-family="inherit" letter-spacing=".3">SOLENOID</text>
-            <text x="97" y="48" text-anchor="middle" font-size="7" fill="rgba(0,200,232,0.45)" font-family="inherit">VALVE</text>
-            <circle id="dled" cx="67" cy="31" r="4.5" fill="#EF4444"/>
-            <g id="dvh" style="transform-origin:97px 24px;transition:transform .65s cubic-bezier(.34,1.4,.64,1)">
-              <rect x="85" y="15" width="24" height="9" rx="4" fill="rgba(0,200,232,0.72)"/>
-              <text x="97" y="22" text-anchor="middle" font-size="6" font-weight="800" fill="#071020" font-family="inherit">&#9473;&#9473;&#9473;</text>
-            </g>
-            <!-- Output + elbow + vertical pipe, all centered at x=110 -->
-            <rect x="137" y="30" width="43" height="16" rx="0" fill="url(#dpg)" stroke="rgba(0,200,232,0.1)" stroke-width="1"/>
-            <rect id="dpw2" x="137" y="33" width="0" height="10" fill="rgba(0,200,232,0.6)" style="transition:width .85s ease"/>
-            <rect x="137" y="30" width="16" height="34" rx="0" fill="url(#dpg)" stroke="rgba(0,200,232,0.1)" stroke-width="1"/>
-            <rect id="dpw4" x="140" y="33" width="10" height="0" fill="rgba(0,200,232,0.6)" style="transition:height .85s ease"/>
-            <rect x="102" y="44" width="16" height="58" rx="0" fill="url(#dpg)" stroke="rgba(0,200,232,0.1)" stroke-width="1"/>
-            <rect id="dpw3" x="105" y="44" width="10" height="0" fill="rgba(0,200,232,0.6)" style="transition:height .85s ease"/>
-            <!-- Nozzle centered at x=110 -->
-            <path d="M100 101 L120 101 L117 112 L103 112 Z" fill="#0a2c3c" stroke="rgba(0,200,232,0.28)" stroke-width="1"/>
-            <rect x="107" y="104" width="6" height="8" rx="2" fill="rgba(0,200,232,0.15)"/>
-            <!-- Flow rate badge -->
-            <g id="dfbadge" opacity="0" style="transition:opacity .5s">
-              <rect x="2" y="55" width="62" height="22" rx="5" fill="rgba(0,200,232,0.07)" stroke="rgba(0,200,232,0.16)" stroke-width=".8"/>
-              <text x="33" y="64" text-anchor="middle" font-size="6.5" fill="rgba(0,200,232,0.45)" font-family="inherit" letter-spacing=".5">FLOW RATE</text>
-              <text id="dfval" x="33" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#00C8E8" font-family="inherit">0.0 L/min</text>
-            </g>
-            <!-- Pulse badge -->
-            <g id="dpbadge" opacity="0" style="transition:opacity .5s">
-              <rect x="152" y="55" width="64" height="22" rx="5" fill="rgba(0,200,232,0.06)" stroke="rgba(0,200,232,0.14)" stroke-width=".8"/>
-              <text x="184" y="64" text-anchor="middle" font-size="6.5" fill="rgba(0,200,232,0.4)" font-family="inherit" letter-spacing=".5">YF-S201</text>
-              <text id="dpval" x="184" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#00E5C4" font-family="inherit">0</text>
-            </g>
-            <!-- Stream -->
-            <g id="dstream" style="display:none" clip-path="url(#dsc)">
-              <path id="dstr1" stroke="rgba(0,200,232,0.88)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-              <path id="dstr2" stroke="rgba(255,255,255,0.18)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            </g>
-            <!-- Bucket shadow -->
-            <ellipse cx="110" cy="285" rx="63" ry="6" fill="rgba(0,0,0,0.22)"/>
-            <!-- Bucket -->
-            <polygon points="30,150 190,150 175,278 45,278" fill="rgba(0,200,232,0.025)"/>
-            <g clip-path="url(#dbc)">
-              <rect id="dwf" x="0" y="278" width="220" height="0" fill="url(#dwg)" opacity=".9"/>
-              <path id="dww" d="" fill="rgba(0,200,232,0.5)"/>
-            </g>
-            <polygon points="30,150 190,150 175,278 45,278" fill="none" stroke="rgba(0,200,232,0.38)" stroke-width="1.8"/>
-            <rect x="22" y="143" width="176" height="13" rx="6" fill="rgba(0,200,232,0.06)" stroke="rgba(0,200,232,0.2)" stroke-width="1"/>
-            <path d="M52 143 Q110 125 168 143" fill="none" stroke="rgba(0,200,232,0.18)" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="52" y1="193" x2="168" y2="193" stroke="rgba(255,255,255,0.04)" stroke-width=".7" stroke-dasharray="4,4"/>
-            <line x1="48" y1="225" x2="172" y2="225" stroke="rgba(255,255,255,0.04)" stroke-width=".7" stroke-dasharray="4,4"/>
-            <line x1="44" y1="258" x2="176" y2="258" stroke="rgba(255,255,255,0.04)" stroke-width=".7" stroke-dasharray="4,4"/>
-            <text id="dbpct" x="110" y="225" text-anchor="middle" font-size="20" font-weight="800" fill="rgba(255,255,255,0)" font-family="inherit">0%</text>
-            <text id="dml75" x="180" y="197" font-size="7" fill="rgba(0,200,232,0)" font-family="inherit">&#8212;</text>
-            <text id="dml50" x="180" y="229" font-size="7" fill="rgba(0,200,232,0)" font-family="inherit">&#8212;</text>
-            <text id="dml25" x="180" y="262" font-size="7" fill="rgba(0,200,232,0)" font-family="inherit">&#8212;</text>
-          </svg>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Features</span>
+        <h2>What the machine can do</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><div class="icon" aria-hidden="true">🪙</div><h3>Coins</h3><p>Accepts Tanzanian coins, so anyone can buy — no smartphone needed.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">💳</div><h3>Reloadable cards</h3><p>Regular customers tap a card instead of using coins. Balances are tracked for you. <span class="muted">(optional)</span></p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📲</div><h3>Pay by phone</h3><p>Customers type their number on the keypad and confirm on their phone. <span class="muted">(optional)</span></p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📶</div><h3>Online by SIM or WiFi</h3><p>A SIM card or nearby WiFi connects the machine. We manage the SIM data for you.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📱</div><h3>Phone app over Bluetooth</h3><p>Check sales, change price, calibrate, enter tokens and load cards — no internet needed.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📊</div><h3>Online dashboard</h3><p>Live sales, litres sold, price changes from anywhere, and AI tips on your busiest hours.</p></div>
+      </div>
+    </div>
+  </section>
 
-          <!-- Live stats (show during dispensing) -->
-          <div id="disp-ui" style="display:none">
-            <div class="mc-stats" style="margin-bottom:8px">
-              <div class="mc-stat"><div class="mc-stat-val" id="d-lit" style="color:var(--water)">0.00</div><div class="mc-stat-lbl" data-i18n="demo_litres">Litres</div></div>
-              <div class="mc-stat"><div class="mc-stat-val" id="d-pls">0</div><div class="mc-stat-lbl" data-i18n="demo_pulses">Pulses</div></div>
-              <div class="mc-stat"><div class="mc-stat-val" id="d-flw" style="color:var(--teal)">0.0</div><div class="mc-stat-lbl">L/min</div></div>
-            </div>
-            <div style="height:4px;background:rgba(0,200,232,0.1);border-radius:2px;overflow:hidden;margin-bottom:5px">
-              <div id="d-bar" style="height:100%;width:0%;background:var(--water);border-radius:2px;transition:width .35s ease"></div>
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--g2)">
-              <span id="d-done">0.0 L dispensed</span><span id="d-tgt">of 0.0 L</span>
-            </div>
-            <div id="d-msg" style="text-align:center;font-size:11px;color:var(--teal);margin-top:5px;min-height:16px"></div>
-          </div>
-
+  <section class="section section-alt" id="own">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Ways to own a machine</span>
+        <h2>Buy it, or pay as you sell</h2>
+        <p class="lead">Choose what fits your budget. Exact prices are agreed with you before installation.</p>
+      </div>
+      <div class="own">
+        <div class="card">
+          <div class="icon" aria-hidden="true">💵</div>
+          <h3>Buy outright</h3>
+          <p>Pay the full machine price once. It is yours from day one.</p>
+          <ul class="checklist"><li>No monthly fee for the machine</li><li>No tokens needed</li><li>Add the online dashboard any time</li></ul>
+          <a href="/apply-water" class="btn btn-outline btn-block">Apply to buy</a>
+        </div>
+        <div class="card" style="border:2px solid var(--accent)">
+          <div class="icon" aria-hidden="true">🤝</div>
+          <h3>Pay as you sell (token plan)</h3>
+          <p>Start with a deposit. We install the machine and give you a first token so you can sell right away.</p>
+          <ul class="checklist"><li>Deposit from an amount we agree with you</li><li>Buy tokens online, any amount, by phone</li><li>A share of each sale goes to the machine</li><li>When the agreed total is paid, the machine is yours</li></ul>
+          <a href="/apply-water" class="btn btn-primary btn-block">Apply for the token plan</a>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🏢</div>
+          <h3>Many machines</h3>
+          <p>For water companies, estates and institutions running several points.</p>
+          <ul class="checklist"><li>All machines in one dashboard</li><li>API access</li><li>Priority support</li></ul>
+          <a href="/contact" class="btn btn-outline btn-block">Talk to us</a>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-</section>
-
-</section>
-
-<!-- Stats Bar -->
-<div class="stats-bar">
-  <div class="sbi">
-    <div class="sb rv"><div class="sb-val">24+</div><div class="sb-lbl" data-i18n="stat1">Active machine owners</div></div>
-    <div class="sb rv"><div class="sb-val">±0.1L</div><div class="sb-lbl" data-i18n="stat2">Dispensing accuracy</div></div>
-    <div class="sb rv"><div class="sb-val">24/7</div><div class="sb-lbl" data-i18n="stat3">Operates without a cashier</div></div>
-    <div class="sb rv"><div class="sb-val">4G</div><div class="sb-lbl" data-i18n="stat4">Online without WiFi</div></div>
-  </div>
-</div>
-
-<!-- How It Works -->
-<section id="how" class="how-wrap">
-  <div class="sec-inner">
-    <div class="eyebrow rv" data-i18n="how_eyebrow">Process</div>
-    <h2 class="sec-h2 rv"><span data-i18n="how_h2a">How</span> <span data-i18n="how_h2b">SWV Works</span></h2>
-    <p class="sec-p rv" data-i18n="how_p">Simple for the customer — powerful for the owner.</p>
-    <div class="how-grid rv">
-      <div class="hw">
-        <div class="hw-num">01</div>
-        <div class="hw-icon">🪙</div>
-        <div class="hw-title" data-i18n="how1_t">Customer Pays</div>
-        <div class="hw-desc" data-i18n="how1_d">They pay with coins, an RFID card, or M-Pesa/Tigo/Airtel on the keypad. The LCD displays their balance and how many litres they will receive.</div>
-        <svg class="hw-arr" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4l5 5-5 5" stroke="rgba(0,200,232,0.3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Running costs</span>
+        <h2>The machine works without a subscription</h2>
+        <p class="lead">Pay monthly only if you want to watch and control the machine online.</p>
       </div>
-      <div class="hw">
-        <div class="hw-num">02</div>
-        <div class="hw-icon">▶</div>
-        <div class="hw-title" data-i18n="how2_t">Press One Button</div>
-        <div class="hw-desc" data-i18n="how2_d">A single button press. The Arduino Mega opens the solenoid valve and water starts flowing immediately.</div>
-        <svg class="hw-arr" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4l5 5-5 5" stroke="rgba(0,200,232,0.3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="plans">
+        <div class="plan">
+          <h3>Offline</h3><p class="for">Machine only</p>
+          <div class="price">Free <small>no monthly fee</small></div>
+          <ul class="checklist"><li>Coins, cards and phone payments*</li><li>Screen shows balance and litres</li><li>Settings via the Bluetooth app</li><li>SMS commands for balance and price</li></ul>
+          <a href="/apply-water" class="btn btn-outline btn-block">Apply</a>
+        </div>
+        <div class="plan featured">
+          <h3>Online dashboard</h3><p class="for">First month free</p>
+          <div class="price">30K <small>TSh / month</small></div>
+          <ul class="checklist"><li>Everything in Offline</li><li>Live sales and litres</li><li>Change price from your phone</li><li>Full sales history and AI tips</li><li>SIM data paid by SmartKembo</li></ul>
+          <a href="/apply-water" class="btn btn-primary btn-block">Start free month</a>
+        </div>
+        <div class="plan">
+          <h3>Enterprise</h3><p class="for">Many machines</p>
+          <div class="price">200K <small>TSh / month</small></div>
+          <ul class="checklist"><li>Everything in Online</li><li>Many machines, one dashboard</li><li>API access</li><li>Priority support</li></ul>
+          <a href="/contact" class="btn btn-outline btn-block">Talk to us</a>
+        </div>
       </div>
-      <div class="hw">
-        <div class="hw-num">03</div>
-        <div class="hw-icon">💧</div>
-        <div class="hw-title" data-i18n="how3_t">Exact Litres Dispensed</div>
-        <div class="hw-desc" data-i18n="how3_d">The YF-S201 flow sensor counts litres with ±0.1L accuracy. The valve closes automatically — their litres only, not a drop more.</div>
-        <svg class="hw-arr" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4l5 5-5 5" stroke="rgba(0,200,232,0.3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="plans-note">* Card reader and phone payments need optional hardware. On the token plan there is no monthly fee for the machine itself.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap grid grid-2">
+      <div class="card">
+        <h3>🔧 Machine hardware</h3>
+        <dl class="kv">
+          <div><dt>Controller</dt><dd>Arduino Mega 2560</dd></div>
+          <div><dt>Online module</dt><dd>ESP32 + SIM800A</dd></div>
+          <div><dt>Clock</dt><dd>DS3231</dd></div>
+          <div><dt>Flow sensor</dt><dd>YF-S201</dd></div>
+          <div><dt>Valve</dt><dd>12 V DC solenoid</dd></div>
+          <div><dt>Display</dt><dd>16×2 LCD</dd></div>
+          <div><dt>Power</dt><dd>220 V AC · solar ready</dd></div>
+        </dl>
       </div>
-      <div class="hw">
-        <div class="hw-num">04</div>
-        <div class="hw-icon">📊</div>
-        <div class="hw-title" data-i18n="how4_t">You See It in Real Time</div>
-        <div class="hw-desc" data-i18n="how4_d">The ESP32 sends transaction data to the server within minutes. View revenue and litres on your dashboard — live, from your phone.</div>
+      <div class="card">
+        <h3>📡 Connection</h3>
+        <dl class="kv">
+          <div><dt>Networks</dt><dd>Vodacom · Airtel · Yas · Halotel</dd></div>
+          <div><dt>Or</dt><dd>Your own WiFi near the machine</dd></div>
+          <div><dt>Data use</dt><dd>About 5–15 MB a month</dd></div>
+          <div><dt>Status check</dt><dd>Every 5 minutes</dd></div>
+          <div><dt>Without internet</dt><dd>Keeps selling, sends sales later</dd></div>
+        </dl>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Features -->
-<section id="features">
-  <div class="sec-inner">
-    <div class="eyebrow rv" data-i18n="feat_eyebrow">Features</div>
-    <h2 class="sec-h2 rv"><span data-i18n="feat_h2a">Everything You Need to</span> <span data-i18n="feat_h2b">Sell Water</span></h2>
-    <p class="sec-p rv" data-i18n="feat_p">A complete system — from the first coin to the monthly report.</p>
-    <div class="feat-grid">
-      <div class="feat rv">
-        <div class="feat-icon">🪙</div>
-        <div class="feat-title" data-i18n="feat1_t">Coin Vending</div>
-        <div class="feat-desc" data-i18n="feat1_d">Accepts all TZS coins. No M-Pesa app required — accessible to every customer, even without a smartphone.</div>
-        <span class="feat-tag tag-live" data-i18n="tag_live">✓ Live</span>
-      </div>
-      <div class="feat rv">
-        <div class="feat-icon">📡</div>
-        <div class="feat-title" data-i18n="feat2_t">Online via 4G SIM</div>
-        <div class="feat-desc" data-i18n="feat2_d">The owner's SIM card connects the SWV machine to the internet. Data is managed by SmartKembo — you don't need to do anything.</div>
-        <span class="feat-tag tag-live" data-i18n="tag_live">✓ Live</span>
-      </div>
-      <div class="feat rv">
-        <div class="feat-icon">💳</div>
-        <div class="feat-title" data-i18n="feat3_t">RFID Card Payments</div>
-        <div class="feat-desc" data-i18n="feat3_d">Regular customers can use a reloadable card instead of coins — faster, cleaner, and their balance is tracked automatically. Works across all your machines.</div>
-        <span class="feat-tag tag-live" data-i18n="tag_optional">✓ Live (Optional Hardware)</span>
-      </div>
-      <div class="feat rv">
-        <div class="feat-icon">📱</div>
-        <div class="feat-title">Lipa kwa Simu (M-Pesa/Tigo/Airtel)</div>
-        <div class="feat-desc" data-i18n="feat4_d">Customers can pay by mobile money directly on the machine's keypad — no smartphone or data needed on their side. The machine sends a payment prompt straight to their phone.</div>
-        <span class="feat-tag tag-live" data-i18n="tag_optional">✓ Live (Optional Hardware)</span>
-      </div>
-      <div class="feat rv">
-        <div class="feat-icon">📊</div>
-        <div class="feat-title" data-i18n="feat5_t">Real-Time Dashboard</div>
-        <div class="feat-desc" data-i18n="feat5_d">See today's revenue, litres dispensed, and a live animated bucket showing exactly what your customer is doing — from anywhere.</div>
-        <span class="feat-tag tag-live" data-i18n="tag_sub">✓ Live (Subscription)</span>
-      </div>
-      <div class="feat rv">
-        <div class="feat-icon">💰</div>
-        <div class="feat-title" data-i18n="feat6_t">Update Price Instantly</div>
-        <div class="feat-desc" data-i18n="feat6_d">Raise or lower the price per litre directly from your phone. The SWV machine updates automatically within minutes — no site visit needed.</div>
-        <span class="feat-tag tag-live" data-i18n="tag_sub">✓ Live (Subscription)</span>
-      </div>
-      <div class="feat rv">
-        <div class="feat-icon">🤖</div>
-        <div class="feat-title" data-i18n="feat7_t">AI Insights</div>
-        <div class="feat-desc" data-i18n="feat7_d">Get automatic sales trend analysis, peak-hour predictions, and hardware health alerts — powered by AI, in plain Swahili or English.</div>
-        <span class="feat-tag tag-live" data-i18n="tag_sub">✓ Live (Subscription)</span>
-      </div>
-      <div class="feat rv">
-        <div class="feat-icon">🔵</div>
-        <div class="feat-title" data-i18n="feat8_t">Bluetooth Configuration</div>
-        <div class="feat-desc" data-i18n="feat8_d">Change price, flow calibration, and machine settings via your phone's Bluetooth — no wiring, no tools. Available on Basic Plan.</div>
-        <span class="feat-tag tag-live" data-i18n="tag_live">✓ Live</span>
-      </div>
-      <div class="feat rv">
-        <div class="feat-icon">🔔</div>
-        <div class="feat-title" data-i18n="feat9_t">SIM Data Managed by SmartKembo</div>
-        <div class="feat-desc" data-i18n="feat9_d">We monitor the SIM card's data balance. When it gets low, SmartKembo buys more automatically. You never worry about connectivity.</div>
-        <span class="feat-tag tag-live" data-i18n="tag_live">✓ Live</span>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center"><span class="eyebrow">FAQ</span><h2>Common questions</h2></div>
+      <div class="faq">
+        <details><summary>Does the machine need internet to work?</summary><p>No. It sells offline. Internet is only needed for the online dashboard, and sales are sent when the connection returns.</p></details>
+        <details><summary>How does the token plan work?</summary><p>You pay a starting deposit and we install the machine with a first token. You then buy tokens on our website with mobile money — any amount. A share of each sale goes towards the machine. Once the agreed total is reached, the machine becomes yours and no longer needs tokens.</p></details>
+        <details><summary>Where do I buy a token?</summary><p>On the <a href="/lipa-token">Pay token</a> page. Enter the machine number, pay by phone, and you receive the token number. Enter it with the SmartKembo Vending app or the keypad.</p></details>
+        <details><summary>What if the machine's control board is replaced?</summary><p>Your payments are saved on our system. After a replacement the machine shows a sync number; send it to us and you receive a sync token. You continue exactly where you were.</p></details>
+        <details><summary>How long does installation take?</summary><p>We contact you within 2 days of applying. Installation usually takes 2–3 days after we agree on the details.</p></details>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Dashboard Preview -->
-<section class="dash-wrap">
-  <div class="sec-inner">
-    <div class="eyebrow rv" data-i18n="dp_eyebrow">Owner Dashboard</div>
-    <h2 class="sec-h2 rv"><span data-i18n="dp_h2a">Manage Your Water Business</span> <span data-i18n="dp_h2b">From Your Phone</span></h2>
-    <div class="dash-grid">
-      <div class="dash-screen rv">
-        <div class="dash-bar">
-          <div class="dash-dots">
-            <div class="dash-dot" style="background:#FF5F57"></div>
-            <div class="dash-dot" style="background:#FFBD2E"></div>
-            <div class="dash-dot" style="background:#28CA41"></div>
-          </div>
-          <div class="dash-url">app.smartkembo.co.tz · SWV Dashboard</div>
-          <div style="width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 5px var(--teal)"></div>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Ready to sell water?</h2>
+        <p>Apply today. We will contact you within 2 days to plan your installation.</p>
+        <div class="btn-row">
+          <a href="/apply-water" class="btn btn-primary btn-lg">Apply for a machine</a>
+          <a href="https://wa.me/255767830319" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener" data-contact="whatsapp">WhatsApp us</a>
         </div>
-        <div class="dash-body">
-          <div class="dash-row">
-            <div class="ds"><div class="ds-val">Tsh 47K</div><div class="ds-lbl" data-i18n="dp_today">Today</div></div>
-            <div class="ds"><div class="ds-val">940L</div><div class="ds-lbl" data-i18n="dp_litres">Litres</div></div>
-            <div class="ds"><div class="ds-val">188</div><div class="ds-lbl" data-i18n="dp_customers">Customers</div></div>
-          </div>
-          <div class="dash-chart">
-            <div class="chart-lbl" data-i18n="dp_chartlbl">Revenue — Last 7 Days</div>
-            <div class="chart-bars">
-              <div class="cbar" style="height:45%"></div>
-              <div class="cbar" style="height:62%"></div>
-              <div class="cbar" style="height:38%"></div>
-              <div class="cbar" style="height:78%"></div>
-              <div class="cbar hi" style="height:55%"></div>
-              <div class="cbar" style="height:90%"></div>
-              <div class="cbar hi" style="height:100%"></div>
-            </div>
-          </div>
-          <div class="dash-txns">
-            <div class="txn-row"><div class="txn-l"><div class="txn-d"></div><span class="txn-t">14:32</span></div><span class="txn-li">5.0 L</span><span class="txn-a">Tsh 250</span></div>
-            <div class="txn-row"><div class="txn-l"><div class="txn-d"></div><span class="txn-t">14:18</span></div><span class="txn-li">10.0 L</span><span class="txn-a">Tsh 500</span></div>
-            <div class="txn-row"><div class="txn-l"><div class="txn-d"></div><span class="txn-t">13:55</span></div><span class="txn-li">2.0 L</span><span class="txn-a">Tsh 100</span></div>
-            <div class="txn-row"><div class="txn-l"><div class="txn-d" style="background:var(--blue)"></div><span class="txn-t">13:41</span></div><span class="txn-li">20.0 L</span><span class="txn-a">Tsh 1,000</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="dash-feats">
-        <div class="df rv">
-          <div class="df-icon">💧</div>
-          <div><div class="df-title" data-i18n="df1_t">Live Bucket Animation</div><div class="df-desc" data-i18n="df1_d">Watch the bucket fill and empty in real time as your customer collects water — even from hundreds of kilometres away.</div></div>
-        </div>
-        <div class="df rv">
-          <div class="df-icon">📈</div>
-          <div><div class="df-title" data-i18n="df2_t">Detailed Reports</div><div class="df-desc" data-i18n="df2_d">Daily, weekly, and monthly revenue. See your peak hours and identify your best-performing days.</div></div>
-        </div>
-        <div class="df rv">
-          <div class="df-icon">⚙️</div>
-          <div><div class="df-title" data-i18n="df3_t">Update Price Without Bluetooth</div><div class="df-desc" data-i18n="df3_d">Change the price per litre from your dashboard. The SWV machine syncs automatically — no physical visit required.</div></div>
-        </div>
-        <div class="df rv">
-          <div class="df-icon">🔐</div>
-          <div><div class="df-title" data-i18n="df4_t">Your Account, Your Data</div><div class="df-desc" data-i18n="df4_d">Log in with your email and password. Your business data is private — nobody else can see your revenue or transactions.</div></div>
-        </div>
+        <p class="small">No registration fee</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Technical Specs -->
-<section>
-  <div class="sec-inner">
-    <div class="eyebrow rv" data-i18n="specs_eyebrow">Hardware</div>
-    <h2 class="sec-h2 rv"><span>SWV</span> <span data-i18n="specs_h2">Technical Specifications</span></h2>
-    <div class="specs-grid rv">
-      <div class="spec-card">
-        <div class="spec-title">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          <span data-i18n="specs_hw">SWV Machine Hardware</span>
-        </div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_controller">Main Controller</span><span class="spec-val">Arduino Mega 2560</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_online">Online Module</span><span class="spec-val">ESP32 + SIM800A</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_rtc">Real-Time Clock</span><span class="spec-val">RTC DS3231</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_flow">Flow Sensor</span><span class="spec-val">YF-S201 Hall Effect</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_valve">Valve</span><span class="spec-val">Solenoid 12V DC</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_display">Display</span><span class="spec-val">LCD 16×2 I2C</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_accuracy">Accuracy</span><span class="spec-val">±0.1 Litres</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_power">Power</span><span class="spec-val" data-i18n="spec_power_val">220V AC · Solar Ready</span></div>
-      </div>
-      <div class="spec-card">
-        <div class="spec-title">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          <span data-i18n="specs_sw">Software & Connectivity</span>
-        </div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_backend">Backend</span><span class="spec-val">Node.js + PostgreSQL</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_hosting">Hosting</span><span class="spec-val">Railway</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_protocol">Device Protocol</span><span class="spec-val">HTTPS REST API</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_heartbeat">Heartbeat</span><span class="spec-val" data-i18n="spec_heartbeat_val">Every 5 minutes</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_networks">Supported Networks</span><span class="spec-val">Vodacom · Airtel · Tigo</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_data">Monthly Data Usage</span><span class="spec-val" data-i18n="spec_data_val">~5–15 MB only</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_dash">Dashboard</span><span class="spec-val" data-i18n="spec_dash_val">Web · Mobile + Desktop</span></div>
-        <div class="spec-row"><span class="spec-lbl" data-i18n="spec_uptime">Server Uptime</span><span class="spec-val" data-i18n="spec_uptime_val">99.9% guaranteed</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Pricing -->
-<section id="pricing" class="pricing-wrap">
-  <div class="sec-inner">
-    <div style="text-align:center">
-      <div class="eyebrow rv" style="justify-content:center" data-i18n="price_eyebrow">Pricing</div>
-      <h2 class="sec-h2 rv" style="text-align:center"><span data-i18n="price_h2a">Choose the Plan</span> <span data-i18n="price_h2b">That Fits You</span></h2>
-      <p class="sec-p rv" style="text-align:center;margin:0 auto 0"><span data-i18n="price_p">The SWV machine works without a subscription. The online dashboard requires a subscription only —</span> <strong style="color:var(--water)" data-i18n="price_p_bold">first month free on every new machine.</strong></p>
-    </div>
-    <div class="plans-grid">
-      <div class="plan rv">
-        <div class="plan-name" data-i18n="plan1_name">Basic</div>
-        <div class="plan-sub" data-i18n="plan1_sub">Machine only · Offline</div>
-        <div class="plan-price" style="font-size:32px;margin-top:4px" data-i18n="plan1_price">Free</div>
-        <div class="plan-mo" data-i18n="plan1_mo">No monthly fee</div>
-        <a href="/apply-water" class="plan-btn" data-i18n="plan1_btn">Apply for Machine</a>
-        <div class="plan-div"></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan1_f1">Coin vending (all TZS coins)</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan1_f2">RFID card & Lipa kwa Simu (optional hardware)</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan1_f3">LCD shows balance and litres</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan1_f4">Bluetooth config (price, calibration)</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan1_f5">SMS commands (balance, price)</span></div>
-        <div class="plan-feat"><div class="pfc" style="background:var(--g3);color:var(--g2)">✗</div><span style="color:var(--g2)" data-i18n="plan1_f6">Online dashboard</span></div>
-      </div>
-      <div class="plan featured rv">
-        <div class="plan-pop" data-i18n="plan2_pop">⭐ MOST POPULAR</div>
-        <div class="plan-name" data-i18n="plan2_name">Subscription</div>
-        <div class="plan-sub" data-i18n="plan2_sub">Machine + Online Dashboard · First Month Free</div>
-        <div class="plan-price" data-plan-price="Subscription">30K</div>
-        <div class="plan-mo" data-i18n="plan2_mo">Tsh / month · SmartKembo pays for data</div>
-        <a href="/apply-water" class="plan-btn" data-i18n="plan2_btn">Start Free Month</a>
-        <div class="plan-div" style="background:rgba(0,200,232,.14)"></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan2_f1">Everything in Basic</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan2_f2">Real-time dashboard</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan2_f3">AI Insights & sales predictions</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan2_f4">Live bucket animation</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan2_f5">Update price from your phone</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan2_f6">Full transaction history</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan2_f7">4G data — SmartKembo pays</span></div>
-      </div>
-      <div class="plan rv">
-        <div class="plan-name" data-i18n="plan3_name">Enterprise</div>
-        <div class="plan-sub" data-i18n="plan3_sub">Multiple machines · Large operations</div>
-        <div class="plan-price" data-plan-price="Enterprise">200K</div>
-        <div class="plan-mo" data-i18n="plan3_mo">Tsh / month</div>
-        <a href="https://wa.me/255767830319" target="_blank" class="plan-btn" data-i18n="plan3_btn">Contact Us</a>
-        <div class="plan-div"></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan3_f1">Everything in Subscription</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan3_f2">Multiple machines, one dashboard</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan3_f3">Full API access</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan3_f4">99.9% SLA guaranteed</span></div>
-        <div class="plan-feat"><div class="pfc">✓</div><span data-i18n="plan3_f5">24/7 priority support</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="cta-inner">
-    <div class="eyebrow rv" style="justify-content:center" data-i18n="cta_eyebrow">Get Started</div>
-    <h2 class="cta-h2 rv"><span data-i18n="cta_h2a">Ready to Start</span> <span data-i18n="cta_h2b">Selling Water?</span></h2>
-    <p class="cta-p rv" data-i18n="cta_p">Apply for your SWV machine today. We'll contact you within 24 hours to approve your application and begin installation.</p>
-    <div class="cta-acts rv">
-      <a href="/apply-water" class="btn btn-water btn-lg" data-i18n="hero_btn1">Apply for Your SWV Machine →</a>
-      <a href="https://wa.me/255767830319" target="_blank" class="btn btn-ghost btn-lg">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.67 19.79 19.79 0 01.5 2.12 2 2 0 012.5 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.18 6.18l1.27-.87a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
-        <span data-i18n="cta_wa">WhatsApp Us</span>
-      </a>
-    </div>
-    <div class="cta-note rv" data-i18n="cta_note">No registration fee · We contact you · Installation within 2–3 days</div>
-  </div>
-</section>
-
-<footer>
-  <span class="ft-copy">© 2026 SMD's SmartKembo Discovery Science · SWV — SmartKembo Water Vending · <span data-i18n="ft_made">Made in Tanzania</span> 🇹🇿</span>
-  <div class="ft-links">
-    <a href="/" data-i18n="nav_home">Home</a>
-    <a href="/wifi" data-i18n="nav_wifi">WiFi Vending</a>
-    <a href="/pos-system">Shop &amp; POS</a>
-    <a href="/apply-water" data-i18n="nav_apply">Apply for Machine</a>
-    <a href="/pakua-app" style="color:var(--cyan);font-weight:600">📲 Pakua App</a>
-    <a href="https://wa.me/255767830319" target="_blank">WhatsApp</a>
-    <a href="mailto:smdsgroups@gmail.com">Email</a>
-  </div>
-</footer>
-
-<script>
-function openMenu(){document.getElementById('mob').classList.add('open');document.body.style.overflow='hidden';}
-function closeMenu(){document.getElementById('mob').classList.remove('open');document.body.style.overflow='';}
-const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('in'),i*65);});},{threshold:0.08});
-document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
-window.addEventListener('scroll',()=>{document.querySelector('.nav').style.boxShadow=window.scrollY>20?'0 2px 24px rgba(0,0,0,.35)':'none';});
-
-// ── SWV Demo ──
-// ═══════════════════════════════════════════════
-//  SWV DEMO — Valve + Pipe + Bucket Animation
-
-// SWV Demo
-var PRICE=50, dBal=0, dispensing=false;
-var wOff=0, wTimer=null, dispTimer=null, strTimer=null;
-var bPct=0, bucketFull=false;
-
-function E(id){return document.getElementById(id);}
-
-// Button state
-function setBtn(state){
-  var btn=E('go-btn');
-  btn.className=state;
-  var waterSvg='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C6 2 2 9 2 13a10 10 0 0 0 20 0c0-4-4-11-10-11z"/></svg>';
-  var spinSvg='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin 1s linear infinite;transform-origin:center"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
-  var checkSvg='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
-  if(state==='idle'){
-    btn.disabled=true;
-    btn.innerHTML=waterSvg+' '+T('demo_getwater');
-  } else if(state==='ready'){
-    btn.disabled=false;
-    btn.innerHTML=waterSvg+' '+T('demo_getwater');
-  } else if(state==='dispensing'){
-    btn.disabled=true;
-    btn.innerHTML=spinSvg+' '+T('demo_dispensing');
-  } else if(state==='done'){
-    btn.disabled=true;
-    btn.innerHTML=checkSvg+' '+T('demo_done');
-  }
-}
-
-setBtn('idle');
-
-// Amount selection
-function qa(btn, amt){
-  if(dispensing)return;
-  dBal=amt;
-  document.querySelectorAll('.qa').forEach(function(b){b.classList.remove('sel');});
-  btn.classList.add('sel');
-  E('qc').value='';
-  if(bucketFull){bucketFull=false;animToEmpty();}
-  showPreview();
-}
-function qcust(v){
-  if(dispensing)return;
-  var n=Math.round(parseInt(v||0)/50)*50;
-  if(n<50)return;
-  dBal=n;
-  document.querySelectorAll('.qa').forEach(function(b){b.classList.remove('sel');});
-  if(bucketFull){bucketFull=false;animToEmpty();}
-  showPreview();
-}
-function showPreview(){
-  E('s1-preview').style.display='block';
-  E('s1-bal').textContent='Tsh '+dBal;
-  E('s1-lit').textContent=(dBal/PRICE).toFixed(1)+' L';
-  setBtn('ready');
-}
-
-// Bucket
-function bFY(p){return 278-((278-150)*Math.min(p,100)/100);}
-function drawWave(p){
-  var fy=bFY(p),amp=p>3?4:0.4,d='M0 '+fy;
-  for(var x=0;x<=220;x+=9) d+=' L'+x+' '+(fy+Math.sin((x+wOff)*0.115)*amp);
-  d+=' L220 '+(fy+amp+3)+' L220 300 L0 300 Z';
-  var w=E('dww'); if(w) w.setAttribute('d',d);
-}
-function setBucket(p,target){
-  bPct=p=Math.min(100,Math.max(0,p));
-  var fy=bFY(p), wf=E('dwf');
-  if(wf){wf.setAttribute('y',fy);wf.setAttribute('height',(278-150)*p/100+5);}
-  drawWave(p);
-  var pt=E('dbpct');
-  if(pt){pt.textContent=Math.round(p)+'%';pt.setAttribute('y',fy+Math.max(20,(278-fy)/2));pt.setAttribute('fill',p>14?'rgba(255,255,255,0.88)':'rgba(255,255,255,0)');}
-  if(target){
-    [{id:'dml25',v:.25},{id:'dml50',v:.5},{id:'dml75',v:.75}].forEach(function(m){
-      var el=E(m.id); if(!el)return;
-      el.textContent=(target*m.v).toFixed(1)+' L';
-      el.setAttribute('fill',p>(m.v*100-5)?'rgba(0,200,232,0.45)':'rgba(0,200,232,0)');
-    });
-  }
-}
-function animToEmpty(){
-  var start=bPct, steps=25, s=0;
-  var t=setInterval(function(){s++;setBucket(start*(1-s/steps),0);if(s>=steps)clearInterval(t);},40);
-}
-function animWave(){wOff+=2;drawWave(bPct);wTimer=requestAnimationFrame(animWave);}
-
-// Stream (centered x=110)
-var sOff=0;
-function animStream(){
-  sOff+=3;
-  var amp=1.8+Math.sin(sOff*.07)*1.2, cx=110;
-  var s1=E('dstr1'), s2=E('dstr2');
-  if(s1) s1.setAttribute('d','M'+(cx+Math.sin(sOff*.09)*amp)+' 112 Q'+(cx+Math.sin(sOff*.12)*amp)+' 130 '+(cx+Math.sin(sOff*.1)*amp)+' 148 Q'+(cx+Math.sin(sOff*.08)*amp)+' 150 '+cx+' 150');
-  if(s2) s2.setAttribute('d','M'+(cx+.5+Math.sin(sOff*.1)*amp)+' 112 Q'+(cx+.5+Math.sin(sOff*.13)*amp)+' 133 '+(cx+.5+Math.sin(sOff*.11)*amp)+' 150 Q'+(cx+.5)+' 150 '+(cx+.5)+' 150');
-  strTimer=requestAnimationFrame(animStream);
-}
-
-// Valve
-function openValve(){
-  E('dvh').style.transform='rotate(90deg)';
-  E('dled').setAttribute('fill','#10B981');
-  setTimeout(function(){E('dpw1').style.width='52px';},0);
-  setTimeout(function(){E('dpw2').style.width='43px';},300);
-  setTimeout(function(){E('dpw4').style.height='34px';},450);
-  setTimeout(function(){E('dpw3').style.height='58px';},620);
-  setTimeout(function(){
-    E('dstream').style.display='block';
-    E('dfbadge').style.opacity='1';
-    E('dpbadge').style.opacity='1';
-    if(!strTimer) animStream();
-  },900);
-}
-function closeValve(){
-  E('dvh').style.transform='';
-  E('dled').setAttribute('fill','#EF4444');
-  E('dstream').style.display='none';
-  E('dfbadge').style.opacity='0';
-  E('dpbadge').style.opacity='0';
-  if(strTimer){cancelAnimationFrame(strTimer);strTimer=null;}
-  E('dpw1').style.width='0'; E('dpw2').style.width='0';
-  E('dpw3').style.height='0'; E('dpw4').style.height='0';
-}
-
-// Start dispensing
-function dStart(){
-  if(dispensing || dBal<50) return;
-  dispensing=true;
-  var target=dBal/PRICE;
-  setBtn('dispensing');
-  E('disp-ui').style.display='block';
-  E('d-tgt').textContent=T('demo_of')+' '+target.toFixed(1)+' L';
-  E('d-msg').textContent=T('demo_opening');
-  E('d-bar').style.background='var(--water)';
-  if(!wTimer) animWave();
-  openValve();
-
-  var curr=0, flowRamp=0;
-  var steps=Math.round(65+target*10);
-  var ms=Math.round((target*2200)/steps);
-
-  setTimeout(function(){
-    E('d-msg').textContent=T('demo_flowing');
-    dispTimer=setInterval(function(){
-      curr+=target/steps; if(curr>target) curr=target;
-      flowRamp=Math.min(2.8, flowRamp+.07);
-      var flow=+(flowRamp*(0.96+Math.random()*.08)).toFixed(1);
-      var puls=Math.round(curr*450);
-      var pct=Math.min(100, Math.round(curr/target*100));
-      setBucket(pct, target);
-      E('d-lit').textContent=curr.toFixed(2);
-      E('d-pls').textContent=puls;
-      E('d-flw').textContent=flow;
-      E('d-bar').style.width=pct+'%';
-      E('d-done').textContent=curr.toFixed(2)+' '+T('demo_ldispensed');
-      E('dfval').textContent=flow+' L/min';
-      E('dpval').textContent=puls;
-      if(curr>=target){ clearInterval(dispTimer); finishDisp(target); }
-    }, ms);
-  }, 1100);
-}
-
-// Finish
-function finishDisp(lita){
-  dispensing=false; bucketFull=true;
-  closeValve();
-  if(wTimer){cancelAnimationFrame(wTimer);wTimer=null;}
-  setBucket(100, lita);
-  setBtn('done');
-  E('d-msg').style.color='var(--water)';
-  E('d-msg').textContent=T('demo_donemsg1')+' \u2014 '+lita.toFixed(1)+' '+T('demo_donemsg2');
-  E('d-bar').style.background='#10B981';
-
-  setTimeout(function(){
-    setBtn('idle');
-    E('disp-ui').style.display='none';
-    E('d-msg').style.color=''; E('d-msg').textContent='';
-    E('d-bar').style.width='0%'; E('d-bar').style.background='var(--water)';
-    E('d-lit').textContent='0.00'; E('d-pls').textContent='0'; E('d-flw').textContent='0.0';
-    E('s1-preview').style.display='none';
-    document.querySelectorAll('.qa').forEach(function(b){b.classList.remove('sel');});
-    E('qc').value='';
-    dBal=0;
-    if(!wTimer) animWave();
-    setBucket(100, lita);
-    [{id:'dml25'},{id:'dml50'},{id:'dml75'}].forEach(function(m){
-      var el=E(m.id); if(el) el.setAttribute('fill','rgba(0,200,232,0)');
-    });
-  }, 3000);
-}
-
-(function(){var s=document.createElement('style');s.textContent='@keyframes spin{to{transform:rotate(360deg)}}';document.head.appendChild(s);})();
-
-animWave();
-
-// ═══════════════════════════════════════════════
-//  I18N — Kiswahili / English
-// ═══════════════════════════════════════════════
-var I18N = {
-  en: {
-    nav_home:'Home', nav_wifi:'WiFi Vending', nav_water:'Water Vending', nav_contact:'Contact',
-    nav_login:'Login', nav_apply:'Apply for Machine', nav_apply_arrow:'Apply for Machine →',
-    hero_h1a:'Sell Water', hero_h1b:'Intelligently', hero_h1c:'No Cashier · No Waste · Revenue 24/7',
-    hero_p:'A customer pays with coins, an RFID card, or M-Pesa/Tigo/Airtel on their phone — the SWV machine dispenses exactly the litres they paid for, then shuts off automatically. You monitor everything from your phone: revenue, litres sold, machine status — anywhere, anytime.',
-    hero_btn1:'Apply for Your SWV Machine →', hero_btn2:'How It Works',
-    hero_trust1:'Works without a cashier', hero_trust2:'Online via 4G SIM card', hero_trust3:'Built in Tanzania',
-    demo_live:'LIVE DEMO', demo_online:'Online', demo_select:'Select amount', demo_custom:'Custom amount',
-    demo_yourbal:'Your balance', demo_youget:'You get', demo_getwater:'Get Water',
-    demo_litres:'Litres', demo_pulses:'Pulses', demo_dispensing:'Dispensing...', demo_done:'Done!',
-    demo_of:'of', demo_opening:'Opening valve...', demo_flowing:'Water flowing...',
-    demo_ldispensed:'L dispensed', demo_donemsg1:'Done', demo_donemsg2:'L dispensed. Valve closed.',
-    stat1:'Active machine owners', stat2:'Dispensing accuracy', stat3:'Operates without a cashier', stat4:'Online without WiFi',
-    how_eyebrow:'Process', how_h2a:'How', how_h2b:'SWV Works', how_p:'Simple for the customer — powerful for the owner.',
-    how1_t:'Customer Pays', how1_d:'They pay with coins, an RFID card, or M-Pesa/Tigo/Airtel on the keypad. The LCD displays their balance and how many litres they will receive.',
-    how2_t:'Press One Button', how2_d:'A single button press. The Arduino Mega opens the solenoid valve and water starts flowing immediately.',
-    how3_t:'Exact Litres Dispensed', how3_d:'The YF-S201 flow sensor counts litres with ±0.1L accuracy. The valve closes automatically — their litres only, not a drop more.',
-    how4_t:'You See It in Real Time', how4_d:'The ESP32 sends transaction data to the server within minutes. View revenue and litres on your dashboard — live, from your phone.',
-    feat_eyebrow:'Features', feat_h2a:'Everything You Need to', feat_h2b:'Sell Water', feat_p:'A complete system — from the first coin to the monthly report.',
-    feat1_t:'Coin Vending', feat1_d:'Accepts all TZS coins. No M-Pesa app required — accessible to every customer, even without a smartphone.',
-    feat2_t:'Online via 4G SIM', feat2_d:"The owner's SIM card connects the SWV machine to the internet. Data is managed by SmartKembo — you don't need to do anything.",
-    feat3_t:'RFID Card Payments', feat3_d:'Regular customers can use a reloadable card instead of coins — faster, cleaner, and their balance is tracked automatically. Works across all your machines.',
-    feat4_d:"Customers can pay by mobile money directly on the machine's keypad — no smartphone or data needed on their side. The machine sends a payment prompt straight to their phone.",
-    feat5_t:'Real-Time Dashboard', feat5_d:"See today's revenue, litres dispensed, and a live animated bucket showing exactly what your customer is doing — from anywhere.",
-    feat6_t:'Update Price Instantly', feat6_d:'Raise or lower the price per litre directly from your phone. The SWV machine updates automatically within minutes — no site visit needed.',
-    feat7_t:'AI Insights', feat7_d:'Get automatic sales trend analysis, peak-hour predictions, and hardware health alerts — powered by AI, in plain Swahili or English.',
-    feat8_t:'Bluetooth Configuration', feat8_d:"Change price, flow calibration, and machine settings via your phone's Bluetooth — no wiring, no tools. Available on Basic Plan.",
-    feat9_t:'SIM Data Managed by SmartKembo', feat9_d:"We monitor the SIM card's data balance. When it gets low, SmartKembo buys more automatically. You never worry about connectivity.",
-    tag_live:'✓ Live', tag_optional:'✓ Live (Optional Hardware)', tag_sub:'✓ Live (Subscription)',
-    dp_eyebrow:'Owner Dashboard', dp_h2a:'Manage Your Water Business', dp_h2b:'From Your Phone',
-    dp_today:'Today', dp_litres:'Litres', dp_customers:'Customers', dp_chartlbl:'Revenue — Last 7 Days',
-    df1_t:'Live Bucket Animation', df1_d:'Watch the bucket fill and empty in real time as your customer collects water — even from hundreds of kilometres away.',
-    df2_t:'Detailed Reports', df2_d:'Daily, weekly, and monthly revenue. See your peak hours and identify your best-performing days.',
-    df3_t:'Update Price Without Bluetooth', df3_d:'Change the price per litre from your dashboard. The SWV machine syncs automatically — no physical visit required.',
-    df4_t:'Your Account, Your Data', df4_d:'Log in with your email and password. Your business data is private — nobody else can see your revenue or transactions.',
-    specs_eyebrow:'Hardware', specs_h2:'Technical Specifications', specs_hw:'SWV Machine Hardware',
-    spec_controller:'Main Controller', spec_online:'Online Module', spec_rtc:'Real-Time Clock', spec_flow:'Flow Sensor',
-    spec_valve:'Valve', spec_display:'Display', spec_accuracy:'Accuracy', spec_power:'Power', spec_power_val:'220V AC · Solar Ready',
-    specs_sw:'Software & Connectivity', spec_backend:'Backend', spec_hosting:'Hosting', spec_protocol:'Device Protocol',
-    spec_heartbeat:'Heartbeat', spec_heartbeat_val:'Every 5 minutes', spec_networks:'Supported Networks',
-    spec_data:'Monthly Data Usage', spec_data_val:'~5–15 MB only', spec_dash:'Dashboard', spec_dash_val:'Web · Mobile + Desktop',
-    spec_uptime:'Server Uptime', spec_uptime_val:'99.9% guaranteed',
-    price_eyebrow:'Pricing', price_h2a:'Choose the Plan', price_h2b:'That Fits You',
-    price_p:'The SWV machine works without a subscription. The online dashboard requires a subscription only —',
-    price_p_bold:'first month free on every new machine.',
-    plan1_name:'Basic', plan1_sub:'Machine only · Offline', plan1_price:'Free', plan1_mo:'No monthly fee', plan1_btn:'Apply for Machine',
-    plan1_f1:'Coin vending (all TZS coins)', plan1_f2:'RFID card & Lipa kwa Simu (optional hardware)', plan1_f3:'LCD shows balance and litres',
-    plan1_f4:'Bluetooth config (price, calibration)', plan1_f5:'SMS commands (balance, price)', plan1_f6:'Online dashboard',
-    plan2_pop:'⭐ MOST POPULAR', plan2_name:'Subscription', plan2_sub:'Machine + Online Dashboard · First Month Free',
-    plan2_mo:'Tsh / month · SmartKembo pays for data', plan2_btn:'Start Free Month',
-    plan2_f1:'Everything in Basic', plan2_f2:'Real-time dashboard', plan2_f3:'AI Insights & sales predictions',
-    plan2_f4:'Live bucket animation', plan2_f5:'Update price from your phone', plan2_f6:'Full transaction history', plan2_f7:'4G data — SmartKembo pays',
-    plan3_name:'Enterprise', plan3_sub:'Multiple machines · Large operations', plan3_mo:'Tsh / month', plan3_btn:'Contact Us',
-    plan3_f1:'Everything in Subscription', plan3_f2:'Multiple machines, one dashboard', plan3_f3:'Full API access',
-    plan3_f4:'99.9% SLA guaranteed', plan3_f5:'24/7 priority support',
-    cta_eyebrow:'Get Started', cta_h2a:'Ready to Start', cta_h2b:'Selling Water?',
-    cta_p:"Apply for your SWV machine today. We'll contact you within 24 hours to approve your application and begin installation.",
-    cta_wa:'WhatsApp Us', cta_note:'No registration fee · We contact you · Installation within 2–3 days',
-    ft_made:'Made in Tanzania',
-  },
-  sw: {
-    nav_home:'Nyumbani', nav_wifi:'Mauzo ya WiFi', nav_water:'Mauzo ya Maji', nav_contact:'Wasiliana Nasi',
-    nav_login:'Ingia', nav_apply:'Omba Mashine', nav_apply_arrow:'Omba Mashine →',
-    hero_h1a:'Uza Maji', hero_h1b:'Kwa Akili', hero_h1c:'Hakuna Cashier · Hakuna Upotevu · Mapato 24/7',
-    hero_p:'Mteja analipa kwa sarafu, kadi ya RFID, au M-Pesa/Tigo/Airtel kwenye simu yake — mashine ya SWV inatoa lita hasa alizolipa, kisha inajifunga yenyewe. Unafuatilia kila kitu kutoka simu yako: mapato, lita zilizouzwa, hali ya mashine — popote, wakati wowote.',
-    hero_btn1:'Omba Mashine Yako ya SWV →', hero_btn2:'Jinsi Inavyofanya Kazi',
-    hero_trust1:'Inafanya kazi bila cashier', hero_trust2:'Mtandaoni kupitia SIM ya 4G', hero_trust3:'Imetengenezwa Tanzania',
-    demo_live:'MFANO WA LIVE', demo_online:'Mtandaoni', demo_select:'Chagua kiasi', demo_custom:'Kiasi kingine',
-    demo_yourbal:'Salio lako', demo_youget:'Utapata', demo_getwater:'Chukua Maji',
-    demo_litres:'Lita', demo_pulses:'Mipigo', demo_dispensing:'Inatoa Maji...', demo_done:'Imekamilika!',
-    demo_of:'ya', demo_opening:'Inafungua valve...', demo_flowing:'Maji yanatiririka...',
-    demo_ldispensed:'L zimetoka', demo_donemsg1:'Imekamilika', demo_donemsg2:'L zimetoka. Valve imefungwa.',
-    stat1:'Wamiliki wa mashine hai', stat2:'Usahihi wa kutoa maji', stat3:'Inafanya kazi bila cashier', stat4:'Mtandaoni bila WiFi',
-    how_eyebrow:'Mchakato', how_h2a:'Jinsi', how_h2b:'SWV Inavyofanya Kazi', how_p:'Rahisi kwa mteja — yenye nguvu kwa mmiliki.',
-    how1_t:'Mteja Analipa', how1_d:'Analipa kwa sarafu, kadi ya RFID, au M-Pesa/Tigo/Airtel kwenye Keypad. LCD inaonyesha salio lake na lita atakazopata.',
-    how2_t:'Bonyeza Kitufe Kimoja', how2_d:'Bonyeza kitufe kimoja tu. Arduino Mega inafungua valve na maji yanaanza kutiririka mara moja.',
-    how3_t:'Lita Hasa Zinazotolewa', how3_d:'Sensor ya YF-S201 inahesabu lita kwa usahihi wa ±0.1L. Valve inafunga yenyewe — lita zake hasa, si tone zaidi.',
-    how4_t:'Unaona Papo Hapo', how4_d:'ESP32 inatuma taarifa za muamala kwa server ndani ya dakika. Ona mapato na lita kwenye dashibodi yako — moja kwa moja, kutoka simu yako.',
-    feat_eyebrow:'Vipengele', feat_h2a:'Kila Kitu Unachohitaji', feat_h2b:'Kuuza Maji', feat_p:'Mfumo kamili — kutoka sarafu ya kwanza mpaka ripoti ya mwezi.',
-    feat1_t:'Mauzo ya Sarafu', feat1_d:'Inakubali sarafu zote za TZS. Hakuna app ya M-Pesa inayohitajika — inafikika kwa kila mteja, hata bila simu janja.',
-    feat2_t:'Mtandaoni kupitia SIM ya 4G', feat2_d:'SIM ya mmiliki inaunganisha mashine ya SWV kwenye internet. Data inasimamiwa na SmartKembo — huhitaji kufanya lolote.',
-    feat3_t:'Malipo kwa Kadi ya RFID', feat3_d:'Wateja wa kawaida wanaweza kutumia kadi inayojazwa upya badala ya sarafu — haraka zaidi, safi zaidi, na salio lao linafuatiliwa kiotomatiki. Inafanya kazi kwenye mashine zako zote.',
-    feat4_d:'Wateja wanaweza kulipa kwa M-Pesa/Tigo/Airtel moja kwa moja kwenye Keypad ya mashine — hakuna simu janja wala data inayohitajika kwa upande wao. Mashine inatuma ombi la malipo moja kwa moja kwenye simu yao.',
-    feat5_t:'Dashibodi ya Wakati Halisi', feat5_d:'Ona mapato ya leo, lita zilizotoka, na ndoo inayoonyesha moja kwa moja kile mteja wako anachofanya — kutoka popote.',
-    feat6_t:'Badilisha Bei Papo Hapo', feat6_d:'Ongeza au punguza bei ya lita moja kwa moja kutoka simu yako. Mashine ya SWV inasasika kiotomatiki ndani ya dakika — hakuna haja ya kutembelea eneo.',
-    feat7_t:'AI Insights', feat7_d:'Pata uchambuzi wa mienendo ya mauzo, utabiri wa masaa ya kilele, na arifa za afya ya vifaa — kwa AI, kwa Kiswahili au Kiingereza rahisi.',
-    feat8_t:'Usanidi wa Bluetooth', feat8_d:'Badilisha bei, calibration ya mtiririko, na mipangilio ya mashine kupitia Bluetooth ya simu yako — hakuna waya, hakuna zana. Inapatikana kwenye Basic Plan.',
-    feat9_t:'Data ya SIM Inasimamiwa na SmartKembo', feat9_d:'Tunafuatilia salio la data la SIM. Likipungua, SmartKembo inanunua zaidi kiotomatiki. Hutahangaika kamwe na muunganisho.',
-    tag_live:'✓ Ipo Sasa', tag_optional:'✓ Ipo Sasa (Hardware ya Ziada)', tag_sub:'✓ Ipo Sasa (Subscription)',
-    dp_eyebrow:'Dashibodi ya Mmiliki', dp_h2a:'Simamia Biashara Yako ya Maji', dp_h2b:'Kutoka Simu Yako',
-    dp_today:'Leo', dp_litres:'Lita', dp_customers:'Wateja', dp_chartlbl:'Mapato — Siku 7 Zilizopita',
-    df1_t:'Ndoo ya Wakati Halisi', df1_d:'Angalia ndoo ikijaa na kutoka wakati halisi mteja wako anapochukua maji — hata kutoka kilomita mia nyingi mbali.',
-    df2_t:'Ripoti za Kina', df2_d:'Mapato ya kila siku, wiki, na mwezi. Ona masaa yako ya kilele na tambua siku zako bora zaidi.',
-    df3_t:'Badilisha Bei Bila Bluetooth', df3_d:'Badilisha bei ya lita kutoka dashibodi yako. Mashine ya SWV inasasika kiotomatiki — hakuna ziara ya kimwili inayohitajika.',
-    df4_t:'Akaunti Yako, Data Yako', df4_d:'Ingia kwa email na password yako. Data ya biashara yako ni ya faragha — hakuna mtu mwingine anayeweza kuona mapato au miamala yako.',
-    specs_eyebrow:'Hardware', specs_h2:'Maelezo ya Kiufundi', specs_hw:'Hardware ya Mashine ya SWV',
-    spec_controller:'Kidhibiti Kikuu', spec_online:'Kifaa cha Mtandao', spec_rtc:'Saa ya Wakati Halisi', spec_flow:'Sensor ya Mtiririko',
-    spec_valve:'Valve', spec_display:'Skrini', spec_accuracy:'Usahihi', spec_power:'Umeme', spec_power_val:'220V AC · Tayari kwa Solar',
-    specs_sw:'Programu na Muunganisho', spec_backend:'Backend', spec_hosting:'Hosting', spec_protocol:'Protokali ya Kifaa',
-    spec_heartbeat:'Heartbeat', spec_heartbeat_val:'Kila dakika 5', spec_networks:'Mitandao Inayoungwa Mkono',
-    spec_data:'Matumizi ya Data kwa Mwezi', spec_data_val:'~5–15 MB tu', spec_dash:'Dashibodi', spec_dash_val:'Web · Simu + Kompyuta',
-    spec_uptime:'Uhai wa Server', spec_uptime_val:'99.9% inahakikishwa',
-    price_eyebrow:'Bei', price_h2a:'Chagua Mpango', price_h2b:'Unaokufaa',
-    price_p:'Mashine ya SWV inafanya kazi bila subscription. Dashibodi ya mtandaoni inahitaji subscription pekee —',
-    price_p_bold:'mwezi wa kwanza bure kwa kila mashine mpya.',
-    plan1_name:'Basic', plan1_sub:'Mashine pekee · Offline', plan1_price:'Bure', plan1_mo:'Hakuna ada ya mwezi', plan1_btn:'Omba Mashine',
-    plan1_f1:'Mauzo ya sarafu (sarafu zote za TZS)', plan1_f2:'Kadi ya RFID na Lipa kwa Simu (hardware ya ziada)', plan1_f3:'LCD inaonyesha salio na lita',
-    plan1_f4:'Usanidi wa Bluetooth (bei, calibration)', plan1_f5:'Amri za SMS (salio, bei)', plan1_f6:'Dashibodi ya mtandaoni',
-    plan2_pop:'⭐ MAARUFU ZAIDI', plan2_name:'Subscription', plan2_sub:'Mashine + Dashibodi ya Mtandaoni · Mwezi wa Kwanza Bure',
-    plan2_mo:'Tsh / mwezi · SmartKembo inalipa data', plan2_btn:'Anza Mwezi Bure',
-    plan2_f1:'Kila kitu cha Basic', plan2_f2:'Dashibodi ya wakati halisi', plan2_f3:'AI Insights na utabiri wa mauzo',
-    plan2_f4:'Ndoo ya wakati halisi', plan2_f5:'Badilisha bei kutoka simu yako', plan2_f6:'Historia kamili ya miamala', plan2_f7:'Data ya 4G — SmartKembo inalipa',
-    plan3_name:'Enterprise', plan3_sub:'Mashine nyingi · Uendeshaji mkubwa', plan3_mo:'Tsh / mwezi', plan3_btn:'Wasiliana Nasi',
-    plan3_f1:'Kila kitu cha Subscription', plan3_f2:'Mashine nyingi, dashibodi moja', plan3_f3:'Ufikiaji kamili wa API',
-    plan3_f4:'99.9% SLA inahakikishwa', plan3_f5:'Msaada wa kipaumbele 24/7',
-    cta_eyebrow:'Anza Sasa', cta_h2a:'Uko Tayari Kuanza', cta_h2b:'Kuuza Maji?',
-    cta_p:'Omba mashine yako ya SWV leo. Tutawasiliana nawe ndani ya masaa 24 kuidhinisha ombi lako na kuanza usakinishaji.',
-    cta_wa:'Tutumie WhatsApp', cta_note:'Hakuna ada ya usajili · Tunakuwasiliana · Usakinishaji ndani ya siku 2–3',
-    ft_made:'Imetengenezwa Tanzania',
-  }
-};
-
-var currentLang = localStorage.getItem('swv_site_lang') || 'en';
-
-function T(key){
-  return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.en[key]) || key;
-}
-
-function applyTranslations(){
-  document.querySelectorAll('[data-i18n]').forEach(function(el){
-    var key = el.getAttribute('data-i18n');
-    if (I18N[currentLang] && I18N[currentLang][key] !== undefined) el.innerHTML = I18N[currentLang][key];
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
-    var key = el.getAttribute('data-i18n-placeholder');
-    if (I18N[currentLang] && I18N[currentLang][key] !== undefined) el.placeholder = I18N[currentLang][key];
-  });
-  var btn = document.getElementById('lang-toggle-btn');
-  if (btn) btn.textContent = currentLang === 'sw' ? 'EN' : 'SW';
-  document.documentElement.lang = currentLang;
-  // Sasisha maandishi ya kitufe cha "Get Water" ikiwa hakiko katikati ya mchakato
-  if (typeof dispensing !== 'undefined' && !dispensing) {
-    setBtn(dBal >= 50 ? 'ready' : 'idle');
-  }
-}
-
-function toggleLang(){
-  currentLang = currentLang === 'sw' ? 'en' : 'sw';
-  localStorage.setItem('swv_site_lang', currentLang);
-  applyTranslations();
-}
-
-applyTranslations();
-
-// ── Bei za LIVE kutoka kwenye backend (Basic inabaki "Free" kwa
-// makusudi — haihitaji bei ya moja kwa moja) ──
-(async function loadLivePricing() {
-  try {
-    const res = await fetch('https://smartkembo-proxy.givensmartkembo.workers.dev/api/subscription/plans?module=water');
-    const json = await res.json();
-    if (!json.success) return;
-    json.data.forEach(plan => {
-      const el = document.querySelector(`[data-plan-price="${plan.name}"]`);
-      if (el) el.textContent = Math.round(plan.price_monthly / 1000) + 'K';
-    });
-  } catch (e) { /* kimya */ }
-})();
-
-</script>
-<script src="js/smartkembo-ai.js" defer></script>
+  </section>
+</main>
 </body>
 </html>
