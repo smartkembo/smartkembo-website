@@ -81,7 +81,7 @@ p { margin: 0 0 14px; color: var(--text-2); }
 .sk-menu-btn { display: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--border-2); background: transparent; color: var(--text); cursor: pointer; align-items: center; justify-content: center; }
 .sk-menu-btn svg { width: 22px; height: 22px; }
 .sk-mobile { display: none; }
-@media (max-width: 1060px) {
+@media (max-width: 1140px) {
   .sk-nav, .sk-actions .hide-m { display: none; }
   .sk-menu-btn { display: inline-flex; }
   .sk-header .wrap { gap: 10px; }
