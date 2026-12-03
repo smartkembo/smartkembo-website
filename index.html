@@ -7,8 +7,8 @@
 <meta name="description" content="SmartKembo lets customers pay by mobile money and get WiFi, water or shop goods automatically. Track every sale from your phone. Made in Tanzania.">
 <meta property="og:title" content="SmartKembo — Smart vending for WiFi, water and shops">
 <meta property="og:description" content="Customers pay by mobile money, the service is delivered automatically, and you track every sale from your phone.">
-<link rel="stylesheet" href="/css/site.css?v=20261203b">
-<script src="/js/layout.js?v=20261203b" defer></script>
+<link rel="stylesheet" href="/css/site.css?v=20261203c">
+<script src="/js/layout.js?v=20261203c" defer></script>
 <style>
   .dash { background: var(--surface); border: 1px solid var(--border-2); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); }
   .dash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 13px; color: var(--text-3); }
@@ -72,6 +72,8 @@
   .part em { display: block; font-style: normal; color: var(--accent); font-weight: 700; margin-top: 10px; }
   @media (max-width: 640px) { #home-products { grid-template-columns: 1fr 1fr; } .part .part-img { height: 100px; } .part b { font-size: 15px; } }
   .extra { margin-top: 36px; }
+  #news-list { display: flex; flex-wrap: wrap; justify-content: center; } #news-list > .card { flex: 1 1 300px; max-width: 380px; }
+  .news h3 { font-size: 19px; margin: 4px 0 8px; } .news p { color: var(--text-3); font-size: 15px; } .news .art-img { height: 150px; border-radius: 12px; overflow: hidden; margin-bottom: 14px; } .news .art-img img { width: 100%; height: 100%; object-fit: cover; } .news .art-cat { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .dash .tag, .feature-visual .tag { white-space: nowrap; }
   .stat-row b { white-space: nowrap; }
   @media (max-width: 480px) { .stat-row { gap: 6px; } .stat-row div { padding: 10px 8px; } .stat-row b { font-size: 14px; } .stat-row span { font-size: 11px; } .art .art-img { height: 100px; } }
@@ -307,7 +309,18 @@
   </section>
 
   <!-- CTA -->
-  <section class="section" style="padding-top:0">
+    <!-- LATEST NEWS (website updates from Super Admin; hidden when there are none) -->
+  <section class="section" id="news" hidden>
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">News</span>
+        <h2>Latest from SmartKembo</h2>
+      </div>
+      <div class="grid grid-3" id="news-list"></div>
+    </div>
+  </section>
+
+<section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="cta">
         <h2>Ready to start earning?</h2>
@@ -338,6 +351,16 @@
     var tmp = document.createElement('div'); tmp.innerHTML = html.join('');
     [].slice.call(tmp.children).forEach(function (el, i) { if (kids[i]) box.replaceChild(el, kids[i]); });
   }
+  get('update', 3, function (list) {
+    document.getElementById('news-list').innerHTML = list.map(function (p) {
+      var d = p.created_at ? new Date(p.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+      var ex = (p.body || '').replace(/\s+/g, ' ').slice(0, 160);
+      var link = /^https:\/\//.test(p.cta_url || '') ? '<a class="more" href="' + esc(p.cta_url) + '" target="_blank" rel="noopener">' + esc(p.cta_label || 'Learn more') + ' →</a>' : '';
+      return '<article class="card news">' + (p.image_url && /^https:\/\//.test(p.image_url) ? '<div class="art-img"><img src="' + esc(p.image_url) + '" alt="" loading="lazy"></div>' : '') +
+        '<span class="art-cat">' + esc(d) + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(ex) + (ex.length >= 160 ? '…' : '') + '</p>' + link + '</article>';
+    }).join('');
+    document.getElementById('news').hidden = false;
+  });
   get('article', 3, function (list) {
     fill('home-articles', list.map(function (p) {
       var ex = (p.body || '').replace(/\s+/g, ' ').slice(0, 110);
