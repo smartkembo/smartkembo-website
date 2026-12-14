@@ -49,6 +49,7 @@
     ['/wifi', 'WiFi'],
     ['/water', 'Water'],
     ['/pos-system', 'Shop & POS'],
+    ['/wallet', 'My Wallet'],
     ['/electronics', 'Electronics'],
     ['/about', 'About'],
     ['/contact', 'Contact'],
@@ -97,7 +98,7 @@
           '<h4 class="sk-social-h">Follow us on social media</h4>' +
           '<div class="sk-social" aria-label="Follow SmartKembo on social media">' + socialLinks() + '</div></div>' +
         '<div><h4>Products</h4>' +
-          '<a href="/wifi">WiFi Vending</a><a href="/water">Water Vending</a><a href="/pos-system">Shop &amp; POS</a>' +
+          '<a href="/wifi">WiFi Vending</a><a href="/water">Water Vending</a><a href="/pos-system">Shop &amp; POS</a><a href="/wallet">My Wallet (Mfuko Wangu)</a>' +
           '<a href="/electronics">Electronics Hub</a><a href="/shop">Electronics Shop</a><a href="/ai">SmartKembo AI</a></div>' +
         '<div><h4>For customers</h4>' +
           '<a href="/lipa-token">Pay machine token</a><a href="/pakua-app">Download app</a>' +
