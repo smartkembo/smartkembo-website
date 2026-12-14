@@ -6,6 +6,7 @@
 <title>My Wallet (Mfuko Wangu) — personal income &amp; expenses — SmartKembo</title>
 <meta name="description" content="Mfuko Wangu: track your personal income, spending, accounts and debts on your phone. Private, PIN-protected, with a monthly financial health check. Free for SmartKembo business owners.">
 <link rel="stylesheet" href="/css/site.css?v=20261214a">
+<script src="/js/lang.js?v=20261214a"></script>
 <script src="/js/layout.js?v=20261214a" defer></script>
 <style>
 .wl-card{background:linear-gradient(140deg,#0D3D2E,#14523E);color:#fff;border-radius:18px;padding:18px;margin-bottom:12px}
@@ -22,6 +23,7 @@
 .wl-ring::after{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--card,#0f1b2d)}
 .wl-ring span{position:relative;z-index:1;font-size:15px}
 .wl-free{border:2px solid var(--accent,#00C896)}
+html[lang="sw"] .plan.featured::after{content:'Maarufu zaidi'}
 </style>
 </head>
 <body>
@@ -30,29 +32,29 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">👛 Mfuko Wangu — My Wallet</span>
-        <h1>Know where <span class="hl">every shilling</span> goes.</h1>
-        <p class="lead">Record your personal income and spending in seconds, see all your money (cash, mobile money, bank) in one place, keep track of who owes you, and get a simple monthly check-up of your financial health.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px"><span class="eyebrow">👛 Mfuko Wangu — My Wallet</span><div data-lang-switch></div></div>
+        <h1 data-t-html="h1">Know where <span class="hl">every shilling</span> goes.</h1>
+        <p data-t="lead" class="lead">Record your personal income and spending in seconds, see all your money (cash, mobile money, bank) in one place, keep track of who owes you, and get a simple monthly check-up of your financial health.</p>
         <div class="btn-row">
-          <a href="https://smartkembo-app.vercel.app/login-owner.html?signup=wallet" class="btn btn-primary btn-lg" data-wallet-signup>Start free</a>
-          <a href="#pricing" class="btn btn-outline btn-lg">See pricing</a>
+          <a href="https://smartkembo-app.vercel.app/login-owner.html?signup=wallet" class="btn btn-primary btn-lg" data-wallet-signup data-t="startFree">Start free</a>
+          <a data-t="seePricing" href="#pricing" class="btn btn-outline btn-lg">See pricing</a>
         </div>
-        <p class="hero-note"><span data-trial-days>15</span>-day free trial · No card needed · English or Swahili · Works on any phone</p>
+        <p data-t-html="heroNote" class="hero-note"><span data-trial-days>15</span>-day free trial · No card needed · English or Swahili · Works on any phone</p>
       </div>
       <div class="feature-visual" aria-label="Example of My Wallet">
         <div class="wl-card">
-          <small>Balance in all accounts</small>
+          <small data-t="mBal">Balance in all accounts</small>
           <div class="big">TSh 1,284,500</div>
-          <div class="wl-pills"><div>↓ Income (month)<b>+1,450,000</b></div><div>↑ Spending (month)<b>−612,300</b></div></div>
+          <div class="wl-pills"><div data-t-html="mInc">↓ Income (month)<b>+1,450,000</b></div><div data-t-html="mExp">↑ Spending (month)<b>−612,300</b></div></div>
         </div>
         <div class="wl-accts">
-          <div style="background:#059669">💵 Cash<b>84,500</b></div>
-          <div style="background:#2563EB">📲 Mobile<b>350,000</b></div>
-          <div style="background:#7C3AED">🏦 Bank<b>850,000</b></div>
+          <div data-t-html="mCash" style="background:#059669">💵 Cash<b>84,500</b></div>
+          <div data-t-html="mMob" style="background:#2563EB">📲 Mobile<b>350,000</b></div>
+          <div data-t-html="mBank" style="background:#7C3AED">🏦 Bank<b>850,000</b></div>
         </div>
-        <div class="mock-row"><div><b>🤝 Juma owes you</b><br><span>Due 30 Dec · 40,000 of 100,000 paid</span></div><span class="tag tag-info">TSh 60,000</span></div>
-        <div class="mock-row"><div class="wl-score"><span class="wl-ring"><span>78</span></span><div><b>🩺 Financial health</b><br><span>Good — you saved 42% this month</span></div></div></div>
-        <p class="mock-note">Example only</p>
+        <div class="mock-row"><div data-t-html="mDebt"><b>🤝 Juma owes you</b><br><span>Due 30 Dec · 40,000 of 100,000 paid</span></div><span class="tag tag-info">TSh 60,000</span></div>
+        <div class="mock-row"><div class="wl-score"><span class="wl-ring"><span>78</span></span><div data-t-html="mHealth"><b>🩺 Financial health</b><br><span>Good — you saved 42% this month</span></div></div></div>
+        <p class="mock-note" data-t="example">Example only</p>
       </div>
     </div>
   </section>
@@ -60,19 +62,19 @@
   <section class="section section-alt" id="features">
     <div class="wrap">
       <div class="section-head center">
-        <span class="eyebrow">What you get</span>
-        <h2>A simple money diary that thinks for you</h2>
+        <span data-t="fEye" class="eyebrow">What you get</span>
+        <h2 data-t="fH">A simple money diary that thinks for you</h2>
       </div>
       <div class="grid grid-3">
-        <div class="card"><div class="icon" aria-hidden="true">➕</div><h3>Record in 2 taps</h3><p>Tap Income or Spending, type the amount, pick a category like Food, Rent, School fees or Transport. Done.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">🏦</div><h3>All your accounts</h3><p>Cash, mobile money and bank — each with its own balance. Add your own, like NMB, CRDB or Savings.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">⇄</div><h3>Move money between accounts</h3><p>Withdrew from the bank or sent to M-Pesa? Record a transfer — it is not counted as income or spending.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">🤝</div><h3>Debts: owed to you &amp; you owe</h3><p>Write down who borrowed and who you borrowed from, record payments bit by bit, and see overdue debts in red.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">🍩</div><h3>Where did my money go?</h3><p>A clear chart of spending by category, and trends by month, year or all time.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">🩺</div><h3>Financial health check</h3><p>A score out of 100 with simple tips: overspending, a category that jumped, rent too high, emergency savings, late debts.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">🔒</div><h3>Private, with your own PIN</h3><p>Only you see your wallet. Add an optional PIN so staff using your business dashboard cannot open it.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">⬇️</div><h3>Download your records</h3><p>Export everything to Excel (CSV) any time — even if your plan has ended.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">🌍</div><h3>English or Swahili</h3><p>Switch the language with one tap. Built for life in Tanzania.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">➕</div><h3 data-t="f0t">Record in 2 taps</h3><p data-t="f0p">Tap Income or Spending, type the amount, pick a category like Food, Rent, School fees or Transport. Done.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🏦</div><h3 data-t="f1t">All your accounts</h3><p data-t="f1p">Cash, mobile money and bank — each with its own balance. Add your own, like NMB, CRDB or Savings.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">⇄</div><h3 data-t="f2t">Move money between accounts</h3><p data-t="f2p">Withdrew from the bank or sent to M-Pesa? Record a transfer — it is not counted as income or spending.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🤝</div><h3 data-t="f3t">Debts: owed to you &amp; you owe</h3><p data-t="f3p">Write down who borrowed and who you borrowed from, record payments bit by bit, and see overdue debts in red.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🍩</div><h3 data-t="f4t">Where did my money go?</h3><p data-t="f4p">A clear chart of spending by category, and trends by month, year or all time.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🩺</div><h3 data-t="f5t">Financial health check</h3><p data-t="f5p">A score out of 100 with simple tips: overspending, a category that jumped, rent too high, emergency savings, late debts.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🔒</div><h3 data-t="f6t">Private, with your own PIN</h3><p data-t="f6p">Only you see your wallet. Add an optional PIN so staff using your business dashboard cannot open it.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">⬇️</div><h3 data-t="f7t">Download your records</h3><p data-t="f7p">Export everything to Excel (CSV) any time — even if your plan has ended.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🌍</div><h3 data-t="f8t">English or Swahili</h3><p data-t="f8p">Switch the language with one tap. Built for life in Tanzania.</p></div>
       </div>
     </div>
   </section>
@@ -80,14 +82,14 @@
   <section class="section">
     <div class="wrap">
       <div class="section-head center">
-        <span class="eyebrow">How it works</span>
-        <h2>Start in one minute</h2>
+        <span data-t="hEye" class="eyebrow">How it works</span>
+        <h2 data-t="hH">Start in one minute</h2>
       </div>
       <div class="steps">
-        <div class="step"><h3>Sign up</h3><p>Name, email, phone and password. Your free trial starts right away — no approval needed.</p></div>
-        <div class="step"><h3>Set your balances</h3><p>Type what you have now in cash, mobile money and bank.</p></div>
-        <div class="step"><h3>Record as you go</h3><p>Every time money comes in or goes out, add it. Takes seconds.</p></div>
-        <div class="step"><h3>See the picture</h3><p>Monthly totals, charts and your financial health score update by themselves.</p></div>
+        <div class="step"><h3 data-t="s0t">Sign up</h3><p data-t="s0p">Name, email, phone and password. Your free trial starts right away — no approval needed.</p></div>
+        <div class="step"><h3 data-t="s1t">Set your balances</h3><p data-t="s1p">Type what you have now in cash, mobile money and bank.</p></div>
+        <div class="step"><h3 data-t="s2t">Record as you go</h3><p data-t="s2p">Every time money comes in or goes out, add it. Takes seconds.</p></div>
+        <div class="step"><h3 data-t="s3t">See the picture</h3><p data-t="s3p">Monthly totals, charts and your financial health score update by themselves.</p></div>
       </div>
     </div>
   </section>
@@ -95,37 +97,37 @@
   <section class="section section-alt" id="pricing">
     <div class="wrap">
       <div class="section-head center">
-        <span class="eyebrow">Pricing</span>
-        <h2>Simple and fair</h2>
+        <span data-t="pEye" class="eyebrow">Pricing</span>
+        <h2 data-t="pH">Simple and fair</h2>
       </div>
       <div class="plans">
         <div class="plan featured">
-          <h3>My Wallet</h3><p class="for">For anyone</p>
-          <div class="price" data-wallet-price>10K <small>TSh / month</small></div>
-          <ul class="checklist"><li><span data-trial-days>15</span>-day free trial first</li><li>Unlimited records and accounts</li><li>Debts, transfers and health check</li><li>Optional PIN lock</li><li>Pay by mobile money</li></ul>
-          <a href="https://smartkembo-app.vercel.app/login-owner.html?signup=wallet" class="btn btn-primary btn-block" data-wallet-signup>Start free trial</a>
+          <h3 data-t="p1t">My Wallet</h3><p data-t="p1f" class="for">For anyone</p>
+          <div class="price" data-wallet-price>10K <small data-t="perMonth">TSh / month</small></div>
+          <ul data-t-html="p1l" class="checklist"><li><span data-trial-days>15</span>-day free trial first</li><li>Unlimited records and accounts</li><li>Debts, transfers and health check</li><li>Optional PIN lock</li><li>Pay by mobile money</li></ul>
+          <a data-t="startTrial" href="https://smartkembo-app.vercel.app/login-owner.html?signup=wallet" class="btn btn-primary btn-block" data-wallet-signup>Start free trial</a>
         </div>
         <div class="plan wl-free">
-          <h3>Free for business owners</h3><p class="for">SmartKembo customers</p>
-          <div class="price">0 <small>TSh / month</small></div>
-          <ul class="checklist"><li>Included with an active WiFi, Water or Shop &amp; POS plan</li><li>Same login as your business dashboard</li><li>Open it from the 👛 button at the top</li><li>Kept separate from your business money</li></ul>
-          <a href="https://smartkembo-app.vercel.app/login-owner.html" class="btn btn-outline btn-block">Log in to open it</a>
+          <h3 data-t="p2t">Free for business owners</h3><p data-t="p2f" class="for">SmartKembo customers</p>
+          <div class="price">0 <small data-t="perMonth">TSh / month</small></div>
+          <ul data-t-html="p2l" class="checklist"><li>Included with an active WiFi, Water or Shop &amp; POS plan</li><li>Same login as your business dashboard</li><li>Open it from the 👛 button at the top</li><li>Kept separate from your business money</li></ul>
+          <a data-t="p2b" href="https://smartkembo-app.vercel.app/login-owner.html" class="btn btn-outline btn-block">Log in to open it</a>
         </div>
       </div>
-      <p class="plans-note">If you stop paying, your records stay safe — you can still view and download them.</p>
+      <p data-t="pNote" class="plans-note">If you stop paying, your records stay safe — you can still view and download them.</p>
     </div>
   </section>
 
   <section class="section" id="faq">
     <div class="wrap">
-      <div class="section-head center"><span class="eyebrow">FAQ</span><h2>Common questions</h2></div>
+      <div class="section-head center"><span data-t="qEye" class="eyebrow">FAQ</span><h2 data-t="qH">Common questions</h2></div>
       <div class="faq">
-        <details><summary>Can SmartKembo see my money?</summary><p>No. Your amounts, categories and notes are private to you. Our team only sees that you have a wallet account and its plan status — never your records.</p></details>
-        <details><summary>Does it connect to my M-Pesa or bank?</summary><p>No. You type in what comes in and goes out. That keeps it private and means it works with any account — cash, any mobile money or any bank.</p></details>
-        <details><summary>I lent someone money. Is that spending?</summary><p>No. Record it under Debts. Your account balance goes down, but your spending does not. When they pay back, record the payment and the debt shrinks until it is fully paid.</p></details>
-        <details><summary>What if I forget my wallet PIN?</summary><p>Tap "Forgot PIN?" on the lock screen and confirm with your account password, then set a new PIN. You also get an email whenever the PIN is changed.</p></details>
-        <details><summary>I already use SmartKembo for my business. Do I pay again?</summary><p>No. While your WiFi, Water or Shop &amp; POS plan is active, My Wallet is free. Open it with the 👛 My Wallet button at the top of your dashboard.</p></details>
-        <details><summary>What happens when the trial ends?</summary><p>Pay the monthly fee by mobile money to keep adding records. If you do not, nothing is deleted — you can still view and download everything.</p></details>
+        <details><summary data-t="q0q">Can SmartKembo see my money?</summary><p data-t="q0a">No. Your amounts, categories and notes are private to you. Our team only sees that you have a wallet account and its plan status — never your records.</p></details>
+        <details><summary data-t="q1q">Does it connect to my M-Pesa or bank?</summary><p data-t="q1a">No. You type in what comes in and goes out. That keeps it private and means it works with any account — cash, any mobile money or any bank.</p></details>
+        <details><summary data-t="q2q">I lent someone money. Is that spending?</summary><p data-t="q2a">No. Record it under Debts. Your account balance goes down, but your spending does not. When they pay back, record the payment and the debt shrinks until it is fully paid.</p></details>
+        <details><summary data-t="q3q">What if I forget my wallet PIN?</summary><p data-t="q3a">Tap "Forgot PIN?" on the lock screen and confirm with your account password, then set a new PIN. You also get an email whenever the PIN is changed.</p></details>
+        <details><summary data-t="q4q">I already use SmartKembo for my business. Do I pay again?</summary><p data-t="q4a">No. While your WiFi, Water or Shop &amp; POS plan is active, My Wallet is free. Open it with the 👛 My Wallet button at the top of your dashboard.</p></details>
+        <details><summary data-t="q5q">What happens when the trial ends?</summary><p data-t="q5a">Pay the monthly fee by mobile money to keep adding records. If you do not, nothing is deleted — you can still view and download everything.</p></details>
       </div>
     </div>
   </section>
@@ -133,16 +135,172 @@
   <section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="cta">
-        <h2>Take control of your money</h2>
-        <p>Start your free trial now — it takes one minute.</p>
+        <h2 data-t="cH">Take control of your money</h2>
+        <p data-t="cP">Start your free trial now — it takes one minute.</p>
         <div class="btn-row">
-          <a href="https://smartkembo-app.vercel.app/login-owner.html?signup=wallet" class="btn btn-primary btn-lg" data-wallet-signup>Start free</a>
-          <a href="https://wa.me/255767830319" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener" data-contact="whatsapp">WhatsApp us</a>
+          <a href="https://smartkembo-app.vercel.app/login-owner.html?signup=wallet" class="btn btn-primary btn-lg" data-wallet-signup data-t="startFree">Start free</a>
+          <a data-t="wa" href="https://wa.me/255767830319" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener" data-contact="whatsapp">WhatsApp us</a>
         </div>
       </div>
     </div>
   </section>
 </main>
+<script>
+SKLang.init({
+  en: {
+"h1": "Know where <span class=\"hl\">every shilling</span> goes.",
+"lead": "Record your personal income and spending in seconds, see all your money (cash, mobile money, bank) in one place, keep track of who owes you, and get a simple monthly check-up of your financial health.",
+"startFree": "Start free",
+"seePricing": "See pricing",
+"heroNote": "<span data-trial-days>15</span>-day free trial · No card needed · English or Swahili · Works on any phone",
+"mBal": "Balance in all accounts",
+"mInc": "↓ Income (month)<b>+1,450,000</b>",
+"mExp": "↑ Spending (month)<b>−612,300</b>",
+"mCash": "💵 Cash<b>84,500</b>",
+"mMob": "📲 Mobile<b>350,000</b>",
+"mBank": "🏦 Bank<b>850,000</b>",
+"mDebt": "<b>🤝 Juma owes you</b><br><span>Due 30 Dec · 40,000 of 100,000 paid</span>",
+"mHealth": "<b>🩺 Financial health</b><br><span>Good — you saved 42% this month</span>",
+"example": "Example only",
+"fEye": "What you get",
+"fH": "A simple money diary that thinks for you",
+"f0t": "Record in 2 taps",
+"f0p": "Tap Income or Spending, type the amount, pick a category like Food, Rent, School fees or Transport. Done.",
+"f1t": "All your accounts",
+"f1p": "Cash, mobile money and bank — each with its own balance. Add your own, like NMB, CRDB or Savings.",
+"f2t": "Move money between accounts",
+"f2p": "Withdrew from the bank or sent to M-Pesa? Record a transfer — it is not counted as income or spending.",
+"f3t": "Debts: owed to you & you owe",
+"f3p": "Write down who borrowed and who you borrowed from, record payments bit by bit, and see overdue debts in red.",
+"f4t": "Where did my money go?",
+"f4p": "A clear chart of spending by category, and trends by month, year or all time.",
+"f5t": "Financial health check",
+"f5p": "A score out of 100 with simple tips: overspending, a category that jumped, rent too high, emergency savings, late debts.",
+"f6t": "Private, with your own PIN",
+"f6p": "Only you see your wallet. Add an optional PIN so staff using your business dashboard cannot open it.",
+"f7t": "Download your records",
+"f7p": "Export everything to Excel (CSV) any time — even if your plan has ended.",
+"f8t": "English or Swahili",
+"f8p": "Switch the language with one tap. Built for life in Tanzania.",
+"hEye": "How it works",
+"hH": "Start in one minute",
+"s0t": "Sign up",
+"s0p": "Name, email, phone and password. Your free trial starts right away — no approval needed.",
+"s1t": "Set your balances",
+"s1p": "Type what you have now in cash, mobile money and bank.",
+"s2t": "Record as you go",
+"s2p": "Every time money comes in or goes out, add it. Takes seconds.",
+"s3t": "See the picture",
+"s3p": "Monthly totals, charts and your financial health score update by themselves.",
+"pEye": "Pricing",
+"pH": "Simple and fair",
+"p1t": "My Wallet",
+"p1f": "For anyone",
+"perMonth": "TSh / month",
+"p1l": "<li><span data-trial-days>15</span>-day free trial first</li><li>Unlimited records and accounts</li><li>Debts, transfers and health check</li><li>Optional PIN lock</li><li>Pay by mobile money</li>",
+"startTrial": "Start free trial",
+"p2t": "Free for business owners",
+"p2f": "SmartKembo customers",
+"p2l": "<li>Included with an active WiFi, Water or Shop &amp; POS plan</li><li>Same login as your business dashboard</li><li>Open it from the 👛 button at the top</li><li>Kept separate from your business money</li>",
+"p2b": "Log in to open it",
+"pNote": "If you stop paying, your records stay safe — you can still view and download them.",
+"qEye": "FAQ",
+"qH": "Common questions",
+"q0q": "Can SmartKembo see my money?",
+"q0a": "No. Your amounts, categories and notes are private to you. Our team only sees that you have a wallet account and its plan status — never your records.",
+"q1q": "Does it connect to my M-Pesa or bank?",
+"q1a": "No. You type in what comes in and goes out. That keeps it private and means it works with any account — cash, any mobile money or any bank.",
+"q2q": "I lent someone money. Is that spending?",
+"q2a": "No. Record it under Debts. Your account balance goes down, but your spending does not. When they pay back, record the payment and the debt shrinks until it is fully paid.",
+"q3q": "What if I forget my wallet PIN?",
+"q3a": "Tap \"Forgot PIN?\" on the lock screen and confirm with your account password, then set a new PIN. You also get an email whenever the PIN is changed.",
+"q4q": "I already use SmartKembo for my business. Do I pay again?",
+"q4a": "No. While your WiFi, Water or Shop & POS plan is active, My Wallet is free. Open it with the 👛 My Wallet button at the top of your dashboard.",
+"q5q": "What happens when the trial ends?",
+"q5a": "Pay the monthly fee by mobile money to keep adding records. If you do not, nothing is deleted — you can still view and download everything.",
+"cH": "Take control of your money",
+"cP": "Start your free trial now — it takes one minute.",
+"wa": "WhatsApp us",
+"_title": "My Wallet (Mfuko Wangu) — personal income & expenses — SmartKembo"
+},
+  sw: {
+"h1": "Jua <span class=\"hl\">kila shilingi</span> yako inaenda wapi.",
+"lead": "Rekodi mapato na matumizi yako binafsi kwa sekunde, ona pesa zako zote (taslimu, simu, benki) sehemu moja, fuatilia wanaokudai na unaowadai, na upate ukaguzi rahisi wa afya ya fedha zako kila mwezi.",
+"startFree": "Anza bure",
+"seePricing": "Angalia bei",
+"heroNote": "Siku <span data-trial-days>15</span> za majaribio bure · Hakuna kadi · Kiingereza au Kiswahili · Inafanya kazi kwenye simu yoyote",
+"mBal": "Salio la akaunti zote",
+"mInc": "↓ Mapato (mwezi)<b>+1,450,000</b>",
+"mExp": "↑ Matumizi (mwezi)<b>−612,300</b>",
+"mCash": "💵 Taslimu<b>84,500</b>",
+"mMob": "📲 Simu<b>350,000</b>",
+"mBank": "🏦 Benki<b>850,000</b>",
+"mDebt": "<b>🤝 Juma anakudai</b><br><span>Kulipa 30 Des · 40,000 kati ya 100,000 zimelipwa</span>",
+"mHealth": "<b>🩺 Afya ya Fedha</b><br><span>Nzuri — umeweka akiba 42% mwezi huu</span>",
+"example": "Mfano tu",
+"fEye": "Unachopata",
+"fH": "Daftari rahisi la pesa linalokufikiria",
+"f0t": "Rekodi kwa mibofyo 2",
+"f0p": "Bonyeza Mapato au Matumizi, andika kiasi, chagua kundi kama Chakula, Kodi, Ada ya shule au Usafiri. Basi.",
+"f1t": "Akaunti zako zote",
+"f1p": "Taslimu, pesa ya simu na benki — kila moja na salio lake. Ongeza zako, kama NMB, CRDB au Akiba.",
+"f2t": "Hamisha pesa kati ya akaunti",
+"f2p": "Umetoa benki au umetuma M-Pesa? Rekodi uhamisho — hauhesabiwi kama mapato wala matumizi.",
+"f3t": "Madeni: unaodai na unaodaiwa",
+"f3p": "Andika aliyekukopa na uliyemkopa, rekodi malipo kidogo kidogo, na uone madeni yaliyochelewa kwa rangi nyekundu.",
+"f4t": "Pesa yangu imeenda wapi?",
+"f4p": "Chati wazi ya matumizi kwa kila kundi, na mwenendo kwa mwezi, mwaka au tangu mwanzo.",
+"f5t": "Afya ya Fedha",
+"f5p": "Alama kati ya 100 na ushauri rahisi: matumizi kuzidi, kundi lililopanda, kodi kubwa, akiba ya dharura, madeni yaliyochelewa.",
+"f6t": "Siri, na PIN yako",
+"f6p": "Wewe peke yako unaona mfuko wako. Weka PIN (hiari) ili wafanyakazi wanaotumia dashibodi ya biashara wasiweze kuufungua.",
+"f7t": "Pakua rekodi zako",
+"f7p": "Pakua kila kitu kwa Excel (CSV) wakati wowote — hata kama kifurushi kimeisha.",
+"f8t": "Kiingereza au Kiswahili",
+"f8p": "Badilisha lugha kwa mbofyo mmoja. Imetengenezwa kwa maisha ya Tanzania.",
+"hEye": "Inavyofanya kazi",
+"hH": "Anza ndani ya dakika moja",
+"s0t": "Jisajili",
+"s0p": "Jina, email, simu na nenosiri. Majaribio ya bure yanaanza papo hapo — hakuna kusubiri idhini.",
+"s1t": "Weka salio lako",
+"s1p": "Andika ulichonacho sasa: taslimu, pesa ya simu na benki.",
+"s2t": "Rekodi kila siku",
+"s2p": "Kila pesa inapoingia au kutoka, iongeze. Inachukua sekunde.",
+"s3t": "Ona picha kamili",
+"s3p": "Jumla za mwezi, chati na alama ya afya ya fedha zinajisasisha zenyewe.",
+"pEye": "Bei",
+"pH": "Rahisi na ya haki",
+"p1t": "Mfuko Wangu",
+"p1f": "Kwa mtu yeyote",
+"perMonth": "TSh / mwezi",
+"p1l": "<li>Siku <span data-trial-days>15</span> za majaribio bure kwanza</li><li>Rekodi na akaunti bila kikomo</li><li>Madeni, uhamisho na afya ya fedha</li><li>PIN ya kufunga (hiari)</li><li>Lipa kwa pesa ya simu</li>",
+"startTrial": "Anza majaribio bure",
+"p2t": "Bure kwa wenye biashara",
+"p2f": "Wateja wa SmartKembo",
+"p2l": "<li>Imo ndani ya kifurushi hai cha WiFi, Maji au Duka &amp; POS</li><li>Login ile ile ya dashibodi ya biashara</li><li>Ifungue kwa kitufe cha 👛 juu</li><li>Inatenganishwa na pesa za biashara</li>",
+"p2b": "Ingia kuufungua",
+"pNote": "Ukiacha kulipia, rekodi zako zinabaki salama — bado unaweza kuziona na kuzipakua.",
+"qEye": "Maswali",
+"qH": "Maswali ya kawaida",
+"q0q": "Je, SmartKembo wanaona pesa zangu?",
+"q0a": "Hapana. Kiasi, makundi na maelezo yako ni siri yako. Timu yetu inaona tu kwamba una akaunti ya mfuko na hali ya kifurushi chako — kamwe si rekodi zako.",
+"q1q": "Je, inaunganishwa na M-Pesa au benki yangu?",
+"q1a": "Hapana. Unaandika mwenyewe kinachoingia na kutoka. Hii inalinda faragha yako na inafanya kazi na akaunti yoyote — taslimu, pesa ya simu yoyote au benki yoyote.",
+"q2q": "Nimemkopesha mtu pesa. Je, ni matumizi?",
+"q2a": "Hapana. Iandike kwenye Madeni. Salio la akaunti linapungua, lakini matumizi hayaongezeki. Akirudisha, rekodi malipo na deni linapungua hadi limalizike.",
+"q3q": "Nikisahau PIN ya mfuko?",
+"q3a": "Bonyeza \"Umesahau PIN?\" kwenye skrini ya kufuli, thibitisha kwa nenosiri la akaunti, kisha weka PIN mpya. Utapata email kila PIN inapobadilishwa.",
+"q4q": "Tayari natumia SmartKembo kwa biashara. Nalipa tena?",
+"q4a": "Hapana. Kifurushi chako cha WiFi, Maji au Duka & POS kikiwa hai, Mfuko Wangu ni bure. Ufungue kwa kitufe cha 👛 Mfuko Wangu juu ya dashibodi yako.",
+"q5q": "Majaribio yakiisha inakuwaje?",
+"q5a": "Lipia ada ya mwezi kwa pesa ya simu ili uendelee kuongeza rekodi. Usipolipia, hakuna kinachofutwa — bado unaona na kupakua kila kitu.",
+"cH": "Chukua udhibiti wa pesa zako",
+"cP": "Anza majaribio yako ya bure sasa — inachukua dakika moja.",
+"wa": "Tuandikie WhatsApp",
+"_title": "Mfuko Wangu — mapato na matumizi binafsi — SmartKembo"
+}
+});
+</script>
 <script>
 // Live price and trial days from SmartKembo Super Admin (the values written above stay if the system cannot be reached)
 (function () {
@@ -156,8 +314,11 @@
         var k = n % 1000 === 0 ? (n / 1000) + 'K' : n.toLocaleString('en-US');
         document.querySelectorAll('[data-wallet-price]').forEach(function (el) { el.firstChild.nodeValue = k + ' '; });
       }
-      if (d > 0) document.querySelectorAll('[data-trial-days]').forEach(function (el) { el.textContent = d; });
+      if (d > 0) { TRIAL = d; fillTrial(); }
     });
+  var TRIAL = 0;
+  function fillTrial() { if (TRIAL) document.querySelectorAll('[data-trial-days]').forEach(function (el) { el.textContent = TRIAL; }); }
+  SKLang.onChange(fillTrial);
 })();
 </script>
 </body>
