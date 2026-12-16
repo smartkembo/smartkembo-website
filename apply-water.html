@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=20261203c">
 <script src="/js/layout.js?v=20261203c" defer></script>
+<script src="/js/apply-guard.js?v=20261216a"></script>
 <style>
 :root{--navy:#06101E;--navy2:#0C1A2E;--navy3:#112238;--cyan:#00C8E8;--cyan2:rgba(0,200,232,0.08);--white:#F2F8FF;--gray1:rgba(255,255,255,0.75);--gray2:rgba(255,255,255,0.5);--gray3:rgba(255,255,255,0.07);--border:rgba(0,200,232,0.1);--b2:rgba(0,200,232,0.2);--blue:#60A5FA;--blue2:rgba(96,165,250,0.08);--blue3:rgba(96,165,250,0.15);}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -466,6 +467,7 @@ textarea.form-control{resize:vertical;min-height:80px;line-height:1.6;}
 </main>
 <script>
 var API_BASE = 'https://smartkembo-proxy.givensmartkembo.workers.dev';
+ApplyGuard.init();
 var selectedModelName = '';
 var selectedModelBilling = '';
 
@@ -660,6 +662,8 @@ async function doSubmit(){
   if(!phone){ showAlert('⚠ Please enter your phone number.'); return; }
   if(!location){ showAlert('⚠ Please enter your location.'); return; }
   if(!biz){ showAlert('⚠ Please enter your business name.'); return; }
+  if(!ApplyGuard.normPhone(phone)){ showAlert('⚠ Enter a valid Tanzanian phone number — e.g. 0767830319 (10 digits).'); return; }
+  if(name.replace(/[^A-Za-z\u00C0-\u00FF]/g,'').length < 4 || name.trim().split(/\s+/).length < 2){ showAlert('⚠ Please enter your full name (first and last name).'); return; }
   if(!bizType){ showAlert('⚠ Please select your business type.'); return; }
   if(!source){ showAlert('⚠ Please select your water source type.'); return; }
 
@@ -700,16 +704,11 @@ async function doSubmit(){
       selected_model_id: modelId || null,
       notes:           document.getElementById('notes') ? document.getElementById('notes').value.trim() : ''
     };
-    var apiRes = await fetch(API_BASE + '/api/applications/water', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify(payload)
-    });
-    var apiData = await apiRes.json();
-    if (!apiRes.ok || !apiData.success) {
+    var res = await ApplyGuard.submit({ api: API_BASE, path: '/api/applications/water', purpose: 'water', phone: phone, lang: 'en', payload: payload });
+    if (!res.ok) {
       btn.disabled = false;
       btn.innerHTML = 'Register Interest →';
-      showAlert('❌ Your application was not sent: ' + (apiData.message || apiRes.status + ' ' + apiRes.statusText));
+      if (!res.cancelled) showAlert('❌ Your application was not sent: ' + (res.data.message || res.status));
       return;
     }
   } catch(e) {
