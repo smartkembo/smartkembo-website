@@ -119,7 +119,7 @@
   // Inatuma SMS; inarudisha ujumbe wa kosa au null
   async function sendCode(o, st) {
     try {
-      var r = await postJson(o.api + '/api/applications/otp', { phone: o.phone, purpose: o.purpose, email: (o.payload && o.payload.applicant_email) || '' });
+      var r = await postJson(o.api + '/api/applications/otp', { phone: o.phone, purpose: o.purpose, email: (o.payload && (o.payload.applicant_email || o.payload.email)) || '' });
       if (!r.ok) { if (r.data.data && r.data.data.wait) st.nextAt = Date.now() + r.data.data.wait * 1000; return r.data.message || tx(o.lang, 'net'); }
       var d = r.data.data || {};
       if (!d.required) { st.notRequired = true; return null; }
