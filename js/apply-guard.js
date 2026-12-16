@@ -16,13 +16,19 @@
       title: 'Confirm your phone number', sub: 'We sent a 6-digit code by SMS to {p}. Enter it below.',
       ph: '6-digit code', ok: 'Confirm and send', cancel: 'Cancel', resend: 'Send a new code', wait: 'New code in {s}s',
       sending: 'Sending code…', bad: 'Enter the 6-digit code from the SMS.', change: 'Wrong number? Close and correct it.',
-      phone: 'Enter a valid Tanzanian phone number — e.g. 0767830319 (10 digits).', net: 'Connection problem. Please try again.'
+      phone: 'Enter a valid Tanzanian phone number — e.g. 0767830319 (10 digits).', net: 'Connection problem. Please try again.',
+      nameFull: 'Enter your full name — first and last name (e.g. Given Mwaikambo).', nameNum: 'Your name should not contain numbers.',
+      nameChars: 'Your name should contain letters only.', fake: '{f} does not look real — please enter the correct {f}.',
+      need: 'Please enter the {f}.', fName: 'name', fBiz: 'business name', fLoc: 'location'
     },
     sw: {
       title: 'Thibitisha namba yako ya simu', sub: 'Tumekutumia namba ya tarakimu 6 kwa SMS kwenda {p}. Iweke hapa chini.',
       ph: 'Namba ya tarakimu 6', ok: 'Thibitisha na tuma', cancel: 'Ghairi', resend: 'Tuma namba mpya', wait: 'Namba mpya baada ya sekunde {s}',
       sending: 'Inatuma namba…', bad: 'Weka namba ya tarakimu 6 uliyotumiwa kwa SMS.', change: 'Namba si sahihi? Funga uirekebishe.',
-      phone: 'Weka namba sahihi ya simu ya Tanzania — mf. 0767830319 (tarakimu 10).', net: 'Tatizo la mtandao. Jaribu tena.'
+      phone: 'Weka namba sahihi ya simu ya Tanzania — mf. 0767830319 (tarakimu 10).', net: 'Tatizo la mtandao. Jaribu tena.',
+      nameFull: 'Andika jina kamili — jina la kwanza na la mwisho (mf. Given Mwaikambo).', nameNum: 'Jina lisiwe na namba.',
+      nameChars: 'Jina liwe na herufi tu.', fake: '{f} halionekani halisi — weka {f} sahihi.',
+      need: 'Weka {f}.', fName: 'jina', fBiz: 'jina la biashara', fLoc: 'mahali'
     }
   };
   function tx(lang, k, v) { var s = (TX[lang] || TX.en)[k] || k; Object.keys(v || {}).forEach(function (x) { s = s.split('{' + x + '}').join(v[x]); }); return s; }
@@ -33,6 +39,43 @@
     else if (d.length === 9 && /^[67]/.test(d)) d = '0' + d;
     if (!/^0[67]\d{8}$/.test(d) || /^0[67](\d)\1{7}$/.test(d)) return null;
     return d;
+  }
+
+  // Ukaguzi wa taarifa (sawa na wa server) — kosa lionekane mara moja, kabla ya SMS
+  var VOW = /[aeiouy]/, MASH = /(asdf|qwer|zxcv|sdfg|dfgh|fghj|ghjk|hjkl|xcvb|cvbn|vbnm|uiop|lkjh|poiu|mnbv)/, CONS = /[bcdfghjklmnpqrstvwxz]{5,}/;
+  function lett(s) { return String(s || '').toLowerCase().replace(/[^a-zà-ÿ]/g, ''); }
+  function junk(s) {
+    var L = lett(s), seen = {}, n = 0;
+    for (var i = 0; i < L.length; i++) if (!seen[L[i]]) { seen[L[i]] = 1; n++; }
+    if (n < 2 || /(.)\1{2,}/.test(L) || (L.length >= 4 && !VOW.test(L)) || MASH.test(L)) return true;
+    return String(s).toLowerCase().split(/[^a-zà-ÿ]+/).some(function (w) { return CONS.test(w); });
+  }
+  function checkFields(f, lang) {
+    var T = function (k, v) { var r = tx(lang, k, v); return r.charAt(0).toUpperCase() + r.slice(1); };
+    if (f.name !== undefined) {
+      var nm = String(f.name || '').trim().replace(/\s+/g, ' ');
+      if (/\d/.test(nm)) return T('nameNum');
+      if (/[^a-zA-Zà-ÿÀ-ß\s.'’-]/.test(nm)) return T('nameChars');
+      var ws = nm.split(' ').filter(function (w) { return lett(w).length >= 2; });
+      if (ws.length < 2) return T('nameFull');
+      for (var i = 0; i < ws.length; i++) if (junk(ws[i]) || (lett(ws[i]).length >= 3 && !VOW.test(lett(ws[i])))) return T('fake', { f: tx(lang, 'fName') });
+    }
+    if (f.business !== undefined) {
+      if (!String(f.business || '').trim()) { if (f.businessRequired) return T('need', { f: tx(lang, 'fBiz') }); }
+      else if (lett(f.business).length < 2 || junk(f.business)) return T('fake', { f: tx(lang, 'fBiz') });
+    }
+    if (f.location !== undefined) {
+      if (lett(f.location).length < 3) return T('need', { f: tx(lang, 'fLoc') });
+      if (junk(f.location)) return T('fake', { f: tx(lang, 'fLoc') });
+    }
+    return null;
+  }
+  function fieldsOf(o) {
+    var p = o.payload || {}, f = {};
+    var nm = p.applicant_name !== undefined ? p.applicant_name : p.name; if (nm !== undefined) f.name = nm;
+    var bz = p.business_name !== undefined ? p.business_name : p.businessName; if (bz !== undefined) f.business = bz;
+    if (p.location !== undefined) f.location = p.location;
+    return f;
   }
 
   function init() {
@@ -119,7 +162,7 @@
   // Inatuma SMS; inarudisha ujumbe wa kosa au null
   async function sendCode(o, st) {
     try {
-      var r = await postJson(o.api + '/api/applications/otp', { phone: o.phone, purpose: o.purpose, email: (o.payload && (o.payload.applicant_email || o.payload.email)) || '' });
+      var r = await postJson(o.api + '/api/applications/otp', { phone: o.phone, purpose: o.purpose, email: (o.payload && (o.payload.applicant_email || o.payload.email)) || '', fields: fieldsOf(o) });
       if (!r.ok) { if (r.data.data && r.data.data.wait) st.nextAt = Date.now() + r.data.data.wait * 1000; return r.data.message || tx(o.lang, 'net'); }
       var d = r.data.data || {};
       if (!d.required) { st.notRequired = true; return null; }
@@ -132,6 +175,9 @@
   async function submit(o) {
     o.lang = o.lang || 'en';
     if (!normPhone(o.phone)) return { ok: false, status: 400, data: { message: tx(o.lang, 'phone') } };
+    var ff = fieldsOf(o); ff.businessRequired = o.purpose !== 'wallet';
+    var fe = checkFields(ff, o.lang);
+    if (fe) return { ok: false, status: 400, data: { message: fe } };
     // Namba iliyotumwa karibuni kwa simu hii (mf. alifunga dirisha) — itumike tena badala ya kutuma SMS mpya
     var key = o.purpose + ':' + normPhone(o.phone), st = LAST[key];
     if (!st || !st.otpId || Date.now() - st.sentAt > 9 * 60000) {
@@ -160,5 +206,5 @@
     return { ok: false, status: 400, data: { message: errMsg || tx(o.lang, 'net') } };
   }
 
-  window.ApplyGuard = { init: init, extra: extra, normPhone: normPhone, submit: submit };
+  window.ApplyGuard = { init: init, extra: extra, normPhone: normPhone, submit: submit, checkFields: checkFields };
 })();
