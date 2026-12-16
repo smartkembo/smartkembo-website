@@ -7,12 +7,16 @@
 <meta name="description" content="Choose your first SmartKembo service: WiFi Vending, Water Vending or Shop & POS. Apply in a few minutes.">
 <link rel="stylesheet" href="/css/site.css?v=20261214a">
 <script src="/js/layout.js?v=20261214a" defer></script>
+<script src="/js/apply-guard.js?v=20261216a"></script>
 <style>
   .choose .card { display: flex; flex-direction: column; }
   .choose .card .btn { margin-top: auto; }
   .choose .checklist { margin: 14px 0 22px; }
   #wifi-form { max-width: 640px; margin: 0 auto; }
   #wifi-form[hidden] { display: none; }
+  .w-done { text-align: center; padding: 10px 0; }
+  .w-done .btn { white-space: normal; max-width: 100%; box-sizing: border-box; }
+  .w-done[hidden], #w-fields[hidden] { display: none; }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
   .err { color: var(--red); font-size: 14px; min-height: 20px; }
@@ -63,10 +67,18 @@
 
       <form id="wifi-form" class="card mt-4" hidden novalidate>
         <h2 style="font-size:26px">WiFi Vending application</h2>
-        <p>Fill this in and press send. It opens WhatsApp with your details ready — just press send there too. We reply within 24 hours.</p>
+        <div id="w-done" class="w-done" hidden role="status">
+          <div style="font-size:40px" aria-hidden="true">✅</div>
+          <h3 style="margin:6px 0">Application received</h3>
+          <p>Thank you, <b id="w-done-name"></b>. Our team will review your application and contact you on <b id="w-done-phone"></b> within 24 hours. Your login details will come by email once you are approved.</p>
+          <a id="w-done-wa" href="https://wa.me/255767830319" class="btn btn-whatsapp" target="_blank" rel="noopener">Want it faster? Message us on WhatsApp</a>
+        </div>
+        <div id="w-fields">
+        <p>Fill this in and press send. We confirm your phone number with an SMS code, then our team reviews your application and replies within 24 hours.</p>
         <div class="form-grid">
           <div class="field"><label for="w-name">Your name *</label><input id="w-name" autocomplete="name" required></div>
           <div class="field"><label for="w-phone">Phone / WhatsApp *</label><input id="w-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required></div>
+          <div class="field"><label for="w-email">Email *</label><input id="w-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
           <div class="field"><label for="w-biz">Business name *</label><input id="w-biz" autocomplete="organization" required></div>
           <div class="field"><label for="w-loc">Location *</label><input id="w-loc" placeholder="e.g. Sinza, Dar es Salaam" required></div>
           <div class="field"><label for="w-type">Type of place</label>
@@ -78,7 +90,9 @@
         </div>
         <div class="field"><label for="w-notes">Anything else?</label><textarea id="w-notes" placeholder="Number of users, questions…"></textarea></div>
         <p class="err" id="w-err" role="alert"></p>
-        <button type="submit" class="btn btn-whatsapp btn-lg btn-block">Send on WhatsApp</button>
+        <button type="submit" id="w-btn" class="btn btn-primary btn-lg btn-block">Send application</button>
+        <p style="text-align:center;font-size:13px;margin:12px 0 0">Prefer to talk first? <a href="https://wa.me/255767830319?text=Hello%20SmartKembo%2C%20I%20want%20WiFi%20Vending." target="_blank" rel="noopener">Ask us on WhatsApp</a></p>
+        </div>
       </form>
     </div>
   </section>
@@ -111,26 +125,41 @@
     setTimeout(function () { document.getElementById('w-name').focus(); }, 400);
   });
   if (location.hash === '#wifi') { form.hidden = false; }
-  form.addEventListener('submit', function (e) {
+  if (window.ApplyGuard) ApplyGuard.init();
+  var busy = false;
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
+    if (busy) return;
     var v = function (id) { return document.getElementById(id).value.trim(); };
     var phone = v('w-phone').replace(/\s+/g, '');
+    var email = v('w-email');
     var err = document.getElementById('w-err');
     if (!v('w-name') || !v('w-biz') || !v('w-loc')) { err.textContent = 'Please fill in your name, business name and location.'; return; }
-    if (!/^(\+?255|0)[67]\d{8}$/.test(phone)) { err.textContent = 'Please enter a valid Tanzanian phone number, e.g. 0767 830 319.'; return; }
+    if (!(window.ApplyGuard ? ApplyGuard.normPhone(phone) : /^(\+?255|0)[67]\d{8}$/.test(phone))) { err.textContent = 'Please enter a valid Tanzanian phone number, e.g. 0767830319 (10 digits).'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid email address — your login details will be sent there.'; return; }
     err.textContent = '';
-    var lines = [
-      'WiFi Vending application',
-      'Name: ' + v('w-name'),
-      'Phone: ' + phone,
-      'Business: ' + v('w-biz'),
-      'Location: ' + v('w-loc'),
-      v('w-type') ? 'Type: ' + v('w-type') : '',
+    var plan = v('w-plan'), planInterest = /^Pro/.test(plan) ? 'Pro' : /^Enterprise/.test(plan) ? 'Enterprise' : 'Basic';
+    var notes = [
+      v('w-type') ? 'Type of place: ' + v('w-type') : '',
       v('w-router') ? 'MikroTik router: ' + v('w-router') : '',
-      'Plan: ' + v('w-plan'),
+      'Plan: ' + plan,
       v('w-notes') ? 'Notes: ' + v('w-notes') : ''
     ].filter(Boolean).join('\n');
-    window.open('https://wa.me/255767830319?text=' + encodeURIComponent(lines), '_blank', 'noopener');
+    var btn = document.getElementById('w-btn'); busy = true; btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      var r = await ApplyGuard.submit({ api: 'https://smartkembo-proxy.givensmartkembo.workers.dev', path: '/api/applications', purpose: 'wifi',
+        phone: phone, lang: 'en', payload: { name: v('w-name'), businessName: v('w-biz'), email: email, phone: phone, location: v('w-loc'), message: notes, planInterest: planInterest } });
+      if (r.cancelled) { err.textContent = 'Not sent — please confirm your phone number with the SMS code.'; return; }
+      if (!r.ok) { err.textContent = (r.data && r.data.message) || 'Could not send your application. Please try again.'; return; }
+      document.getElementById('w-done-name').textContent = v('w-name').split(' ')[0];
+      document.getElementById('w-done-phone').textContent = phone;
+      document.getElementById('w-done-wa').href = 'https://wa.me/255767830319?text=' + encodeURIComponent('Hello SmartKembo, I just sent a WiFi Vending application.\nName: ' + v('w-name') + '\nBusiness: ' + v('w-biz') + '\nPhone: ' + phone);
+      document.getElementById('w-fields').hidden = true;
+      document.getElementById('w-done').hidden = false;
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (x) {
+      err.textContent = 'Connection problem. Please try again.';
+    } finally { busy = false; btn.disabled = false; btn.textContent = 'Send application'; }
   });
 })();
 </script>
